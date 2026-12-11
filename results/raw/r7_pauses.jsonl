@@ -1,0 +1,173 @@
+{"unix": 1796896661.9913697, "tag": "ocu_raw", "idle_s": 1.6, "waited_s": 0.0, "poll": 1} + 
+{"unix": 1796896721.9922123, "tag": "ocu_raw", "idle_s": 25.7, "waited_s": 60.0, "poll": 2} + 
+{"unix": 1796896781.9935963, "tag": "ocu_raw", "idle_s": 85.7, "waited_s": 120.0, "poll": 3} + 
+{"unix": 1796896841.9946017, "tag": "ocu_raw", "idle_s": 145.7, "waited_s": 180.0, "poll": 4} + 
+{"unix": 1796896986.1822524, "tag": "gate:start", "idle_s": 69.4, "waited_s": 0.0}
+{"unix": 1796897046.1828732, "tag": "gate:start", "idle_s": 129.4, "waited_s": 60.0}
+{"unix": 1796897106.1835475, "tag": "gate:start", "idle_s": 27.0, "waited_s": 120.0}
+{"unix": 1796897166.184057, "tag": "gate:start", "idle_s": 87.0, "waited_s": 180.0}
+{"unix": 1796897226.1846437, "tag": "gate:start", "idle_s": 147.0, "waited_s": 240.0}
+{"unix": 1796897290.8592694, "tag": "gate:stroke0", "idle_s": 0.5, "waited_s": 0.0}
+{"unix": 1796897350.8598666, "tag": "gate:stroke0", "idle_s": 60.5, "waited_s": 60.0}
+{"unix": 1796897410.8604128, "tag": "gate:stroke0", "idle_s": 0.0, "waited_s": 120.0}
+{"unix": 1796897470.861146, "tag": "gate:stroke0", "idle_s": 1.6, "waited_s": 180.0}
+{"unix": 1796897530.8627112, "tag": "gate:stroke0", "idle_s": 61.6, "waited_s": 240.0}
+{"unix": 1796897590.8639731, "tag": "gate:stroke0", "idle_s": 121.6, "waited_s": 300.0}
+{"unix": 1796897652.1218975, "tag": "gate:stroke1", "idle_s": 0.4, "waited_s": 0.0}
+{"unix": 1796897685.9990373, "tag": "gate:start", "idle_s": 34.3, "waited_s": 0.0}
+{"unix": 1796897745.9996045, "tag": "gate:start", "idle_s": 94.3, "waited_s": 60.0}
+{"unix": 1796897806.0002346, "tag": "gate:start", "idle_s": 154.3, "waited_s": 120.0}
+{"unix": 1796897972.6212814, "tag": "gate:start", "idle_s": 71.1, "waited_s": 0.0}
+{"unix": 1796898032.6221993, "tag": "gate:start", "idle_s": 131.1, "waited_s": 60.0}
+{"unix": 1796898129.3253953, "tag": "gate:start", "idle_s": 28.4, "waited_s": 0.0}
+{"unix": 1796898189.3267305, "tag": "gate:start", "idle_s": 88.4, "waited_s": 60.0}
+{"unix": 1796898249.328191, "tag": "gate:start", "idle_s": 7.1, "waited_s": 120.0}
+{"unix": 1796898309.3288412, "tag": "gate:start", "idle_s": 13.5, "waited_s": 180.0}
+{"unix": 1796898369.3303196, "tag": "gate:start", "idle_s": 22.0, "waited_s": 240.0}
+{"unix": 1796898429.3315146, "tag": "gate:start", "idle_s": 35.9, "waited_s": 300.0}
+{"unix": 1796898489.3329487, "tag": "gate:start", "idle_s": 95.9, "waited_s": 360.0}
+{"unix": 1796898549.3334858, "tag": "gate:start", "idle_s": 155.9, "waited_s": 420.0}
+{"unix": 1796898642.699504, "tag": "gate:start", "idle_s": 19.6, "waited_s": 0.0}
+{"unix": 1796898702.7000413, "tag": "gate:start", "idle_s": 79.6, "waited_s": 60.0}
+{"unix": 1796898762.700727, "tag": "gate:start", "idle_s": 139.6, "waited_s": 120.0}
+{"unix": 1796898847.9315202, "tag": "gate:start", "idle_s": 9.1, "waited_s": 0.0}
+{"unix": 1796898889.1446583, "tag": "gate:start", "idle_s": 50.3, "waited_s": 0.0}
+{"unix": 1796898949.1451347, "tag": "gate:start", "idle_s": 110.3, "waited_s": 60.0}
+{"unix": 1796899009.145696, "tag": "gate:start", "idle_s": 170.3, "waited_s": 120.0}
+{"tag":"owner_consent_flower_1012","note":"regression aborted, idle wait 30s for flower"}
+{"unix": 1796899951.6098342, "tag": "flower2:start", "idle_s": 0.6, "waited_s": 0.0}
+{"unix": 1796900092.6234002, "tag": "flower2:start", "idle_s": 23.8, "waited_s": 0.0}
+{"unix": 1796900561.4390302, "tag": "flower3:start", "idle_s": 21.1, "waited_s": 0.0}
+{"unix": 1796900659.282838, "tag": "gate:start", "idle_s": 5.6, "waited_s": 0.0}
+{"unix": 1796900719.2842999, "tag": "gate:start", "idle_s": 65.6, "waited_s": 60.0}
+{"unix": 1796900779.2848241, "tag": "gate:start", "idle_s": 125.6, "waited_s": 120.0}
+{"unix": 1796900954.8006444, "tag": "gate:start", "idle_s": 22.3, "waited_s": 0.0}
+{"unix": 1796901014.8012424, "tag": "gate:start", "idle_s": 82.3, "waited_s": 60.0}
+{"unix": 1796901074.8027356, "tag": "gate:start", "idle_s": 0.1, "waited_s": 120.0}
+{"unix": 1796901134.8032353, "tag": "gate:start", "idle_s": 54.8, "waited_s": 180.0}
+{"unix": 1796901194.8039923, "tag": "gate:start", "idle_s": 114.8, "waited_s": 240.0}
+{"unix": 1796901254.805302, "tag": "gate:start", "idle_s": 174.8, "waited_s": 300.0}
+{"unix": 1796901314.806557, "tag": "gate:start", "idle_s": 0.0, "waited_s": 360.0}
+{"tag":"flower_finished_owner_1012","note":"flower attempt 4 stopped before drawing; presence rule back to 120 s"}
+{"unix": 1796904064.313209, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 0.0, "poll": 1}
+{"unix": 1796904124.3146894, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 60.0, "poll": 2}
+{"unix": 1796904184.3152854, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 120.0, "poll": 3}
+{"unix": 1796904244.3158672, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 180.0, "poll": 4}
+{"unix": 1796904304.3164709, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 240.0, "poll": 5}
+{"unix": 1796904364.3178973, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 300.0, "poll": 6}
+{"unix": 1796904424.3189077, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 360.0, "poll": 7}
+{"unix": 1796904484.3202522, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 420.0, "poll": 8}
+{"unix": 1796904544.3213673, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 480.0, "poll": 9}
+{"unix": 1796904604.322643, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 540.0, "poll": 10}
+{"unix": 1796904664.3238811, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 600.0, "poll": 11}
+{"unix": 1796904724.3248763, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 660.0, "poll": 12}
+{"unix": 1796904784.326535, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 720.0, "poll": 13}
+{"unix": 1796904844.327255, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 780.0, "poll": 14}
+{"unix": 1796904904.3281574, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 840.0, "poll": 15}
+{"unix": 1796904964.329601, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 900.0, "poll": 16}
+{"unix": 1796905024.331011, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 960.0, "poll": 17}
+{"unix": 1796905084.3324003, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1020.0, "poll": 18}
+{"unix": 1796905144.3333328, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1080.0, "poll": 19}
+{"unix": 1796905204.3342764, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1140.0, "poll": 20}
+{"unix": 1796905264.335114, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1200.0, "poll": 21}
+{"unix": 1796905324.3361967, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1260.0, "poll": 22}
+{"unix": 1796905384.3378994, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1320.0, "poll": 23}
+{"unix": 1796905444.3388233, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1380.0, "poll": 24}
+{"unix": 1796905504.3398197, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1440.0, "poll": 25}
+{"unix": 1796905564.3412347, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1500.0, "poll": 26}
+{"unix": 1796905624.3422043, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1560.0, "poll": 27}
+{"unix": 1796905684.3432496, "tag": "probe:notepad", "idle_s": 0.1, "waited_s": 1620.0, "poll": 28}
+{"unix": 1796905744.344176, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1680.0, "poll": 29}
+{"unix": 1796905804.3453243, "tag": "probe:notepad", "idle_s": 0.1, "waited_s": 1740.0, "poll": 30}
+{"unix": 1796905864.34619, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1800.0, "poll": 31}
+{"unix": 1796905924.347214, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1860.0, "poll": 32}
+{"unix": 1796905984.3484209, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1920.0, "poll": 33}
+{"unix": 1796906044.3496287, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 1980.0, "poll": 34}
+{"unix": 1796906104.35073, "tag": "probe:notepad", "idle_s": 0.8, "waited_s": 2040.0, "poll": 35}
+{"unix": 1796906164.352017, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2100.0, "poll": 36}
+{"unix": 1796906224.3536575, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2160.0, "poll": 37}
+{"unix": 1796906284.355214, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2220.0, "poll": 38}
+{"unix": 1796906344.3567455, "tag": "probe:notepad", "idle_s": 18.5, "waited_s": 2280.0, "poll": 39}
+{"unix": 1796906404.3577821, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2340.0, "poll": 40}
+{"unix": 1796906464.358815, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2400.0, "poll": 41}
+{"unix": 1796906524.3594036, "tag": "probe:notepad", "idle_s": 0.5, "waited_s": 2460.0, "poll": 42}
+{"unix": 1796906584.360442, "tag": "probe:notepad", "idle_s": 12.5, "waited_s": 2520.0, "poll": 43}
+{"unix": 1796906644.361413, "tag": "probe:notepad", "idle_s": 4.4, "waited_s": 2580.0, "poll": 44}
+{"unix": 1796906704.3618667, "tag": "probe:notepad", "idle_s": 0.1, "waited_s": 2640.0, "poll": 45}
+{"unix": 1796906764.3623977, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2700.0, "poll": 46}
+{"unix": 1796906824.363527, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2760.1, "poll": 47}
+{"unix": 1796906884.3649728, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2820.1, "poll": 48}
+{"unix": 1796906944.365588, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2880.1, "poll": 49}
+{"unix": 1796907004.366522, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 2940.1, "poll": 50}
+{"unix": 1796907064.367274, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 3000.1, "poll": 51}
+{"unix": 1796907124.368354, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 3060.1, "poll": 52}
+{"unix": 1796907184.3689997, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 3120.1, "poll": 53}
+{"unix": 1796907244.3697205, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 3180.1, "poll": 54}
+{"unix": 1796907304.371375, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 3240.1, "poll": 55}
+{"unix": 1796907364.372686, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 3300.1, "poll": 56}
+{"unix": 1796907424.373394, "tag": "probe:notepad", "idle_s": 0.0, "waited_s": 3360.1, "poll": 57}
+{"tag":"dev20_blocked","note":"user never idle >=120 s for ~55 min (idle_s 0.0-18.5); probe cua aborted by developer, no app launched, no competitor action performed"}
+{"unix": 1796944943.8192186, "tag": "probe:notepad", "idle_s": 37.0, "waited_s": 0.0, "poll": 1}
+{"unix": 1796945003.8198051, "tag": "probe:notepad", "idle_s": 97.0, "waited_s": 60.0, "poll": 2}
+{"unix": 1796945518.588419, "tag": "R7-notepad-010:launch", "idle_s": 13.6, "waited_s": 0.0, "poll": 1}
+{"unix": 1796945578.5889914, "tag": "R7-notepad-010:launch", "idle_s": 73.6, "waited_s": 60.0, "poll": 2}
+{"unix": 1796945638.5895793, "tag": "R7-notepad-010:launch", "idle_s": 53.3, "waited_s": 120.0, "poll": 3}
+{"unix": 1796945698.5907595, "tag": "R7-notepad-010:launch", "idle_s": 113.3, "waited_s": 180.0, "poll": 4}
+{"unix": 1796945763.1680052, "tag": "R7-notepad-011:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796945823.1686273, "tag": "R7-notepad-011:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796945892.8338137, "tag": "R7-notepad-013:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796945952.834416, "tag": "R7-notepad-013:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796946018.2595396, "tag": "R7-notepad-014:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796946078.2602293, "tag": "R7-notepad-014:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796946143.6187243, "tag": "R7-notepad-015:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796946203.6193886, "tag": "R7-notepad-015:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796946268.9861076, "tag": "R7-notepad-016:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796946328.9866614, "tag": "R7-notepad-016:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796946395.4718895, "tag": "R7-notepad-017:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796946455.4724624, "tag": "R7-notepad-017:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796946521.9521165, "tag": "R7-notepad-018:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796946581.9527545, "tag": "R7-notepad-018:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796946648.6628077, "tag": "R7-notepad-019:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796946708.6632407, "tag": "R7-notepad-019:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796946824.1242034, "tag": "R7-notepad-010:launch", "idle_s": 16.1, "waited_s": 0.0, "poll": 1}
+{"unix": 1796946884.1246903, "tag": "R7-notepad-010:launch", "idle_s": 76.1, "waited_s": 60.0, "poll": 2}
+{"unix": 1796946952.9700754, "tag": "R7-notepad-012:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796947012.970856, "tag": "R7-notepad-012:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796947078.430211, "tag": "R7-notepad-013:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796947138.4308066, "tag": "R7-notepad-013:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796947203.789309, "tag": "R7-notepad-014:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796947263.790695, "tag": "R7-notepad-014:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796947329.2491376, "tag": "R7-notepad-015:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796947389.2506647, "tag": "R7-notepad-015:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796947454.6110039, "tag": "R7-notepad-016:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796947514.6120129, "tag": "R7-notepad-016:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796947580.2000506, "tag": "R7-notepad-017:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796947640.2014716, "tag": "R7-notepad-017:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796947706.7117772, "tag": "R7-notepad-018:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796947766.712255, "tag": "R7-notepad-018:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796947833.2521572, "tag": "R7-notepad-019:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796947893.2527397, "tag": "R7-notepad-019:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796948111.664017, "tag": "R7-paint-020:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796948171.6658726, "tag": "R7-paint-020:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796948298.5197136, "tag": "R7-wordpad-032:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796948358.5209477, "tag": "R7-wordpad-032:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796948502.1228049, "tag": "R7-wordpad-040:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796948562.1241097, "tag": "R7-wordpad-040:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796949745.6592355, "tag": "probe:notepad", "idle_s": 45.3, "waited_s": 0.0, "poll": 1}
+{"unix": 1796949805.6599932, "tag": "probe:notepad", "idle_s": 105.3, "waited_s": 60.0, "poll": 2}
+{"unix": 1796949977.08919, "tag": "R7-paint-022:launch", "idle_s": 1.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796950037.090765, "tag": "R7-paint-022:launch", "idle_s": 61.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796950112.0602727, "tag": "R7-paint-024:launch", "idle_s": 1.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796950172.0609167, "tag": "R7-paint-024:launch", "idle_s": 61.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796950287.980878, "tag": "R7-notepad-010:launch", "idle_s": 49.7, "waited_s": 0.0, "poll": 1}
+{"unix": 1796950347.9814014, "tag": "R7-notepad-010:launch", "idle_s": 109.7, "waited_s": 60.0, "poll": 2}
+{"unix": 1796950437.941749, "tag": "R7-notepad-013:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796950497.9423907, "tag": "R7-notepad-013:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796950567.492429, "tag": "R7-notepad-014:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796950627.4930215, "tag": "R7-notepad-014:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796950696.9362378, "tag": "R7-notepad-015:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796950756.9366875, "tag": "R7-notepad-015:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796950825.7383366, "tag": "R7-notepad-016:launch", "idle_s": 0.5, "waited_s": 0.0, "poll": 1}
+{"unix": 1796950885.7392223, "tag": "R7-notepad-016:launch", "idle_s": 60.5, "waited_s": 60.0, "poll": 2}
+{"unix": 1796950971.1226363, "tag": "R7-wordpad-031:launch", "idle_s": 14.0, "waited_s": 0.0, "poll": 1}
+{"unix": 1796951042.9462247, "tag": "R7-wordpad-031:launch", "idle_s": 85.9, "waited_s": 0.0, "poll": 1}

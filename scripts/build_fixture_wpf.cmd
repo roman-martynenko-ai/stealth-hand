@@ -1,0 +1,3 @@
+@echo off
+set FW=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319
+"%FW%\csc.exe" /nologo /target:winexe /out:%~dp0..\build\FixtureWpf.exe /r:"%FW%\WPF\PresentationFramework.dll" /r:"%FW%\WPF\PresentationCore.dll" /r:"%FW%\WPF\WindowsBase.dll" /r:System.Xaml.dll %~dp0..\fixtures\wpf\FixtureWpf.cs

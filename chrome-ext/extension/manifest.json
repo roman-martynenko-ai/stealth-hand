@@ -1,0 +1,19 @@
+{
+ "manifest_version": 3,
+ "name": "CUA Bridge",
+ "version": "0.1.0",
+ "description": "CUA Runtime bridge (test layer B)",
+ "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzpleesHuGoA/LPSgmJrpLKLv1b7h30gcX2o0ZoOXC4TIp+j1T2O1CgVtlydi35oj9OQScuCbDqKdQV09dLzaB0gJwEMDVbOIEYrh1xrz5ZuHmN043VzP89VeRjO7Vrvh6aLVLDuZpJPp2CTPbU67nvCfN8TEoA9ASB6NApYPGabOgSSZNTKNhgU07ejOFTGczMa6yVgIdH+b1/neVgDwcaKaMqtFd7zHl4snqh636V/NHVNA11lvA+gaZeHzcaL1l15nsSUN6Deifkg+W1GVgLhIm9MyV1dLJehH5NdCaybgP5fA3S/kOLk+mT7E51z4AtlcOypSKr2fff92shn7KwIDAQAB",
+ "background": {
+  "service_worker": "bg.js"
+ },
+ "permissions": [
+  "debugger",
+  "scripting",
+  "tabs",
+  "nativeMessaging"
+ ],
+ "host_permissions": [
+  "<all_urls>"
+ ]
+}

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CUAX</title></head><body>
+<div id="status_line">ev=none;</div><div id="root"></div>
+<script>
+// extra fixture: same-origin iframe, open shadow DOM, heavy tree (>=5000 nodes). Oracle: every handler POSTs {event,detail,trusted}.
+const q=new URLSearchParams(location.search), seed=parseInt(q.get('seed')||'1',10), base=q.get('oracle')||'', heavy=parseInt(q.get('heavy')||'6000',10);
+document.title='CUAX-'+seed;
+const state={values:{},clicks:{}};
+function save(ev,detail,e){document.getElementById('status_line').textContent='ev='+ev+';'+detail;
+ if(base) fetch(base+'/oracle',{method:'POST',body:JSON.stringify({event:ev,detail,trusted:e?e.isTrusted:null,state,t:Date.now()}),keepalive:true}).catch(()=>{});}
+window.__save=save; window.__state=state;
+const man={seed,iframe:{btn:'Ifr'+seed,txt:'IfrText'+seed},shadow:{btn:'Shd'+seed,txt:'ShdText'+seed},heavy:{label:'Heavy'+seed,n:heavy}};
+const root=document.getElementById('root');
+// iframe (srcdoc inherits the file origin => same-origin)
+const f=document.createElement('iframe'); f.id='frm'; f.style.cssText='width:420px;height:90px';
+f.srcdoc='<button id="ifr_btn">'+man.iframe.btn+'</button><label for="ifr_txt">'+man.iframe.txt+'</label><input id="ifr_txt" type="text"><script>document.getElementById("ifr_btn").onclick=e=>{parent.__state.clicks.ifr=1;parent.__save("ifr_click","x",e)};document.getElementById("ifr_txt").oninput=e=>{parent.__state.values.ifr_txt=e.target.value;parent.__save("ifr_text",e.target.value,e)};<\/script>';
+root.append(f);
+// shadow DOM
+const h=document.createElement('div'); h.id='sh'; root.append(h); const sr=h.attachShadow({mode:'open'});
+sr.innerHTML='<button id="shd_btn">'+man.shadow.btn+'</button><label for="shd_txt">'+man.shadow.txt+'</label><input id="shd_txt" type="text">';
+sr.getElementById('shd_btn').onclick=e=>{state.clicks.shd=1;save('shd_click','x',e)};
+sr.getElementById('shd_txt').oninput=e=>{state.values.shd_txt=e.target.value;save('shd_text',e.target.value,e)};
+// heavy tree
+const hv=document.createElement('div'); hv.id='heavy'; const frag=document.createDocumentFragment();
+for(let i=0;i<heavy;i++){const d=document.createElement('div');d.className='row';const s=document.createElement('span');s.textContent='item '+i;d.append(s);frag.append(d);
+ if(i===Math.floor(heavy*0.8)){const b=document.createElement('button');b.id='heavy_btn';b.textContent=man.heavy.label;b.onclick=e=>{state.clicks.heavy=1;save('heavy_click','x',e)};d.append(b)}}
+hv.append(frag); root.append(hv);
+man.node_count=document.getElementsByTagName('*').length; window.__manifest=man;
+if(base) fetch(base+'/manifest',{method:'POST',body:JSON.stringify(man)}).catch(()=>{});
+</script></body></html>

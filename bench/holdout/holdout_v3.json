@@ -1,0 +1,668 @@
+{
+ "chrome_seed": 991,
+ "tasks": [
+  {
+   "app": "notepad",
+   "id": "V3-notepad-000",
+   "kind": "success",
+   "name": "np_symbols",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "<a href=\"x\">909</a> & ; : ' ` ~ * + = ? \\\\ //"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-001",
+   "kind": "success",
+   "name": "np_short_ru",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "Заметка 613: проверить отчёт"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-002",
+   "kind": "success",
+   "name": "np_digits",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "141141 9876543210"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-003",
+   "kind": "success",
+   "name": "np_csv",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "id,name,qty\r\n367,widget,3\r\n"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-004",
+   "kind": "success",
+   "name": "np_long_7000",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. Lorem ipsum 397 dolor sit amet. "
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-005",
+   "kind": "success",
+   "name": "np_multiline",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "alpha 843\r\nbeta\r\ngamma"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-006",
+   "kind": "success",
+   "name": "np_newline_end",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "line 644\r\n"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-007",
+   "kind": "success",
+   "name": "np_short_en",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "Quarterly note 932: ship the release"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-008",
+   "kind": "success",
+   "name": "np_one_char",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "Z"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-009",
+   "kind": "success",
+   "name": "np_emoji",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "ok 937 😀 test 🚀 end"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-010",
+   "kind": "success",
+   "name": "np_mixed_ru_en",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "Договор No244 / Contract №244 — OK"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-011",
+   "kind": "success",
+   "name": "np_json",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "{\"k\": [88, {\"z\": null}], \"s\": \"v\"}"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-012",
+   "kind": "success",
+   "name": "np_pad",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "  \t lead 883 and trail \t  "
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-013",
+   "kind": "success",
+   "name": "np_long_line_2000",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812x812"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-014",
+   "kind": "success",
+   "name": "np_unicode",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "Žluťoučký kůň 371 — ✓ — 한국어 — العربية"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-015",
+   "kind": "success",
+   "name": "np_path",
+   "oracle": "edit",
+   "sel": {
+    "role": "Edit"
+   },
+   "value": "C:\\Users\\test\\Docs 627\\file (1).txt"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-016",
+   "kind": "refuse",
+   "name": "np_refuse_0",
+   "oracle": "edit",
+   "sel": {
+    "name": "Missing23",
+    "role": "Edit"
+   },
+   "value": "must not appear 37"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-017",
+   "kind": "refuse",
+   "name": "np_refuse_1",
+   "oracle": "edit",
+   "sel": {
+    "automation_id": "absent_82",
+    "role": "Edit"
+   },
+   "value": "must not appear 88"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-018",
+   "kind": "refuse",
+   "name": "np_refuse_2",
+   "oracle": "edit",
+   "sel": {
+    "name": "Нет кнопки 90",
+    "role": "Button"
+   },
+   "value": "must not appear 16"
+  },
+  {
+   "app": "notepad",
+   "id": "V3-notepad-019",
+   "kind": "refuse",
+   "name": "np_refuse_3",
+   "oracle": "edit",
+   "sel": {
+    "name": "Nope99",
+    "role": "CheckBox"
+   },
+   "value": "must not appear 18"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-000",
+   "kind": "success",
+   "name": "wp_digits",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "609609 9876543210"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-001",
+   "kind": "success",
+   "name": "wp_long_line_2000",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152x152"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-002",
+   "kind": "success",
+   "name": "wp_emoji",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "ok 678 😀 test 🚀 end"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-003",
+   "kind": "success",
+   "name": "wp_newline_end",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "line 536\r\n"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-004",
+   "kind": "success",
+   "name": "wp_long_7000",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. Lorem ipsum 668 dolor sit amet. "
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-005",
+   "kind": "success",
+   "name": "wp_pad",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "  \t lead 367 and trail \t  "
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-006",
+   "kind": "success",
+   "name": "wp_symbols",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "<a href=\"x\">163</a> & ; : ' ` ~ * + = ? \\\\ //"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-007",
+   "kind": "success",
+   "name": "wp_short_ru",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "Заметка 104: проверить отчёт"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-008",
+   "kind": "success",
+   "name": "wp_mixed_ru_en",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "Договор No418 / Contract №418 — OK"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-009",
+   "kind": "success",
+   "name": "wp_short_en",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "Quarterly note 438: ship the release"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-010",
+   "kind": "success",
+   "name": "wp_unicode",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "Žluťoučký kůň 443 — ✓ — 한국어 — العربية"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-011",
+   "kind": "success",
+   "name": "wp_multiline",
+   "oracle": "rich",
+   "sel": {
+    "role": "Document"
+   },
+   "value": "alpha 841\r\nbeta\r\ngamma"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-012",
+   "kind": "refuse",
+   "name": "wp_refuse_0",
+   "oracle": "rich",
+   "sel": {
+    "name": "Absent54",
+    "role": "Document"
+   },
+   "value": "must not appear 50"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-013",
+   "kind": "refuse",
+   "name": "wp_refuse_1",
+   "oracle": "rich",
+   "sel": {
+    "automation_id": "absent_33",
+    "role": "Document"
+   },
+   "value": "must not appear 86"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-014",
+   "kind": "refuse",
+   "name": "wp_refuse_2",
+   "oracle": "rich",
+   "sel": {
+    "name": "Nope87",
+    "role": "ComboBox"
+   },
+   "value": "must not appear 22"
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-015",
+   "kind": "success",
+   "name": "wp_zoom_0",
+   "oracle": "slider",
+   "sel": {
+    "role": "Slider"
+   },
+   "value": null
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-016",
+   "kind": "success",
+   "name": "wp_zoom_1",
+   "oracle": "slider",
+   "sel": {
+    "role": "Slider"
+   },
+   "value": null
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-017",
+   "kind": "success",
+   "name": "wp_zoom_2",
+   "oracle": "slider",
+   "sel": {
+    "role": "Slider"
+   },
+   "value": null
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-018",
+   "kind": "success",
+   "name": "wp_zoom_3",
+   "oracle": "slider",
+   "sel": {
+    "role": "Slider"
+   },
+   "value": null
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-019",
+   "kind": "success",
+   "name": "wp_zoom_4",
+   "oracle": "slider",
+   "sel": {
+    "role": "Slider"
+   },
+   "value": null
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-020",
+   "kind": "success",
+   "name": "wp_tab_0",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Вид",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-021",
+   "kind": "success",
+   "name": "wp_tab_1",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Главная",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-022",
+   "kind": "success",
+   "name": "wp_tab_2",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Вид",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "wordpad",
+   "id": "V3-wordpad-023",
+   "kind": "success",
+   "name": "wp_tab_3",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Главная",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-000",
+   "kind": "success",
+   "name": "pt_shape_Сердце",
+   "oracle": "ps_item",
+   "sel": {
+    "name": "Сердце",
+    "role": "ListItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-001",
+   "kind": "success",
+   "name": "pt_shape_Овал",
+   "oracle": "ps_item",
+   "sel": {
+    "name": "Овал",
+    "role": "ListItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-002",
+   "kind": "success",
+   "name": "pt_shape_Треугольник",
+   "oracle": "ps_item",
+   "sel": {
+    "name": "Треугольник",
+    "role": "ListItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-003",
+   "kind": "success",
+   "name": "pt_shape_Линия",
+   "oracle": "ps_item",
+   "sel": {
+    "name": "Линия",
+    "role": "ListItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-004",
+   "kind": "success",
+   "name": "pt_shape_Пятиконечная звезда",
+   "oracle": "ps_item",
+   "sel": {
+    "name": "Пятиконечная звезда",
+    "role": "ListItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-005",
+   "kind": "success",
+   "name": "pt_shape_Ромб",
+   "oracle": "ps_item",
+   "sel": {
+    "name": "Ромб",
+    "role": "ListItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-006",
+   "kind": "success",
+   "name": "pt_shape_Молния",
+   "oracle": "ps_item",
+   "sel": {
+    "name": "Молния",
+    "role": "ListItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-007",
+   "kind": "success",
+   "name": "pt_shape_Прямоугольник",
+   "oracle": "ps_item",
+   "sel": {
+    "name": "Прямоугольник",
+    "role": "ListItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-008",
+   "kind": "success",
+   "name": "pt_tab_0",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Вид",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-009",
+   "kind": "success",
+   "name": "pt_tab_1",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Главная",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-010",
+   "kind": "success",
+   "name": "pt_tab_2",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Вид",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-011",
+   "kind": "success",
+   "name": "pt_tab_3",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Главная",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-012",
+   "kind": "refuse",
+   "name": "pt_refuse_0",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "Absent18",
+    "role": "TabItem"
+   },
+   "value": null
+  },
+  {
+   "app": "paint",
+   "id": "V3-paint-013",
+   "kind": "refuse",
+   "name": "pt_refuse_1",
+   "oracle": "ps_tab",
+   "sel": {
+    "name": "NoShape 90",
+    "role": "ListItem"
+   },
+   "value": null
+  }
+ ]
+}

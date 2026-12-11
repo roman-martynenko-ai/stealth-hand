@@ -1,0 +1,7 @@
+{
+  "_comment": "ADAPTER CONFIG (not part of the frozen task list; tune on DEV runs / probe dumps only). Per backend: logical role -> lowercase substrings that identify that role in the backend's own tree dump. cua-driver prints UIA ControlType names (English); open-computer-use and Windows-MCP print localized role words: the Russian entries below are GUESSES until bench/r7_headtohead.py probe has been looked at on this machine.",
+  "cua": {"Edit": ["edit"], "Document": ["document"], "Slider": ["slider"], "TabItem": ["tabitem"], "ListItem": ["listitem"], "Button": ["button"], "CheckBox": ["checkbox"], "ComboBox": ["combobox"]},
+  "ocu": {"Edit": ["edit", "редакт", "текст"], "Document": ["document", "документ", "редакт", "текст"], "Slider": ["slider", "ползунок"], "TabItem": ["tab", "вкладк"], "ListItem": ["list", "элемент"], "Button": ["button", "кнопк"], "CheckBox": ["check", "флаж"], "ComboBox": ["combo", "список"]},
+  "winmcp": {"Edit": ["edit", "редакт", "текст", "документ"], "Document": ["document", "документ", "редакт", "текст"], "Slider": ["slider", "ползунок"], "TabItem": ["tab", "вкладк"], "ListItem": ["list", "элемент"], "Button": ["button", "кнопк"], "CheckBox": ["check", "флаж"], "ComboBox": ["combo", "список"]},
+  "ocu_app_names": {"notepad": "Notepad", "wordpad": "WordPad", "paint": "Paint"}
+}

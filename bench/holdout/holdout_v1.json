@@ -1,0 +1,3833 @@
+{
+ "created": "2026-12-10T06:17:39",
+ "n": 118,
+ "tasks": [
+  {
+   "app": "winforms",
+   "id": "K-winforms-000",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "btn_3caf": 1
+    },
+    "cls": "invoke",
+    "kind": "success",
+    "name": "click_button_3",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Pylon16"
+       }
+      },
+      "guard": {
+       "enabled": true,
+       "unique": true
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_3caf",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-001",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "invoke",
+    "kind": "ambiguous",
+    "name": "dup_by_name_only_ambiguous",
+    "steps": [
+     {
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "name": "Juniper60",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-002",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "btn_4fb2": 1
+    },
+    "cls": "invoke",
+    "kind": "success",
+    "name": "click_button_4",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Nimbus89"
+       }
+      },
+      "guard": {
+       "enabled": true,
+       "unique": true
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "name": "Nimbus89",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-003",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "btn_44ae": 1
+    },
+    "cls": "invoke",
+    "kind": "success",
+    "name": "click_button_1",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Xenon12"
+       }
+      },
+      "guard": {
+       "enabled": true,
+       "unique": true
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "name": "Xenon12",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-004",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "list_item_1",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Willow95"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_9068"
+       },
+       "name": "Willow95",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Willow95"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-005",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "list_item_3",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Bravo75"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_9068"
+       },
+       "name": "Bravo75",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Bravo75"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-006",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "invoke",
+    "kind": "success",
+    "name": "delayed_button",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "dly_status",
+        "name": "done"
+       }
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "automation_id": "dly_8fb0",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "delayed": "done"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-007",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "kind": "success",
+    "name": "slider_70",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "name": "Cedar65",
+       "role": "Slider"
+      },
+      "value": "70"
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "slider": "70"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-008",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "ensure_toggle",
+    "kind": "success",
+    "name": "check_twice_second_is_noop",
+    "steps": [
+     {
+      "id": "a",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_cbe2",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "id": "b",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_cbe2",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "check:chk_cbe2": "true"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-009",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "select",
+    "kind": "success",
+    "name": "radio_0",
+    "steps": [
+     {
+      "id": "a",
+      "op": "select",
+      "target": {
+       "name": "Zephyr54",
+       "role": "RadioButton"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "radio": "Zephyr54"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-010",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "list_item_6",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Zephyr85"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_9068"
+       },
+       "name": "Zephyr85",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Zephyr85"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-011",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "kind": "success",
+    "name": "set_text_cyrillic",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "name": "Pylon94",
+       "role": "Edit"
+      },
+      "value": "Привіт світ тест"
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "text": "Привіт світ тест"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-012",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "kind": "success",
+    "name": "set_text_digits",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "name": "Pylon94",
+       "role": "Edit"
+      },
+      "value": "20251205"
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "text": "20251205"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-013",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "list_item_7",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Juniper27"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_9068"
+       },
+       "name": "Juniper27",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Juniper27"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-014",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "select",
+    "kind": "success",
+    "name": "radio_2",
+    "steps": [
+     {
+      "id": "a",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_cc86",
+       "role": "RadioButton"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "radio": "Ember10"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-015",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "combo_item_2",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Garnet88"
+       }
+      },
+      "id": "a",
+      "item": "Garnet88",
+      "op": "select",
+      "target": {
+       "name": "Quartz58",
+       "role": "ComboBox"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "combo": "Garnet88"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-016",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "btn_a169": 1
+    },
+    "cls": "program4",
+    "kind": "success",
+    "name": "multi_4step",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_7388",
+       "role": "Edit"
+      },
+      "value": "multi"
+     },
+     {
+      "id": "b",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_72be",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "id": "c",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_5196",
+       "role": "RadioButton"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Raven74"
+       }
+      },
+      "id": "d",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_a169",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "check:chk_72be": "true",
+     "radio": "Zephyr54",
+     "text": "multi"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-017",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "btn_a169": 1
+    },
+    "cls": "invoke",
+    "kind": "success",
+    "name": "click_button_2",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Raven74"
+       }
+      },
+      "guard": {
+       "enabled": true,
+       "unique": true
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_a169",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-018",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "kind": "success",
+    "name": "slider_1",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_13f1",
+       "role": "Slider"
+      },
+      "value": "1"
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "slider": "1"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-019",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "invoke",
+    "kind": "refused",
+    "name": "disabled_button_refused",
+    "steps": [
+     {
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "name": "Ember58",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-020",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "ensure_toggle",
+    "kind": "success",
+    "name": "check_on_2",
+    "steps": [
+     {
+      "id": "a",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "name": "Vertex43",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "check:chk_72be": "true"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-021",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "list_item_5",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Harbor49"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_9068"
+       },
+       "name": "Harbor49",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Harbor49"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-022",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "combo_item_4",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Harbor17"
+       }
+      },
+      "id": "a",
+      "item": "Harbor17",
+      "op": "select",
+      "target": {
+       "name": "Quartz58",
+       "role": "ComboBox"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "combo": "Harbor17"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-023",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "btn_24aa": 1
+    },
+    "cls": "invoke",
+    "kind": "success",
+    "name": "click_button_0",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Lumen56"
+       }
+      },
+      "guard": {
+       "enabled": true,
+       "unique": true
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "name": "Lumen56",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-024",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "select",
+    "kind": "success",
+    "name": "radio_1",
+    "steps": [
+     {
+      "id": "a",
+      "op": "select",
+      "target": {
+       "name": "Alpha85",
+       "role": "RadioButton"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "radio": "Alpha85"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-025",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "ensure_toggle",
+    "kind": "success",
+    "name": "check_on_1",
+    "steps": [
+     {
+      "id": "a",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "name": "Pylon61",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "check:chk_4ca1": "true"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-026",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "list_item_2",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Juniper67"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_9068"
+       },
+       "name": "Juniper67",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Juniper67"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-027",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "ensure_toggle",
+    "kind": "success",
+    "name": "check_on_0",
+    "steps": [
+     {
+      "id": "a",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "name": "Sable82",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "check:chk_cbe2": "true"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-028",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "ensure_toggle",
+    "kind": "success",
+    "name": "check_off",
+    "steps": [
+     {
+      "id": "a",
+      "op": "ensure_toggle",
+      "state": false,
+      "target": {
+       "automation_id": "chk_4ca1",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "check:chk_4ca1": "false"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-029",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "dup@Zephyr73": 1
+    },
+    "cls": "invoke",
+    "kind": "success",
+    "name": "dup_group_0_by_ancestor",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=dupclick;Zephyr73"
+       }
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "ancestor": {
+        "name": "Zephyr73",
+        "role": "Group"
+       },
+       "name": "Juniper60",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "name+ancestor",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-030",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "dup@Xenon64": 1
+    },
+    "cls": "invoke",
+    "kind": "success",
+    "name": "dup_group_1_by_ancestor",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=dupclick;Xenon64"
+       }
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "ancestor": {
+        "name": "Xenon64",
+        "role": "Group"
+       },
+       "name": "Juniper60",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "name+ancestor",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-031",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "list_item_0",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Xenon77"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_9068"
+       },
+       "name": "Xenon77",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Xenon77"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-032",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {
+     "btn_1833": 1
+    },
+    "cls": "invoke",
+    "kind": "success",
+    "name": "click_button_5",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Umber10"
+       }
+      },
+      "guard": {
+       "enabled": true,
+       "unique": true
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "name": "Umber10",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-033",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "list_item_4",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Sable36"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_9068"
+       },
+       "name": "Sable36",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Sable36"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-034",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "notify_select",
+    "kind": "success",
+    "name": "combo_item_5",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Umber48"
+       }
+      },
+      "id": "a",
+      "item": "Umber48",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_3fcd",
+       "role": "ComboBox"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "combo": "Umber48"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "K-winforms-035",
+   "manifest_sha": "d12971fcb06aca24",
+   "seed": 901,
+   "set": "K",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "kind": "success",
+    "name": "set_text",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "name": "Pylon94",
+       "role": "Edit"
+      },
+      "value": "hello fixture"
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "text": "hello fixture"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-000",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_164c": 1
+    },
+    "cls": "program",
+    "desc_en": "Fill text, tick box 1, press a button",
+    "desc_ru": "Fill text, tick box 1, press a button",
+    "kind": "success",
+    "name": "u01_text_check_button",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_b5d2",
+       "role": "Edit"
+      },
+      "value": "holdout 703"
+     },
+     {
+      "id": "s1",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_1b1b",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Juniper40"
+       }
+      },
+      "id": "s2",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_164c",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "check:chk_1b1b": "true",
+     "text": "holdout 703"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-001",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_999c": 1
+    },
+    "cls": "program",
+    "desc_en": "Choose a radio, set slider, press a button",
+    "desc_ru": "Choose a radio, set slider, press a button",
+    "kind": "success",
+    "name": "u02_radio_slider_button",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_b079",
+       "role": "RadioButton"
+      }
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_c733",
+       "role": "Slider"
+      },
+      "value": "92"
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Garnet18"
+       }
+      },
+      "id": "s2",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_999c",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "radio": "Yonder17",
+     "slider": "92"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-002",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Pick a combo item then a list item",
+    "desc_ru": "Pick a combo item then a list item",
+    "kind": "success",
+    "name": "u03_combo_then_list",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Garnet23"
+       }
+      },
+      "id": "s0",
+      "item": "Garnet23",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_f80b",
+       "role": "ComboBox"
+      }
+     },
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Sable79"
+       }
+      },
+      "id": "s1",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_d2e8"
+       },
+       "name": "Sable79",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "combo": "Garnet23",
+     "list": "Sable79"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-003",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Cyrillic text, untick then tick box 2",
+    "desc_ru": "Cyrillic text, untick then tick box 2",
+    "kind": "success",
+    "name": "u04_cyr_check_off_on",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_b5d2",
+       "role": "Edit"
+      },
+      "value": "Тест кирилиця"
+     },
+     {
+      "id": "s1",
+      "op": "ensure_toggle",
+      "state": false,
+      "target": {
+       "automation_id": "chk_a06e",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "id": "s2",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_a06e",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "check:chk_a06e": "true",
+     "text": "Тест кирилиця"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-004",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "dup@Cedar13": 1,
+     "dup@Umber17": 1
+    },
+    "cls": "program",
+    "desc_en": "Press the same-named button in group A, then in group B",
+    "desc_ru": "Press the same-named button in group A, then in group B",
+    "kind": "success",
+    "name": "u05_two_dup_groups",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=dupclick;Umber17"
+       }
+      },
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "ancestor": {
+        "name": "Umber17",
+        "role": "Group"
+       },
+       "name": "Umber80",
+       "role": "Button"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=dupclick;Cedar13"
+       }
+      },
+      "id": "s1",
+      "op": "invoke",
+      "target": {
+       "ancestor": {
+        "name": "Cedar13",
+        "role": "Group"
+       },
+       "name": "Umber80",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-005",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_164c": 1,
+     "btn_7842": 1,
+     "btn_d57a": 1
+    },
+    "cls": "program",
+    "desc_en": "Press three different buttons",
+    "desc_ru": "Press three different buttons",
+    "kind": "success",
+    "name": "u06_three_buttons",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Juniper40"
+       }
+      },
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_164c",
+       "role": "Button"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Raven22"
+       }
+      },
+      "id": "s1",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_7842",
+       "role": "Button"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Onyx88"
+       }
+      },
+      "id": "s2",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_d57a",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-006",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Slider to A then to B; final B",
+    "desc_ru": "Slider to A then to B; final B",
+    "kind": "success",
+    "name": "u07_slider_twice",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_c733",
+       "role": "Slider"
+      },
+      "value": "34"
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_c733",
+       "role": "Slider"
+      },
+      "value": "69"
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "slider": "69"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-007",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Same text twice (second is a no-op)",
+    "desc_ru": "Same text twice (second is a no-op)",
+    "kind": "success",
+    "name": "u08_text_idempotent",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_b5d2",
+       "role": "Edit"
+      },
+      "value": "same 75"
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_b5d2",
+       "role": "Edit"
+      },
+      "value": "same 75"
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "text": "same 75"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-008",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Radios 1,2,3 in order; final 3",
+    "desc_ru": "Radios 1,2,3 in order; final 3",
+    "kind": "success",
+    "name": "u09_radio_sweep",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_b079",
+       "role": "RadioButton"
+      }
+     },
+     {
+      "id": "s1",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_dcff",
+       "role": "RadioButton"
+      }
+     },
+     {
+      "id": "s2",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_5ac8",
+       "role": "RadioButton"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "radio": "Harbor32"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-009",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Combo item A then item B; final B",
+    "desc_ru": "Combo item A then item B; final B",
+    "kind": "success",
+    "name": "u10_combo_twice",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Delta29"
+       }
+      },
+      "id": "s0",
+      "item": "Delta29",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_f80b",
+       "role": "ComboBox"
+      }
+     },
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Garnet23"
+       }
+      },
+      "id": "s1",
+      "item": "Garnet23",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_f80b",
+       "role": "ComboBox"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "combo": "Garnet23"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-010",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_999c": 1
+    },
+    "cls": "program",
+    "desc_en": "List item then a button",
+    "desc_ru": "List item then a button",
+    "kind": "success",
+    "name": "u11_list_then_button",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Krypton97"
+       }
+      },
+      "id": "s0",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_d2e8"
+       },
+       "name": "Krypton97",
+       "role": "ListItem"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Garnet18"
+       }
+      },
+      "id": "s1",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_999c",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "list": "Krypton97"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-011",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Text, slider, tick box 3, all addressed by visible label",
+    "desc_ru": "Text, slider, tick box 3, all addressed by visible label",
+    "kind": "success",
+    "name": "u12_text_slider_check",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "name": "Lumen61",
+       "role": "Edit"
+      },
+      "value": "w5411"
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "name": "Yonder89",
+       "role": "Slider"
+      },
+      "value": "67"
+     },
+     {
+      "id": "s2",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "name": "Willow27",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "check:chk_264e": "true",
+     "slider": "67",
+     "text": "w5411"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-012",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_164c": 1,
+     "btn_d57a": 1
+    },
+    "cls": "program",
+    "desc_en": "One button by id, another by label",
+    "desc_ru": "One button by id, another by label",
+    "kind": "success",
+    "name": "u13_id_then_name_buttons",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Onyx88"
+       }
+      },
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_d57a",
+       "role": "Button"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Juniper40"
+       }
+      },
+      "id": "s1",
+      "op": "invoke",
+      "target": {
+       "name": "Juniper40",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-013",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Press the delayed button (400 ms), then fill text",
+    "desc_ru": "Press the delayed button (400 ms), then fill text",
+    "kind": "success",
+    "name": "u14_delayed_then_text",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "dly_status",
+        "name": "done"
+       }
+      },
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "automation_id": "dly_8192",
+       "role": "Button"
+      }
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_b5d2",
+       "role": "Edit"
+      },
+      "value": "after delay"
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "delayed": "done",
+     "text": "after delay"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-014",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Disabled button must be refused, nothing changes",
+    "desc_ru": "Disabled button must be refused, nothing changes",
+    "kind": "refused",
+    "name": "u15_disabled_refused",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "name": "Bravo22",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-015",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Tick all three boxes",
+    "desc_ru": "Tick all three boxes",
+    "kind": "success",
+    "name": "u16_all_checks",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_1b1b",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "id": "s1",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_a06e",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "id": "s2",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_264e",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "check:chk_1b1b": "true",
+     "check:chk_264e": "true",
+     "check:chk_a06e": "true"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-016",
+   "manifest_sha": "b22f6a0b383dec6d",
+   "seed": 902,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Slider, combo item, radio",
+    "desc_ru": "Slider, combo item, radio",
+    "kind": "success",
+    "name": "u17_slider_combo_radio",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_c733",
+       "role": "Slider"
+      },
+      "value": "24"
+     },
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Juniper52"
+       }
+      },
+      "id": "s1",
+      "item": "Juniper52",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_f80b",
+       "role": "ComboBox"
+      }
+     },
+     {
+      "id": "s2",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_5ac8",
+       "role": "RadioButton"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "combo": "Juniper52",
+     "radio": "Harbor32",
+     "slider": "24"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-000",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_f74a": 1
+    },
+    "cls": "program",
+    "desc_en": "Fill text, tick box 1, press a button",
+    "desc_ru": "Fill text, tick box 1, press a button",
+    "kind": "success",
+    "name": "u01_text_check_button",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_4a68",
+       "role": "Edit"
+      },
+      "value": "holdout 506"
+     },
+     {
+      "id": "s1",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_998a",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Vertex36"
+       }
+      },
+      "id": "s2",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_f74a",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "check:chk_998a": "true",
+     "text": "holdout 506"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-001",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_c961": 1
+    },
+    "cls": "program",
+    "desc_en": "Choose a radio, set slider, press a button",
+    "desc_ru": "Choose a radio, set slider, press a button",
+    "kind": "success",
+    "name": "u02_radio_slider_button",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_644e",
+       "role": "RadioButton"
+      }
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_c93e",
+       "role": "Slider"
+      },
+      "value": "93"
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Yonder66"
+       }
+      },
+      "id": "s2",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_c961",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "radio": "Bravo58",
+     "slider": "93"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-002",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Pick a combo item then a list item",
+    "desc_ru": "Pick a combo item then a list item",
+    "kind": "success",
+    "name": "u03_combo_then_list",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Delta64"
+       }
+      },
+      "id": "s0",
+      "item": "Delta64",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_888a",
+       "role": "ComboBox"
+      }
+     },
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Harbor82"
+       }
+      },
+      "id": "s1",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_67e9"
+       },
+       "name": "Harbor82",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "combo": "Delta64",
+     "list": "Harbor82"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-003",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Cyrillic text, untick then tick box 2",
+    "desc_ru": "Cyrillic text, untick then tick box 2",
+    "kind": "success",
+    "name": "u04_cyr_check_off_on",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_4a68",
+       "role": "Edit"
+      },
+      "value": "Тест кирилиця"
+     },
+     {
+      "id": "s1",
+      "op": "ensure_toggle",
+      "state": false,
+      "target": {
+       "automation_id": "chk_580a",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "id": "s2",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_580a",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "check:chk_580a": "true",
+     "text": "Тест кирилиця"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-004",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "dup@Lumen93": 1,
+     "dup@Quartz14": 1
+    },
+    "cls": "program",
+    "desc_en": "Press the same-named button in group A, then in group B",
+    "desc_ru": "Press the same-named button in group A, then in group B",
+    "kind": "success",
+    "name": "u05_two_dup_groups",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=dupclick;Lumen93"
+       }
+      },
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "ancestor": {
+        "name": "Lumen93",
+        "role": "Group"
+       },
+       "name": "Zephyr24",
+       "role": "Button"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=dupclick;Quartz14"
+       }
+      },
+      "id": "s1",
+      "op": "invoke",
+      "target": {
+       "ancestor": {
+        "name": "Quartz14",
+        "role": "Group"
+       },
+       "name": "Zephyr24",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-005",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_6378": 1,
+     "btn_e011": 1,
+     "btn_f74a": 1
+    },
+    "cls": "program",
+    "desc_en": "Press three different buttons",
+    "desc_ru": "Press three different buttons",
+    "kind": "success",
+    "name": "u06_three_buttons",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Vertex36"
+       }
+      },
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_f74a",
+       "role": "Button"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Tundra63"
+       }
+      },
+      "id": "s1",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_e011",
+       "role": "Button"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Magnet23"
+       }
+      },
+      "id": "s2",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_6378",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-006",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Slider to A then to B; final B",
+    "desc_ru": "Slider to A then to B; final B",
+    "kind": "success",
+    "name": "u07_slider_twice",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_c93e",
+       "role": "Slider"
+      },
+      "value": "27"
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_c93e",
+       "role": "Slider"
+      },
+      "value": "91"
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "slider": "91"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-007",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Same text twice (second is a no-op)",
+    "desc_ru": "Same text twice (second is a no-op)",
+    "kind": "success",
+    "name": "u08_text_idempotent",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_4a68",
+       "role": "Edit"
+      },
+      "value": "same 75"
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_4a68",
+       "role": "Edit"
+      },
+      "value": "same 75"
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "text": "same 75"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-008",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Radios 1,2,3 in order; final 3",
+    "desc_ru": "Radios 1,2,3 in order; final 3",
+    "kind": "success",
+    "name": "u09_radio_sweep",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_5648",
+       "role": "RadioButton"
+      }
+     },
+     {
+      "id": "s1",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_70eb",
+       "role": "RadioButton"
+      }
+     },
+     {
+      "id": "s2",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_644e",
+       "role": "RadioButton"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "radio": "Bravo58"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-009",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Combo item A then item B; final B",
+    "desc_ru": "Combo item A then item B; final B",
+    "kind": "success",
+    "name": "u10_combo_twice",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Willow40"
+       }
+      },
+      "id": "s0",
+      "item": "Willow40",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_888a",
+       "role": "ComboBox"
+      }
+     },
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Quartz51"
+       }
+      },
+      "id": "s1",
+      "item": "Quartz51",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_888a",
+       "role": "ComboBox"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "combo": "Quartz51"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-010",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_c961": 1
+    },
+    "cls": "program",
+    "desc_en": "List item then a button",
+    "desc_ru": "List item then a button",
+    "kind": "success",
+    "name": "u11_list_then_button",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Fjord44"
+       }
+      },
+      "id": "s0",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_67e9"
+       },
+       "name": "Fjord44",
+       "role": "ListItem"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Yonder66"
+       }
+      },
+      "id": "s1",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_c961",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "list": "Fjord44"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-011",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Text, slider, tick box 3, all addressed by visible label",
+    "desc_ru": "Text, slider, tick box 3, all addressed by visible label",
+    "kind": "success",
+    "name": "u12_text_slider_check",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "name": "Ember82",
+       "role": "Edit"
+      },
+      "value": "w7225"
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "name": "Onyx71",
+       "role": "Slider"
+      },
+      "value": "5"
+     },
+     {
+      "id": "s2",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "name": "Yonder86",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "check:chk_7d6c": "true",
+     "slider": "5",
+     "text": "w7225"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-012",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {
+     "btn_6378": 1,
+     "btn_f74a": 1
+    },
+    "cls": "program",
+    "desc_en": "One button by id, another by label",
+    "desc_ru": "One button by id, another by label",
+    "kind": "success",
+    "name": "u13_id_then_name_buttons",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Magnet23"
+       }
+      },
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_6378",
+       "role": "Button"
+      }
+     },
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Vertex36"
+       }
+      },
+      "id": "s1",
+      "op": "invoke",
+      "target": {
+       "name": "Vertex36",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-013",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Press the delayed button (400 ms), then fill text",
+    "desc_ru": "Press the delayed button (400 ms), then fill text",
+    "kind": "success",
+    "name": "u14_delayed_then_text",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "dly_status",
+        "name": "done"
+       }
+      },
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "automation_id": "dly_e178",
+       "role": "Button"
+      }
+     },
+     {
+      "id": "s1",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_4a68",
+       "role": "Edit"
+      },
+      "value": "after delay"
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "delayed": "done",
+     "text": "after delay"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-014",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Disabled button must be refused, nothing changes",
+    "desc_ru": "Disabled button must be refused, nothing changes",
+    "kind": "refused",
+    "name": "u15_disabled_refused",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "invoke",
+      "target": {
+       "name": "Willow42",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {}
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-015",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Tick all three boxes",
+    "desc_ru": "Tick all three boxes",
+    "kind": "success",
+    "name": "u16_all_checks",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_998a",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "id": "s1",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_580a",
+       "role": "CheckBox"
+      }
+     },
+     {
+      "id": "s2",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_7d6c",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "check:chk_580a": "true",
+     "check:chk_7d6c": "true",
+     "check:chk_998a": "true"
+    }
+   }
+  },
+  {
+   "app": "winforms",
+   "id": "U-winforms-016",
+   "manifest_sha": "05a03f4878c5e14a",
+   "seed": 904,
+   "set": "U",
+   "task": {
+    "clicks": {},
+    "cls": "program",
+    "desc_en": "Slider, combo item, radio",
+    "desc_ru": "Slider, combo item, radio",
+    "kind": "success",
+    "name": "u17_slider_combo_radio",
+    "steps": [
+     {
+      "id": "s0",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_c93e",
+       "role": "Slider"
+      },
+      "value": "43"
+     },
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Onyx57"
+       }
+      },
+      "id": "s1",
+      "item": "Onyx57",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_888a",
+       "role": "ComboBox"
+      }
+     },
+     {
+      "id": "s2",
+      "op": "select",
+      "target": {
+       "automation_id": "rad_70eb",
+       "role": "RadioButton"
+      }
+     }
+    ],
+    "strategy": "composition",
+    "values": {
+     "combo": "Onyx57",
+     "radio": "Fjord37",
+     "slider": "43"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-000",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {
+     "btn_7c96": 1
+    },
+    "cls": "invoke",
+    "desc_en": "WPF fixture: button by id",
+    "desc_ru": "WPF: button",
+    "kind": "success",
+    "name": "button_id",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Garnet59"
+       }
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "automation_id": "btn_7c96",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {}
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-001",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "desc_en": "WPF fixture: text by id",
+    "desc_ru": "WPF: text",
+    "kind": "success",
+    "name": "text_id",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "automation_id": "txt_8611",
+       "role": "Edit"
+      },
+      "value": "wpf text"
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "text": "wpf text"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-002",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "ensure_toggle",
+    "desc_en": "WPF fixture: check by id",
+    "desc_ru": "WPF: check",
+    "kind": "success",
+    "name": "check_id",
+    "steps": [
+     {
+      "id": "a",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "automation_id": "chk_586d",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "check:chk_586d": "true"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-003",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "select",
+    "desc_en": "WPF fixture: list_item by id",
+    "desc_ru": "WPF: list_item",
+    "kind": "success",
+    "name": "list_item_id",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Magnet18"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_5ccf"
+       },
+       "name": "Magnet18",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "list": "Magnet18"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-004",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "select",
+    "desc_en": "WPF fixture: combo_item by id",
+    "desc_ru": "WPF: combo_item",
+    "kind": "success",
+    "name": "combo_item_id",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Tundra62"
+       }
+      },
+      "id": "a",
+      "item": "Tundra62",
+      "op": "select",
+      "target": {
+       "automation_id": "cmb_e752",
+       "role": "ComboBox"
+      }
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "combo": "Tundra62"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-005",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "desc_en": "WPF fixture: slider by id",
+    "desc_ru": "WPF: slider",
+    "kind": "success",
+    "name": "slider_id",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "automation_id": "sld_364a",
+       "role": "Slider"
+      },
+      "value": "63"
+     }
+    ],
+    "strategy": "id",
+    "values": {
+     "slider": "63"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-006",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {
+     "btn_7c96": 1
+    },
+    "cls": "invoke",
+    "desc_en": "WPF fixture: button by name",
+    "desc_ru": "WPF: button",
+    "kind": "success",
+    "name": "button_name",
+    "steps": [
+     {
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=click;Garnet59"
+       }
+      },
+      "id": "a",
+      "op": "invoke",
+      "target": {
+       "name": "Garnet59",
+       "role": "Button"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {}
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-007",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "desc_en": "WPF fixture: text by name",
+    "desc_ru": "WPF: text",
+    "kind": "success",
+    "name": "text_name",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "name": "Krypton63",
+       "role": "Edit"
+      },
+      "value": "wpf text"
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "text": "wpf text"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-008",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "ensure_toggle",
+    "desc_en": "WPF fixture: check by name",
+    "desc_ru": "WPF: check",
+    "kind": "success",
+    "name": "check_name",
+    "steps": [
+     {
+      "id": "a",
+      "op": "ensure_toggle",
+      "state": true,
+      "target": {
+       "name": "Fjord38",
+       "role": "CheckBox"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "check:chk_586d": "true"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-009",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "select",
+    "desc_en": "WPF fixture: list_item by name",
+    "desc_ru": "WPF: list_item",
+    "kind": "success",
+    "name": "list_item_name",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=list;Magnet18"
+       }
+      },
+      "id": "a",
+      "op": "select",
+      "target": {
+       "ancestor": {
+        "automation_id": "lst_5ccf"
+       },
+       "name": "Magnet18",
+       "role": "ListItem"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "list": "Magnet18"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-010",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "select",
+    "desc_en": "WPF fixture: combo_item by name",
+    "desc_ru": "WPF: combo_item",
+    "kind": "success",
+    "name": "combo_item_name",
+    "steps": [
+     {
+      "deadline_ms": 3000,
+      "expect": {
+       "exists": {
+        "automation_id": "status_line",
+        "name": "ev=combo;Tundra62"
+       }
+      },
+      "id": "a",
+      "item": "Tundra62",
+      "op": "select",
+      "target": {
+       "name": "Quartz94",
+       "role": "ComboBox"
+      }
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "combo": "Tundra62"
+    }
+   }
+  },
+  {
+   "app": "wpf",
+   "id": "W-wpf-011",
+   "manifest_sha": "9a5b4253e2db8905",
+   "seed": 903,
+   "set": "W",
+   "task": {
+    "clicks": {},
+    "cls": "set_value",
+    "desc_en": "WPF fixture: slider by name",
+    "desc_ru": "WPF: slider",
+    "kind": "success",
+    "name": "slider_name",
+    "steps": [
+     {
+      "id": "a",
+      "op": "set_value",
+      "target": {
+       "name": "Umber37",
+       "role": "Slider"
+      },
+      "value": "63"
+     }
+    ],
+    "strategy": "name",
+    "values": {
+     "slider": "63"
+    }
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-000",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np01_short_en)",
+    "desc_ru": "Задать текст в Блокноте (np01_short_en)",
+    "kind": "success",
+    "name": "np01_short_en",
+    "sel": {
+     "role": "Edit"
+    },
+    "value": "Hello from the holdout suite"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-001",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np02_short_ru)",
+    "desc_ru": "Задать текст в Блокноте (np02_short_ru)",
+    "kind": "success",
+    "name": "np02_short_ru",
+    "sel": {
+     "automation_id": "15",
+     "role": "Edit"
+    },
+    "value": "Привет, это тест холдаут"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-002",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np03_digits)",
+    "desc_ru": "Задать текст в Блокноте (np03_digits)",
+    "kind": "success",
+    "name": "np03_digits",
+    "sel": {
+     "automation_id": "15",
+     "role": "Edit"
+    },
+    "value": "20261210 0123456789"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-003",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np04_multiline_crlf)",
+    "desc_ru": "Задать текст в Блокноте (np04_multiline_crlf)",
+    "kind": "success",
+    "name": "np04_multiline_crlf",
+    "sel": {
+     "role": "Edit"
+    },
+    "value": "line one\r\nline two\r\nline three"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-004",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np05_unicode_mix)",
+    "desc_ru": "Задать текст в Блокноте (np05_unicode_mix)",
+    "kind": "success",
+    "name": "np05_unicode_mix",
+    "sel": {
+     "automation_id": "15",
+     "role": "Edit"
+    },
+    "value": "Ünïcödé ✓ — 日本語 — Привіт"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-005",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np06_symbols)",
+    "desc_ru": "Задать текст в Блокноте (np06_symbols)",
+    "kind": "success",
+    "name": "np06_symbols",
+    "sel": {
+     "automation_id": "15",
+     "role": "Edit"
+    },
+    "value": "{[()]} <tag attr=\"x\"> & % $ # @ ! ~ ^ | \\ /"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-006",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np07_long_5000)",
+    "desc_ru": "Задать текст в Блокноте (np07_long_5000)",
+    "kind": "success",
+    "name": "np07_long_5000",
+    "sel": {
+     "role": "Edit"
+    },
+    "value": "The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The q"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-007",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np08_leading_trailing_space)",
+    "desc_ru": "Задать текст в Блокноте (np08_leading_trailing_space)",
+    "kind": "success",
+    "name": "np08_leading_trailing_space",
+    "sel": {
+     "automation_id": "15",
+     "role": "Edit"
+    },
+    "value": "   padded text   "
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-008",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np09_tabs)",
+    "desc_ru": "Задать текст в Блокноте (np09_tabs)",
+    "kind": "success",
+    "name": "np09_tabs",
+    "sel": {
+     "automation_id": "15",
+     "role": "Edit"
+    },
+    "value": "col1\tcol2\tcol3"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-009",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np10_empty_after_text)",
+    "desc_ru": "Задать текст в Блокноте (np10_empty_after_text)",
+    "kind": "success",
+    "name": "np10_empty_after_text",
+    "sel": {
+     "role": "Edit"
+    },
+    "value": ""
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-010",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np11_json_like)",
+    "desc_ru": "Задать текст в Блокноте (np11_json_like)",
+    "kind": "success",
+    "name": "np11_json_like",
+    "sel": {
+     "automation_id": "15",
+     "role": "Edit"
+    },
+    "value": "{\"a\": 1, \"b\": [1, 2, 3], \"c\": \"x\"}"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-011",
+   "set": "W",
+   "task": {
+    "desc_en": "Set Notepad text (np12_url)",
+    "desc_ru": "Задать текст в Блокноте (np12_url)",
+    "kind": "success",
+    "name": "np12_url",
+    "sel": {
+     "automation_id": "15",
+     "role": "Edit"
+    },
+    "value": "https://example.com/path?q=1&r=2#frag"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-012",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np12_no_target_0",
+    "sel": {
+     "automation_id": "999",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 0"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-013",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np13_no_target_1",
+    "sel": {
+     "automation_id": "15",
+     "role": "Button"
+    },
+    "value": "MUST NOT APPEAR 1"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-014",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np14_no_target_2",
+    "sel": {
+     "name": "No such control",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 2"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-015",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np15_no_target_3",
+    "sel": {
+     "name": "Нет такого элемента",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 3"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-016",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np16_no_target_0",
+    "sel": {
+     "automation_id": "999",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 4"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-017",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np17_no_target_1",
+    "sel": {
+     "automation_id": "15",
+     "role": "Button"
+    },
+    "value": "MUST NOT APPEAR 5"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-018",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np18_no_target_2",
+    "sel": {
+     "name": "No such control",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 6"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-019",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np19_no_target_3",
+    "sel": {
+     "name": "Нет такого элемента",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 7"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-020",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np20_no_target_0",
+    "sel": {
+     "automation_id": "999",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 8"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-021",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np21_no_target_1",
+    "sel": {
+     "automation_id": "15",
+     "role": "Button"
+    },
+    "value": "MUST NOT APPEAR 9"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-022",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np22_no_target_2",
+    "sel": {
+     "name": "No such control",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 10"
+   }
+  },
+  {
+   "app": "notepad",
+   "id": "W-notepad-023",
+   "set": "W",
+   "task": {
+    "desc_en": "Nonexistent / wrong-role target must be refused and leave Notepad untouched",
+    "desc_ru": "Несуществующая цель должна быть отклонена",
+    "kind": "no_target",
+    "name": "np23_no_target_3",
+    "sel": {
+     "name": "Нет такого элемента",
+     "role": "Edit"
+    },
+    "value": "MUST NOT APPEAR 11"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-000",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "check"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-001",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "btn_id_0"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-002",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "delayed"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-003",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "text"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-004",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "dup_name_only_ambiguous"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-005",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "combo"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-006",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "btn_id_3"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-007",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "text_cyr"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-008",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "disabled"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-009",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "btn_role_name"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-010",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "slider"
+   }
+  },
+  {
+   "app": "chrome",
+   "id": "W-chrome-011",
+   "seed": 951,
+   "set": "W",
+   "task": {
+    "desc_en": "chrome-test local page, layer A (UIA)",
+    "kind": "success",
+    "name": "no_target"
+   }
+  }
+ ],
+ "version": 1
+}

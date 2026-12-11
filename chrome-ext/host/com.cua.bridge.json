@@ -1,0 +1,9 @@
+{
+ "name": "com.cua.bridge",
+ "description": "CUA Bridge",
+ "path": "<REPO>\\chrome-ext\\host\\host.bat",
+ "type": "stdio",
+ "allowed_origins": [
+  "chrome-extension://hicjodiiemfefckmcjaddgndjpfigpdd/"
+ ]
+}

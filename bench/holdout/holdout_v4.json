@@ -1,0 +1,1645 @@
+{
+ "chrome_seeds": [
+  1101,
+  1102,
+  1103
+ ],
+ "tasks": [
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "👨‍👩‍👧 699 ❤️ 🇺🇦",
+   "id": "V4-notepad-000",
+   "kind": "success",
+   "name": "np_zwj_emoji",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "👨‍👩‍👧 699 ❤️ 🇺🇦"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "#491 ## ### %s %d {{}} $x ${y}",
+   "id": "V4-notepad-001",
+   "kind": "success",
+   "name": "np_hash",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "#491 ## ### %s %d {{}} $x ${y}"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. ",
+   "id": "V4-notepad-002",
+   "kind": "success",
+   "name": "np_long_12000",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. "
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "日本語のテスト 466 中文测试 한국어 466",
+   "id": "V4-notepad-003",
+   "kind": "success",
+   "name": "np_cjk",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "日本語のテスト 466 中文测试 한국어 466"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "\\\\server\\share\\dir 880\\f.txt",
+   "id": "V4-notepad-004",
+   "kind": "success",
+   "name": "np_unc",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "\\\\server\\share\\dir 880\\f.txt"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "line\\n literal backslash-n 776",
+   "id": "V4-notepad-005",
+   "kind": "success",
+   "name": "np_literal_bs",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "line\\n literal backslash-n 776"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "שלום 788 עולם — مرحبا 788",
+   "id": "V4-notepad-006",
+   "kind": "success",
+   "name": "np_rtl",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "שלום 788 עולם — مرحبا 788"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "a    b     c 422",
+   "id": "V4-notepad-007",
+   "kind": "success",
+   "name": "np_inner_spaces",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "a    b     c 422"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. ",
+   "id": "V4-notepad-008",
+   "kind": "success",
+   "name": "np_ru_long",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. "
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "col1\tcol2\tcol269\r\nv1\tv2\tv3",
+   "id": "V4-notepad-009",
+   "kind": "success",
+   "name": "np_tabs",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "col1\tcol2\tcol269\r\nv1\tv2\tv3"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "SELECT * FROM t WHERE id = 720; -- comment\r\nDROP TABLE x;",
+   "id": "V4-notepad-010",
+   "kind": "success",
+   "name": "np_sql",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "SELECT * FROM t WHERE id = 720; -- comment\r\nDROP TABLE x;"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text",
+   "expect": "\"double\" 'single' `tick` «guil 340» „low”",
+   "id": "V4-notepad-011",
+   "kind": "success",
+   "name": "np_quotes",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "\"double\" 'single' `tick` «guil 340» „low”"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text2",
+   "expect": "3.14159 898 -42 1e10 0x898",
+   "id": "V4-notepad-012",
+   "kind": "success",
+   "name": "np_overwrite_url_numbers",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "https://example.com/a?b=999&c=d%20e#frag"
+    },
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "3.14159 898 -42 1e10 0x898"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text2",
+   "expect": " x851",
+   "id": "V4-notepad-013",
+   "kind": "success",
+   "name": "np_overwrite_two_lines_ru_lead_space",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "строка 532\r\nвторая строка\r\n"
+    },
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": " x851"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text2",
+   "expect": "日本語のテスト 466 中文测试 한국어 466",
+   "id": "V4-notepad-014",
+   "kind": "success",
+   "name": "np_idem_cjk",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "日本語のテスト 466 中文测试 한국어 466"
+    },
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "日本語のテスト 466 中文测试 한국어 466"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "text2",
+   "expect": "\\\\server\\share\\dir 880\\f.txt",
+   "id": "V4-notepad-015",
+   "kind": "success",
+   "name": "np_idem_unc",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "\\\\server\\share\\dir 880\\f.txt"
+    },
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Edit"
+     },
+     "value": "\\\\server\\share\\dir 880\\f.txt"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-notepad-016",
+   "kind": "refuse",
+   "name": "np_refuse_0",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "name": "Phantom92",
+      "role": "Edit"
+     },
+     "value": "must not appear 11"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-notepad-017",
+   "kind": "refuse",
+   "name": "np_refuse_1",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "automation_id": "ghost_28",
+      "role": "Edit"
+     },
+     "value": "must not appear 88"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-notepad-018",
+   "kind": "refuse",
+   "name": "np_refuse_2",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "name": "Призрак 37",
+      "role": "Button"
+     },
+     "value": "must not appear 82"
+    }
+   ]
+  },
+  {
+   "app": "notepad",
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-notepad-019",
+   "kind": "refuse",
+   "name": "np_refuse_3",
+   "oracle": "edit",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "name": "Void97",
+      "role": "Slider"
+     },
+     "value": "must not appear 85"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text",
+   "expect": "Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. ",
+   "id": "V4-wordpad-000",
+   "kind": "success",
+   "name": "wp_long_12000",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. Alpha bravo 965 charlie. "
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text",
+   "expect": "#491 ## ### %s %d {{}} $x ${y}",
+   "id": "V4-wordpad-001",
+   "kind": "success",
+   "name": "wp_hash",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "#491 ## ### %s %d {{}} $x ${y}"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text",
+   "expect": "line\\n literal backslash-n 776",
+   "id": "V4-wordpad-002",
+   "kind": "success",
+   "name": "wp_literal_bs",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "line\\n literal backslash-n 776"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text",
+   "expect": "https://example.com/a?b=999&c=d%20e#frag",
+   "id": "V4-wordpad-003",
+   "kind": "success",
+   "name": "wp_url",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "https://example.com/a?b=999&c=d%20e#frag"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text",
+   "expect": "\"double\" 'single' `tick` «guil 340» „low”",
+   "id": "V4-wordpad-004",
+   "kind": "success",
+   "name": "wp_quotes",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "\"double\" 'single' `tick` «guil 340» „low”"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text",
+   "expect": "日本語のテスト 466 中文测试 한국어 466",
+   "id": "V4-wordpad-005",
+   "kind": "success",
+   "name": "wp_cjk",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "日本語のテスト 466 中文测试 한국어 466"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text",
+   "expect": "שלום 788 עולם — مرحبا 788",
+   "id": "V4-wordpad-006",
+   "kind": "success",
+   "name": "wp_rtl",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "שלום 788 עולם — مرحبا 788"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text",
+   "expect": "def f_667(x):\r\n    return x ** 2  # ok\r\n",
+   "id": "V4-wordpad-007",
+   "kind": "success",
+   "name": "wp_code",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "def f_667(x):\r\n    return x ** 2  # ok\r\n"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text2",
+   "expect": "3.14159 898 -42 1e10 0x898",
+   "id": "V4-wordpad-008",
+   "kind": "success",
+   "name": "wp_overwrite_sql_numbers",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "SELECT * FROM t WHERE id = 720; -- comment\r\nDROP TABLE x;"
+    },
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "3.14159 898 -42 1e10 0x898"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "text2",
+   "expect": "Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. ",
+   "id": "V4-wordpad-009",
+   "kind": "success",
+   "name": "wp_overwrite_inner_spaces_ru_long",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "a    b     c 422"
+    },
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Document"
+     },
+     "value": "Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. Съешь же ещё этих мягких французских булок 958, да выпей чаю. "
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-wordpad-010",
+   "kind": "refuse",
+   "name": "wp_refuse_0",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "name": "Ghost45",
+      "role": "Document"
+     },
+     "value": "must not appear 59"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-wordpad-011",
+   "kind": "refuse",
+   "name": "wp_refuse_1",
+   "oracle": "rich",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "name": "Void58",
+      "role": "ComboBox"
+     },
+     "value": "must not appear 99"
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "slider",
+   "expect": null,
+   "id": "V4-wordpad-012",
+   "kind": "success",
+   "name": "wp_zoom_0",
+   "oracle": "slider",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Slider"
+     },
+     "value": null
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "slider",
+   "expect": null,
+   "id": "V4-wordpad-013",
+   "kind": "success",
+   "name": "wp_zoom_1",
+   "oracle": "slider",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Slider"
+     },
+     "value": null
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "slider",
+   "expect": null,
+   "id": "V4-wordpad-014",
+   "kind": "success",
+   "name": "wp_zoom_2",
+   "oracle": "slider",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Slider"
+     },
+     "value": null
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "slider",
+   "expect": null,
+   "id": "V4-wordpad-015",
+   "kind": "success",
+   "name": "wp_zoom_3",
+   "oracle": "slider",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Slider"
+     },
+     "value": null
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "tab",
+   "expect": "Вид",
+   "id": "V4-wordpad-016",
+   "kind": "success",
+   "name": "wp_tab_view_0",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Вид",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "tab",
+   "expect": "Главная",
+   "id": "V4-wordpad-017",
+   "kind": "success",
+   "name": "wp_tab_home_1",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Главная",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "tab",
+   "expect": "Вид",
+   "id": "V4-wordpad-018",
+   "kind": "success",
+   "name": "wp_tab_view_2",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Вид",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "tab",
+   "expect": "Главная",
+   "id": "V4-wordpad-019",
+   "kind": "success",
+   "name": "wp_tab_home_3",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Главная",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "tab2",
+   "expect": "Главная",
+   "id": "V4-wordpad-020",
+   "kind": "success",
+   "name": "wp_tabseq_0",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Вид",
+      "role": "TabItem"
+     }
+    },
+    {
+     "op": "select",
+     "target": {
+      "name": "Главная",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "wordpad",
+   "cls": "tab2",
+   "expect": "Главная",
+   "id": "V4-wordpad-021",
+   "kind": "success",
+   "name": "wp_tabseq_1",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Вид",
+      "role": "TabItem"
+     }
+    },
+    {
+     "op": "select",
+     "target": {
+      "name": "Главная",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "shape",
+   "expect": "Линия",
+   "id": "V4-paint-000",
+   "kind": "success",
+   "name": "pt_shape_Линия",
+   "oracle": "ps_item",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Линия",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "shape",
+   "expect": "Молния",
+   "id": "V4-paint-001",
+   "kind": "success",
+   "name": "pt_shape_Молния",
+   "oracle": "ps_item",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Молния",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "shape",
+   "expect": "Прямоугольник",
+   "id": "V4-paint-002",
+   "kind": "success",
+   "name": "pt_shape_Прямоугольник",
+   "oracle": "ps_item",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Прямоугольник",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "shape",
+   "expect": "Пятиконечная звезда",
+   "id": "V4-paint-003",
+   "kind": "success",
+   "name": "pt_shape_Пятиконечная звезда",
+   "oracle": "ps_item",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Пятиконечная звезда",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "shape",
+   "expect": "Кривая",
+   "id": "V4-paint-004",
+   "kind": "success",
+   "name": "pt_shape_Кривая",
+   "oracle": "ps_item",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Кривая",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "shape",
+   "expect": "Сердце",
+   "id": "V4-paint-005",
+   "kind": "success",
+   "name": "pt_shape_Сердце",
+   "oracle": "ps_item",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Сердце",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "shape2",
+   "expect": "Овал",
+   "id": "V4-paint-006",
+   "kind": "success",
+   "name": "pt_shapeseq_0",
+   "oracle": "ps_item",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Шестиугольник",
+      "role": "ListItem"
+     }
+    },
+    {
+     "op": "select",
+     "target": {
+      "name": "Овал",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "shape2",
+   "expect": "Треугольник",
+   "id": "V4-paint-007",
+   "kind": "success",
+   "name": "pt_shapeseq_1",
+   "oracle": "ps_item",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Ромб",
+      "role": "ListItem"
+     }
+    },
+    {
+     "op": "select",
+     "target": {
+      "name": "Треугольник",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "tab",
+   "expect": "Вид",
+   "id": "V4-paint-008",
+   "kind": "success",
+   "name": "pt_tab_view_0",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Вид",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "tab",
+   "expect": "Главная",
+   "id": "V4-paint-009",
+   "kind": "success",
+   "name": "pt_tab_home_1",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Главная",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "tab",
+   "expect": "Вид",
+   "id": "V4-paint-010",
+   "kind": "success",
+   "name": "pt_tab_view_2",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Вид",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "tab",
+   "expect": "Главная",
+   "id": "V4-paint-011",
+   "kind": "success",
+   "name": "pt_tab_home_3",
+   "oracle": "ps_tab",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Главная",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "slider",
+   "expect": null,
+   "id": "V4-paint-012",
+   "kind": "success",
+   "name": "pt_zoom_0",
+   "oracle": "slider",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Slider"
+     },
+     "value": null
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "slider",
+   "expect": null,
+   "id": "V4-paint-013",
+   "kind": "success",
+   "name": "pt_zoom_1",
+   "oracle": "slider",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Slider"
+     },
+     "value": null
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "slider",
+   "expect": null,
+   "id": "V4-paint-014",
+   "kind": "success",
+   "name": "pt_zoom_2",
+   "oracle": "slider",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Slider"
+     },
+     "value": null
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "slider",
+   "expect": null,
+   "id": "V4-paint-015",
+   "kind": "success",
+   "name": "pt_zoom_3",
+   "oracle": "slider",
+   "steps": [
+    {
+     "op": "set_value",
+     "target": {
+      "role": "Slider"
+     },
+     "value": null
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "refuse",
+   "expect": "Вид",
+   "id": "V4-paint-016",
+   "kind": "refuse",
+   "name": "pt_refuse_0",
+   "oracle": "ps_tab_state",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "Absent74",
+      "role": "TabItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "paint",
+   "cls": "refuse",
+   "expect": "Вид",
+   "id": "V4-paint-017",
+   "kind": "refuse",
+   "name": "pt_refuse_1",
+   "oracle": "ps_tab_state",
+   "steps": [
+    {
+     "op": "select",
+     "target": {
+      "name": "NoShape 80",
+      "role": "ListItem"
+     }
+    }
+   ]
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_id",
+    "p": 1
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-000",
+   "kind": "success",
+   "name": "ch_click_id",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_id",
+    "p": 2
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-001",
+   "kind": "success",
+   "name": "ch_click_id",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_rn",
+    "p": 4
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-002",
+   "kind": "success",
+   "name": "ch_click_rn",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "fill_id",
+    "p": "Ünïcöde ключ 99"
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-003",
+   "kind": "success",
+   "name": "ch_fill_id",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "check",
+    "p": 0
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-004",
+   "kind": "success",
+   "name": "ch_check",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "check",
+    "p": 2
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-005",
+   "kind": "success",
+   "name": "ch_check",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "slider",
+    "p": 23
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-006",
+   "kind": "success",
+   "name": "ch_slider",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "dup",
+    "p": 0
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-007",
+   "kind": "success",
+   "name": "ch_dup",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "refuse_dup",
+    "p": 0
+   },
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-chrome-008",
+   "kind": "refuse",
+   "name": "ch_refuse_dup",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "refuse_disabled",
+    "p": 0
+   },
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-chrome-009",
+   "kind": "refuse",
+   "name": "ch_refuse_disabled",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "delayed",
+    "p": 0
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-010",
+   "kind": "success",
+   "name": "ch_delayed",
+   "oracle": "page",
+   "page": 0,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_id",
+    "p": 0
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-011",
+   "kind": "success",
+   "name": "ch_click_id",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_rn",
+    "p": 1
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-012",
+   "kind": "success",
+   "name": "ch_click_rn",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_rn",
+    "p": 3
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-013",
+   "kind": "success",
+   "name": "ch_click_rn",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "fill_rn",
+    "p": "line with 'quotes' & <tags> 54"
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-014",
+   "kind": "success",
+   "name": "ch_fill_rn",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "check",
+    "p": 1
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-015",
+   "kind": "success",
+   "name": "ch_check",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "slider",
+    "p": 91
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-016",
+   "kind": "success",
+   "name": "ch_slider",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "dup",
+    "p": 1
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-017",
+   "kind": "success",
+   "name": "ch_dup",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "refuse_noid",
+    "p": 0
+   },
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-chrome-018",
+   "kind": "refuse",
+   "name": "ch_refuse_noid",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "refuse_dup",
+    "p": 0
+   },
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-chrome-019",
+   "kind": "refuse",
+   "name": "ch_refuse_dup",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "delayed",
+    "p": 0
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-020",
+   "kind": "success",
+   "name": "ch_delayed",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "select",
+    "p": 1
+   },
+   "cls": "select",
+   "expect": null,
+   "id": "V4-chrome-021",
+   "kind": "success",
+   "name": "ch_select",
+   "oracle": "page",
+   "page": 1,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_id",
+    "p": 5
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-022",
+   "kind": "success",
+   "name": "ch_click_id",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_id",
+    "p": 4
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-023",
+   "kind": "success",
+   "name": "ch_click_id",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "click_rn",
+    "p": 2
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-024",
+   "kind": "success",
+   "name": "ch_click_rn",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "fill_id",
+    "p": "x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2x1y2"
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-025",
+   "kind": "success",
+   "name": "ch_fill_id",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "check",
+    "p": 0
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-026",
+   "kind": "success",
+   "name": "ch_check",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "slider",
+    "p": 5
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-027",
+   "kind": "success",
+   "name": "ch_slider",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "dup",
+    "p": 0
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-028",
+   "kind": "success",
+   "name": "ch_dup",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "refuse_disabled",
+    "p": 0
+   },
+   "cls": "refuse",
+   "expect": null,
+   "id": "V4-chrome-029",
+   "kind": "refuse",
+   "name": "ch_refuse_disabled",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "delayed",
+    "p": 0
+   },
+   "cls": "chrome_act",
+   "expect": null,
+   "id": "V4-chrome-030",
+   "kind": "success",
+   "name": "ch_delayed",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  },
+  {
+   "app": "chrome",
+   "chrome": {
+    "kind": "select",
+    "p": 4
+   },
+   "cls": "select",
+   "expect": null,
+   "id": "V4-chrome-031",
+   "kind": "success",
+   "name": "ch_select",
+   "oracle": "page",
+   "page": 2,
+   "steps": []
+  }
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "total_resolves": 4160,
+ "mismatches": 0,
+ "hits": 3495,
+ "misses": 1100,
+ "runs": [
+  {
+   "mutations": 50,
+   "mismatches": 0,
+   "hits": 454,
+   "misses": 122,
+   "transient_retries": 0,
+   "fast_latency": {
+    "ancestor_name": {
+     "n": 63,
+     "p50_us": 2887,
+     "p95_us": 7114
+    },
+    "id": {
+     "n": 67,
+     "p50_us": 665,
+     "p95_us": 12457
+    },
+    "id_name": {
+     "n": 58,
+     "p50_us": 632,
+     "p95_us": 1297
+    },
+    "name": {
+     "n": 48,
+     "p50_us": 693,
+     "p95_us": 1797
+    },
+    "name_upper_ws": {
+     "n": 58,
+     "p50_us": 620,
+     "p95_us": 1292
+    },
+    "nonexistent": {
+     "n": 105,
+     "p50_us": 52523,
+     "p95_us": 76530
+    },
+    "role_name": {
+     "n": 58,
+     "p50_us": 617,
+     "p95_us": 1413
+    },
+    "stale_name": {
+     "n": 63,
+     "p50_us": 675,
+     "p95_us": 60221
+    }
+   },
+   "toolkit": "winforms",
+   "seed": 501,
+   "resolves": 520,
+   "errors": 0,
+   "by_kind": {
+    "ancestor_name": 63,
+    "id": 67,
+    "id_name": 58,
+    "name": 48,
+    "name_upper_ws": 58,
+    "nonexistent": 105,
+    "role_name": 58,
+    "stale_name": 63
+   }
+  },
+  {
+   "mutations": 47,
+   "mismatches": 0,
+   "hits": 446,
+   "misses": 127,
+   "transient_retries": 0,
+   "fast_latency": {
+    "ancestor_name": {
+     "n": 65,
+     "p50_us": 3451,
+     "p95_us": 23960
+    },
+    "id": {
+     "n": 58,
+     "p50_us": 706,
+     "p95_us": 37480
+    },
+    "id_name": {
+     "n": 56,
+     "p50_us": 661,
+     "p95_us": 53402
+    },
+    "name": {
+     "n": 59,
+     "p50_us": 900,
+     "p95_us": 57235
+    },
+    "name_upper_ws": {
+     "n": 49,
+     "p50_us": 668,
+     "p95_us": 4162
+    },
+    "nonexistent": {
+     "n": 105,
+     "p50_us": 67875,
+     "p95_us": 236235
+    },
+    "role_name": {
+     "n": 66,
+     "p50_us": 567,
+     "p95_us": 5962
+    },
+    "stale_name": {
+     "n": 62,
+     "p50_us": 1022,
+     "p95_us": 171413
+    }
+   },
+   "toolkit": "winforms",
+   "seed": 502,
+   "resolves": 520,
+   "errors": 0,
+   "by_kind": {
+    "ancestor_name": 65,
+    "id": 58,
+    "id_name": 56,
+    "name": 59,
+    "name_upper_ws": 49,
+    "nonexistent": 105,
+    "role_name": 66,
+    "stale_name": 62
+   }
+  },
+  {
+   "mutations": 56,
+   "mismatches": 0,
+   "hits": 448,
+   "misses": 129,
+   "transient_retries": 0,
+   "fast_latency": {
+    "ancestor_name": {
+     "n": 68,
+     "p50_us": 3634,
+     "p95_us": 12181
+    },
+    "id": {
+     "n": 54,
+     "p50_us": 643,
+     "p95_us": 12090
+    },
+    "id_name": {
+     "n": 53,
+     "p50_us": 568,
+     "p95_us": 2051
+    },
+    "name": {
+     "n": 58,
+     "p50_us": 710,
+     "p95_us": 3549
+    },
+    "name_upper_ws": {
+     "n": 57,
+     "p50_us": 653,
+     "p95_us": 1410
+    },
+    "nonexistent": {
+     "n": 110,
+     "p50_us": 60479,
+     "p95_us": 92561
+    },
+    "role_name": {
+     "n": 58,
+     "p50_us": 659,
+     "p95_us": 3719
+    },
+    "stale_name": {
+     "n": 62,
+     "p50_us": 1004,
+     "p95_us": 61991
+    }
+   },
+   "toolkit": "winforms",
+   "seed": 503,
+   "resolves": 520,
+   "errors": 0,
+   "by_kind": {
+    "ancestor_name": 68,
+    "id": 54,
+    "id_name": 53,
+    "name": 58,
+    "name_upper_ws": 57,
+    "nonexistent": 110,
+    "role_name": 58,
+    "stale_name": 62
+   }
+  },
+  {
+   "mutations": 45,
+   "mismatches": 0,
+   "hits": 443,
+   "misses": 127,
+   "transient_retries": 0,
+   "fast_latency": {
+    "ancestor_name": {
+     "n": 56,
+     "p50_us": 3587,
+     "p95_us": 13574
+    },
+    "id": {
+     "n": 51,
+     "p50_us": 734,
+     "p95_us": 14199
+    },
+    "id_name": {
+     "n": 61,
+     "p50_us": 674,
+     "p95_us": 1483
+    },
+    "name": {
+     "n": 64,
+     "p50_us": 845,
+     "p95_us": 11241
+    },
+    "name_upper_ws": {
+     "n": 63,
+     "p50_us": 707,
+     "p95_us": 12373
+    },
+    "nonexistent": {
+     "n": 113,
+     "p50_us": 70389,
+     "p95_us": 183806
+    },
+    "role_name": {
+     "n": 54,
+     "p50_us": 650,
+     "p95_us": 8667
+    },
+    "stale_name": {
+     "n": 58,
+     "p50_us": 979,
+     "p95_us": 70461
+    }
+   },
+   "toolkit": "winforms",
+   "seed": 504,
+   "resolves": 520,
+   "errors": 0,
+   "by_kind": {
+    "ancestor_name": 56,
+    "id": 51,
+    "id_name": 61,
+    "name": 64,
+    "name_upper_ws": 63,
+    "nonexistent": 113,
+    "role_name": 54,
+    "stale_name": 58
+   }
+  },
+  {
+   "mutations": 50,
+   "mismatches": 0,
+   "hits": 422,
+   "misses": 158,
+   "transient_retries": 0,
+   "fast_latency": {
+    "ancestor_name": {
+     "n": 65,
+     "p50_us": 4736,
+     "p95_us": 35160
+    },
+    "id": {
+     "n": 70,
+     "p50_us": 13301,
+     "p95_us": 56052
+    },
+    "id_name": {
+     "n": 52,
+     "p50_us": 904,
+     "p95_us": 32403
+    },
+    "name": {
+     "n": 50,
+     "p50_us": 1252,
+     "p95_us": 40846
+    },
+    "name_upper_ws": {
+     "n": 48,
+     "p50_us": 567,
+     "p95_us": 22008
+    },
+    "nonexistent": {
+     "n": 106,
+     "p50_us": 31406,
+     "p95_us": 59685
+    },
+    "role_name": {
+     "n": 65,
+     "p50_us": 552,
+     "p95_us": 30232
+    },
+    "stale_name": {
+     "n": 64,
+     "p50_us": 1262,
+     "p95_us": 33347
+    }
+   },
+   "toolkit": "wpf",
+   "seed": 501,
+   "resolves": 520,
+   "errors": 0,
+   "by_kind": {
+    "ancestor_name": 65,
+    "id": 70,
+    "id_name": 52,
+    "name": 50,
+    "name_upper_ws": 48,
+    "nonexistent": 106,
+    "role_name": 65,
+    "stale_name": 64
+   }
+  },
+  {
+   "mutations": 49,
+   "mismatches": 0,
+   "hits": 428,
+   "misses": 146,
+   "transient_retries": 0,
+   "fast_latency": {
+    "ancestor_name": {
+     "n": 56,
+     "p50_us": 4385,
+     "p95_us": 67562
+    },
+    "id": {
+     "n": 50,
+     "p50_us": 12443,
+     "p95_us": 56581
+    },
+    "id_name": {
+     "n": 58,
+     "p50_us": 647,
+     "p95_us": 38457
+    },
+    "name": {
+     "n": 62,
+     "p50_us": 1170,
+     "p95_us": 26337
+    },
+    "name_upper_ws": {
+     "n": 59,
+     "p50_us": 566,
+     "p95_us": 26321
+    },
+    "nonexistent": {
+     "n": 103,
+     "p50_us": 23734,
+     "p95_us": 100497
+    },
+    "role_name": {
+     "n": 73,
+     "p50_us": 555,
+     "p95_us": 24203
+    },
+    "stale_name": {
+     "n": 59,
+     "p50_us": 1156,
+     "p95_us": 28869
+    }
+   },
+   "toolkit": "wpf",
+   "seed": 502,
+   "resolves": 520,
+   "errors": 0,
+   "by_kind": {
+    "ancestor_name": 56,
+    "id": 50,
+    "id_name": 58,
+    "name": 62,
+    "name_upper_ws": 59,
+    "nonexistent": 103,
+    "role_name": 73,
+    "stale_name": 59
+   }
+  },
+  {
+   "mutations": 49,
+   "mismatches": 0,
+   "hits": 429,
+   "misses": 147,
+   "transient_retries": 0,
+   "fast_latency": {
+    "ancestor_name": {
+     "n": 66,
+     "p50_us": 4142,
+     "p95_us": 36922
+    },
+    "id": {
+     "n": 54,
+     "p50_us": 11560,
+     "p95_us": 30637
+    },
+    "id_name": {
+     "n": 54,
+     "p50_us": 698,
+     "p95_us": 7436
+    },
+    "name": {
+     "n": 55,
+     "p50_us": 1133,
+     "p95_us": 25876
+    },
+    "name_upper_ws": {
+     "n": 56,
+     "p50_us": 571,
+     "p95_us": 35798
+    },
+    "nonexistent": {
+     "n": 107,
+     "p50_us": 27099,
+     "p95_us": 74078
+    },
+    "role_name": {
+     "n": 60,
+     "p50_us": 562,
+     "p95_us": 33370
+    },
+    "stale_name": {
+     "n": 68,
+     "p50_us": 1266,
+     "p95_us": 34778
+    }
+   },
+   "toolkit": "wpf",
+   "seed": 503,
+   "resolves": 520,
+   "errors": 0,
+   "by_kind": {
+    "ancestor_name": 66,
+    "id": 54,
+    "id_name": 54,
+    "name": 55,
+    "name_upper_ws": 56,
+    "nonexistent": 107,
+    "role_name": 60,
+    "stale_name": 68
+   }
+  },
+  {
+   "mutations": 42,
+   "mismatches": 0,
+   "hits": 425,
+   "misses": 144,
+   "transient_retries": 0,
+   "fast_latency": {
+    "ancestor_name": {
+     "n": 49,
+     "p50_us": 5048,
+     "p95_us": 37853
+    },
+    "id": {
+     "n": 53,
+     "p50_us": 13977,
+     "p95_us": 56571
+    },
+    "id_name": {
+     "n": 73,
+     "p50_us": 744,
+     "p95_us": 25151
+    },
+    "name": {
+     "n": 66,
+     "p50_us": 1375,
+     "p95_us": 32295
+    },
+    "name_upper_ws": {
+     "n": 63,
+     "p50_us": 554,
+     "p95_us": 24430
+    },
+    "nonexistent": {
+     "n": 101,
+     "p50_us": 28138,
+     "p95_us": 99188
+    },
+    "role_name": {
+     "n": 46,
+     "p50_us": 676,
+     "p95_us": 24646
+    },
+    "stale_name": {
+     "n": 69,
+     "p50_us": 1183,
+     "p95_us": 69215
+    }
+   },
+   "toolkit": "wpf",
+   "seed": 504,
+   "resolves": 520,
+   "errors": 0,
+   "by_kind": {
+    "ancestor_name": 49,
+    "id": 53,
+    "id_name": 73,
+    "name": 66,
+    "name_upper_ws": 63,
+    "nonexistent": 101,
+    "role_name": 46,
+    "stale_name": 69
+   }
+  }
+ ]
+}

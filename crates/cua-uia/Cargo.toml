@@ -1,0 +1,25 @@
+[package]
+name = "cua-uia"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+cua-protocol.workspace = true
+windows.workspace = true
+windows-core = "0.61"
+
+[[bin]]
+name = "cua-uia-worker"
+path = "src/bin/worker.rs"
+
+[[bin]]
+name = "cua-uia-profile"
+path = "src/bin/profile.rs"
+
+[[bin]]
+name = "cua-uia-equiv"
+path = "src/bin/equiv.rs"

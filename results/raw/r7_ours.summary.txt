@@ -1,0 +1,19 @@
+ALL                  n= 41 pass= 41 (100.0%) CP95-lower=0.914 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+app chrome           n= 10 pass= 10 (100.0%) CP95-lower=0.692 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+app notepad          n= 10 pass= 10 (100.0%) CP95-lower=0.692 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+app paint            n= 11 pass= 11 (100.0%) CP95-lower=0.715 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+app wordpad          n= 10 pass= 10 (100.0%) CP95-lower=0.692 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class chrome_act     n=  7 pass=  7 (100.0%) CP95-lower=0.590 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class refusal        n=  6 pass=  6 (100.0%) CP95-lower=0.541 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class select         n=  1 pass=  1 (100.0%) CP95-lower=0.025 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class shape          n=  3 pass=  3 (100.0%) CP95-lower=0.292 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class shape2         n=  1 pass=  1 (100.0%) CP95-lower=0.025 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class slider         n=  2 pass=  2 (100.0%) CP95-lower=0.158 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class tab            n=  4 pass=  4 (100.0%) CP95-lower=0.398 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class text           n=  7 pass=  7 (100.0%) CP95-lower=0.590 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class text2          n=  4 pass=  4 (100.0%) CP95-lower=0.398 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class text_long      n=  2 pass=  2 (100.0%) CP95-lower=0.158 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class zoom_level     n=  2 pass=  2 (100.0%) CP95-lower=0.158 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class zoom_level2    n=  1 pass=  1 (100.0%) CP95-lower=0.025 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+class zoom_offladder n=  1 pass=  1 (100.0%) CP95-lower=0.025 false_success=0 wrong_target=0 steals=0 oracle_missing=0
+latency of PASSED tasks (wall_ms): p50=65.4 p95=451.8 p99=562.6 n=41

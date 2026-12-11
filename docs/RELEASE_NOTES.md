@@ -1,0 +1,59 @@
+# CUA Runtime 1.0.0-rc2 - release notes
+
+This is a release candidate, not 1.0.0: some gates FAIL (see Known limits; the mix latency gate is the main one). Numbers and caveats are in [RESULTS.md](RESULTS.md); every figure comes from a file under `results/raw/`. Anything not measured is marked as such.
+
+## What it is
+
+A Windows background-GUI runtime: a named-pipe daemon (`cua-daemon`), a CLI (`cua`), a stdio MCP server (`cua-mcp`, 9 tools) and a UI Automation worker (`cua-uia-worker`). Actions go through UIA patterns and verified state reads, not synthetic foreground input. A call returns `verified_success` only if the post-state was read back and matches; otherwise it returns a refusal, `needs_foreground` or a not-verified status.
+
+## New in rc2
+
+- **Op::Stroke (drawing on a canvas).** Physical, foreground-only (no background route exists: Paint activates itself on background input). It takes the input lease, refuses any point outside the canvas before pressing a button (canvas-only hit-test), and reports success only if an independent PrintWindow diff shows at least 8 changed pixels inside the stroke's bounding box and none outside. Gate (n=24): run 0 8/24 FAIL, run 1 24/24, run 2 24/24 with negative border strokes 2/4, run 3 24/24 with negatives 4/4; 0 foreground steals. Verified at 96 DPI only.
+- **Showcase.** `docs/showcase/flower.png`: Claude drawing a flower in Paint through the MCP server (recognisable, off-centre, angular curves). A second attempt failed (a stroke at the canvas edge hit the Paint frame; this found the bug fixed by the canvas-only hit-test); a third was not accepted.
+- **R7 head-to-head** (41 frozen tasks, adapters without an LLM): ours 41/41, cua-driver 0.38 30/41, Windows-MCP 0.9.1 23/41, open-computer-use 1.1.1 17/41. Own task list, thin deterministic competitor adapters, n=41.
+- **Regression on the current build.** Strict equivalence: 4160 resolves, 0 mismatches. Background mix, seeds 101-135: 1260/1260, 0 false_success, 0 wrong_target, 0 steals; latency p50/p95/p99 = 14.7/410.6/425.5 ms (the latency gate still FAILS).
+
+## What works in the background
+
+Pre-registered holdout runs (frozen task list with sha256, independent oracle, foreground monitor). All had 0 steals and 0 wrong_target.
+
+| Holdout | Result |
+|---|---|
+| v1 | 114/118 |
+| v2 | 47/63 |
+| v3 run 1 | 55/71 (oracle-blind: 12 false_success counted against us; 66/71 with the corrected oracle) |
+| v4 | 85/92 |
+| v5 | 89/90, CP95 lower bound 0.940 (single run; not claimed as a 95 % lower bound) |
+
+Classes covered: Notepad/WordPad text (set_value, long strings), WordPad slider and tabs, Paint tabs/zoom/shape selection, Chrome fixture controls (button, textbox, checkbox, slider, duplicate-label groups, delayed state), and deliberate refusals (ambiguous target, disabled control, missing id).
+
+## With Claude (Sonnet), 30 tasks, same prompts, independent oracle
+
+| Arm | success | false claims | steals | tool calls | cost | 
+|---|---|---|---|---|---|
+| ours, first run | 23/30 | 1 | 0 | 115 | $1.14 |
+| stock cua-driver, first run | 21/30 | 1 | 15 | 199 | $2.85 |
+| ours, rerun after fixes | 29/30 | 0 | 0 | 99 | $1.03 |
+
+23 vs 21 is not a significant difference; the steal, call and cost differences are larger. **The fixes behind the rerun were made after seeing the first-run failures on these same tasks, so 29/30 is not out-of-sample, and the competitor arm was not rerun.** The remaining failure is `R4-wp-04` (WordPad zoom exactly 200 %).
+
+## Known limits
+
+1. **Latency gate FAIL.** Gate: p95 <= 150 ms, p99 <= 350 ms. Measured p95/p99 about 410-417 / 425-478 ms across four runs; the 400 ms delayed-state timer in the fixture sets the tail, p50 is 14-18 ms.
+2. **HTML `<select>` in Chrome in the background is unsupported.**
+3. **Launching classic Calculator, Explorer and Settings steals the foreground.** Control of an already running instance is not validated.
+4. **Background canvas drawing is impossible** (Paint self-activates); drawing exists only as foreground `Op::Stroke`.
+5. **R4-wp-04** (zoom 200 %) fails: slider positions give 196 % or 204 %.
+6. Op::Stroke verified at 96 DPI only. Windows only; one machine; one Chrome build; no multi-monitor or high-DPI matrix; elevated windows and games not validated.
+7. R7 and R4 are small samples (n=41, n=30).
+8. The legacy trackbar route was removed; slider results from before that change are not cited.
+
+## Install
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1      # from source: builds release and creates dist\ + SHA256SUMS; from the release zip: prints the config
+powershell -ExecutionPolicy Bypass -File scripts\smoke_dist.ps1   # no-GUI smoke of dist\ (add -Gates for fmt/clippy/test)
+powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1    # removes dist\ and runtime state
+```
+
+`install.ps1` registers nothing in your global Claude config; it prints the MCP snippet and a `claude mcp add` line for you to run. Contents: `bin\{cua,cua-daemon,cua-mcp,cua-uia-worker}.exe`, `skill\cua\SKILL.md`, `skills\`, `mcp-config.snippet.json`. The optional OCR tool (`cua-vision`) and dev tools are not packaged.
