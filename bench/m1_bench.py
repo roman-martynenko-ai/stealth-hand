@@ -7,6 +7,7 @@ import argparse, ctypes, json, os, random, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from baseline import Fixture, host_cpu, integrity
 from cuaclient import Daemon, prog, now
+import os as _os_fg; _os_fg.environ.setdefault("CUA_ALLOW_FOREGROUND", "1")  # dev#26: this harness uses the protocol default (foreground) delivery; owner opt-in is explicit
 
 ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 user32 = ctypes.windll.user32

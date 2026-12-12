@@ -77,6 +77,8 @@ fn main() {
                         ..Default::default()
                     },
                     value,
+                    nth: None,
+                    format: None,
                     item: None,
                     state,
                     keys: None,

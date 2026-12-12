@@ -114,6 +114,18 @@ pub fn enum_windows() -> Vec<WindowInfo> {
         .collect()
 }
 
+/// Visible top-level windows that belong to one of `pids` (info is built only for those: cheap).
+pub fn enum_windows_for(pids: &[u32]) -> Vec<WindowInfo> {
+    let mut v: Vec<HWND> = Vec::new();
+    unsafe {
+        let _ = EnumWindows(Some(enum_cb), LPARAM(&mut v as *mut Vec<HWND> as isize));
+    }
+    v.into_iter()
+        .filter(|h| unsafe { IsWindowVisible(*h).as_bool() } && pids.contains(&window_pid(*h)))
+        .map(window_info)
+        .collect()
+}
+
 pub fn window_exists(h: HWND) -> bool {
     unsafe { IsWindow(Some(h)).as_bool() }
 }
@@ -124,6 +136,26 @@ pub fn modal_of(owner: HWND) -> Option<WindowInfo> {
     enum_windows().into_iter().find(|w| {
         w.pid == pid && unsafe { GetWindow(hwnd_of(w.hwnd), GW_OWNER) }.ok() == Some(owner)
     })
+}
+
+/// GW_OWNER of a top-level window (0 when it has none).
+pub fn owner_of(h: HWND) -> u64 {
+    unsafe { GetWindow(h, GW_OWNER) }.map(hwnd_u64).unwrap_or(0)
+}
+
+/// True when `owner` is `h`'s owner or an owner further up the GW_OWNER chain.
+pub fn owned_by(h: HWND, owner: u64) -> bool {
+    let mut cur = owner_of(h);
+    for _ in 0..8 {
+        if cur == 0 {
+            return false;
+        }
+        if cur == owner {
+            return true;
+        }
+        cur = owner_of(hwnd_of(cur));
+    }
+    false
 }
 
 /// Visible top-level window of class `class` that belongs to process `pid` (e.g. a ComboLBox popup).
@@ -184,4 +216,114 @@ pub fn target_more_privileged(pid: u32) -> bool {
         (Some(me), Some(t)) => t > me,
         _ => false,
     }
+}
+
+fn is_front(h: HWND) -> bool {
+    unsafe {
+        let fg = GetForegroundWindow();
+        fg == h || GetAncestor(fg, GA_ROOT) == h
+    }
+}
+
+/// Foreground delivery only (owner rule 11.12: allowed when needed, always marked by the caller):
+/// bring the target root window to the front. No-op when it already is. First AttachThreadInput to the
+/// current foreground thread (no synthetic input); if Windows' foreground lock still refuses, one ALT tap
+/// lifts it. Returns whether the window is foreground afterwards.
+pub fn bring_to_front(h: HWND) -> bool {
+    use windows::Win32::System::Threading::{AttachThreadInput, GetCurrentThreadId};
+    use windows::Win32::UI::Input::KeyboardAndMouse::{
+        SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, VK_MENU,
+    };
+    if !window_exists(h) {
+        return false;
+    }
+    if is_front(h) {
+        return true;
+    }
+    unsafe {
+        if IsIconic(h).as_bool() {
+            let _ = ShowWindow(h, SW_RESTORE);
+        }
+        let fg = GetForegroundWindow();
+        let fg_tid = GetWindowThreadProcessId(fg, None);
+        let me = GetCurrentThreadId();
+        let attached = fg_tid != 0 && fg_tid != me && AttachThreadInput(me, fg_tid, true).as_bool();
+        let _ = BringWindowToTop(h);
+        let _ = SetForegroundWindow(h);
+        if attached {
+            let _ = AttachThreadInput(me, fg_tid, false);
+        }
+        for _ in 0..10 {
+            if is_front(h) {
+                return true;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        let k = |up: bool| INPUT {
+            r#type: INPUT_KEYBOARD,
+            Anonymous: INPUT_0 {
+                ki: KEYBDINPUT {
+                    wVk: VK_MENU,
+                    dwFlags: if up {
+                        KEYEVENTF_KEYUP
+                    } else {
+                        Default::default()
+                    },
+                    ..Default::default()
+                },
+            },
+        };
+        SendInput(&[k(false), k(true)], std::mem::size_of::<INPUT>() as i32);
+        let _ = SetForegroundWindow(h);
+        for _ in 0..15 {
+            if is_front(h) {
+                // let the worker's human-activity check see our ALT tap as old input
+                std::thread::sleep(std::time::Duration::from_millis(200));
+                return true;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        false
+    }
+}
+
+/// Full image path of a process (None when it cannot be opened/queried, e.g. a protected process).
+pub fn process_image(pid: u32) -> Option<String> {
+    use windows::core::PWSTR;
+    use windows::Win32::System::Threading::{QueryFullProcessImageNameW, PROCESS_NAME_WIN32};
+    if pid == 0 {
+        return None;
+    }
+    unsafe {
+        let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
+        let mut buf = vec![0u16; 1024];
+        let mut n = buf.len() as u32;
+        let r = QueryFullProcessImageNameW(h, PROCESS_NAME_WIN32, PWSTR(buf.as_mut_ptr()), &mut n);
+        let _ = CloseHandle(h);
+        r.ok()?;
+        Some(String::from_utf16_lossy(&buf[..n as usize]))
+    }
+}
+
+/// Current foreground top-level window: (hwnd, pid, title).
+pub fn foreground_window() -> Option<(u64, u32, String)> {
+    let h = unsafe { GetForegroundWindow() };
+    if h.0.is_null() {
+        return None;
+    }
+    Some((hwnd_u64(h), window_pid(h), window_title(h)))
+}
+
+/// Distinct (pid, image path) of the processes that own a visible top-level window.
+pub fn windowed_process_images() -> Vec<(u32, String)> {
+    let mut out: Vec<(u32, String)> = Vec::new();
+    for w in enum_windows() {
+        if out.iter().any(|(p, _)| *p == w.pid) {
+            continue;
+        }
+        if let Some(i) = process_image(w.pid) {
+            out.push((w.pid, i));
+        }
+    }
+    out
 }

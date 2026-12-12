@@ -12,6 +12,7 @@ cua-protocol.workspace = true
 cua-verify.workspace = true
 windows.workspace = true
 cua-uia.workspace = true
+cua-vision = { path = "../cua-vision" }
 
 [[bin]]
 name = "cua-daemon"

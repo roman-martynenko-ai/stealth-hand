@@ -8,9 +8,12 @@
 
 use crate::geom::{Frame, Rect};
 use serde::Serialize;
+use std::collections::HashMap;
 use std::time::{Duration, Instant};
 use windows::core::{Interface, Result as WResult};
-use windows::Graphics::Capture::{Direct3D11CaptureFramePool, GraphicsCaptureItem};
+use windows::Graphics::Capture::{
+    Direct3D11CaptureFramePool, GraphicsCaptureItem, GraphicsCaptureSession,
+};
 use windows::Graphics::DirectX::Direct3D11::IDirect3DDevice;
 use windows::Graphics::DirectX::DirectXPixelFormat;
 use windows::Win32::Foundation::{HMODULE, HWND, RECT};
@@ -88,7 +91,30 @@ pub struct Capturer {
     ctx: ID3D11DeviceContext,
     winrt_dev: IDirect3DDevice,
     staging: Option<(ID3D11Texture2D, u32, u32)>,
+    live: HashMap<u64, LiveWin>,
 }
+
+/// A window capture session kept open between calls (a fresh session costs ~50 ms to the first frame; an open one
+/// delivers the latest frame at once). Closed after `LIVE_TTL` without use so the capture indicator never lingers.
+struct LiveWin {
+    pool: Direct3D11CaptureFramePool,
+    session: GraphicsCaptureSession,
+    size: (i32, i32),
+    last: Option<Image>,
+    used: Instant,
+}
+
+impl LiveWin {
+    fn close(&self) {
+        let _ = self.session.Close();
+        let _ = self.pool.Close();
+    }
+}
+
+pub const LIVE_TTL: Duration = Duration::from_millis(2500);
+const LIVE_MAX: usize = 4;
+/// How long an after-action capture waits for the compositor to deliver a frame newer than the previous one.
+const SETTLE_WAIT: Duration = Duration::from_millis(90);
 
 fn w<T>(r: WResult<T>, what: &str) -> Result<T, String> {
     r.map_err(|e| format!("{what}: {e}"))
@@ -142,6 +168,7 @@ impl Capturer {
                 ctx,
                 winrt_dev,
                 staging: None,
+                live: HashMap::new(),
             })
         }
     }
@@ -226,6 +253,172 @@ impl Capturer {
             };
             Ok((img, meta))
         }
+    }
+
+    /// Close live window sessions idle for longer than `LIVE_TTL`.
+    pub fn reap_live(&mut self) {
+        let now = Instant::now();
+        self.live.retain(|_, l| {
+            let keep = now.duration_since(l.used) <= LIVE_TTL;
+            if !keep {
+                l.close();
+            }
+            keep
+        });
+    }
+
+    pub fn close_live(&mut self) {
+        for (_, l) in self.live.drain() {
+            l.close();
+        }
+    }
+
+    /// Latest frame of one window from a persistent WGC session (same pixels as `window`, no per-call session
+    /// setup). `settle`: for a capture right after an action, wait up to `SETTLE_WAIT` for a frame newer than the
+    /// previous one (an unchanged window delivers none: the previous frame is then the current content).
+    pub fn window_live(
+        &mut self,
+        hwnd: u64,
+        settle: bool,
+        timeout: Duration,
+    ) -> Result<(Image, CaptureMeta), String> {
+        let t0 = Instant::now();
+        self.reap_live();
+        unsafe {
+            let h = HWND(hwnd as isize as *mut _);
+            let mut live = match self.live.remove(&hwnd) {
+                Some(l) => l,
+                None => {
+                    if self.live.len() >= LIVE_MAX {
+                        self.close_live();
+                    }
+                    let interop = w(
+                        windows::core::factory::<GraphicsCaptureItem, IGraphicsCaptureItemInterop>(
+                        ),
+                        "capture interop",
+                    )?;
+                    let item: GraphicsCaptureItem =
+                        w(interop.CreateForWindow(h), "CreateForWindow")?;
+                    let size = w(item.Size(), "item.Size")?;
+                    let pool = w(
+                        Direct3D11CaptureFramePool::CreateFreeThreaded(
+                            &self.winrt_dev,
+                            DirectXPixelFormat::B8G8R8A8UIntNormalized,
+                            2,
+                            size,
+                        ),
+                        "FramePool",
+                    )?;
+                    let session = w(pool.CreateCaptureSession(&item), "CreateCaptureSession")?;
+                    let _ = session.SetIsCursorCaptureEnabled(false);
+                    let _ = session.SetIsBorderRequired(false);
+                    w(session.StartCapture(), "StartCapture")?;
+                    LiveWin {
+                        pool,
+                        session,
+                        size: (size.Width, size.Height),
+                        last: None,
+                        used: Instant::now(),
+                    }
+                }
+            };
+            let res = self.live_frame(&mut live, settle, timeout, t0);
+            live.used = Instant::now();
+            match res {
+                Ok(img) => {
+                    self.live.insert(hwnd, live);
+                    let r = frame_bounds(h);
+                    let meta = CaptureMeta {
+                        method: "wgc_window",
+                        frame: Frame {
+                            origin_x: r.x,
+                            origin_y: r.y,
+                            scale: 1.0,
+                        },
+                        width: img.w,
+                        height: img.h,
+                        capture_ms: t0.elapsed().as_secs_f64() * 1000.0,
+                        dirty_rects: vec![],
+                        accumulated_frames: 1,
+                    };
+                    Ok((img, meta))
+                }
+                Err(e) => {
+                    live.close(); // a broken session is never reused
+                    Err(e)
+                }
+            }
+        }
+    }
+
+    fn live_frame(
+        &mut self,
+        live: &mut LiveWin,
+        settle: bool,
+        timeout: Duration,
+        t0: Instant,
+    ) -> Result<Image, String> {
+        let mut wait = if settle && live.last.is_some() {
+            SETTLE_WAIT
+        } else {
+            timeout
+        };
+        let mut started = Instant::now();
+        let mut settled_at: Option<Instant> = None;
+        loop {
+            let mut newest = None;
+            while let Ok(f) = live.pool.TryGetNextFrame() {
+                newest = Some(f);
+            }
+            if let Some(f) = newest {
+                let cs = w(f.ContentSize(), "ContentSize")?;
+                if (cs.Width, cs.Height) != live.size {
+                    // the window was resized: new pool size, the old frame and the cached image are void
+                    w(
+                        live.pool.Recreate(
+                            &self.winrt_dev,
+                            DirectXPixelFormat::B8G8R8A8UIntNormalized,
+                            2,
+                            cs,
+                        ),
+                        "pool.Recreate",
+                    )?;
+                    live.size = (cs.Width, cs.Height);
+                    live.last = None;
+                    wait = timeout;
+                    started = Instant::now();
+                    continue;
+                }
+                let surface = w(f.Surface(), "Surface")?;
+                let access: IDirect3DDxgiInterfaceAccess =
+                    w(surface.cast(), "DxgiInterfaceAccess")?;
+                let tex: ID3D11Texture2D = w(unsafe { access.GetInterface() }, "GetInterface")?;
+                live.last = Some(self.read_texture(&tex)?);
+                // right after an action take the newest frame of the next few ms (the change may span frames)
+                if settle && settled_at.is_none() {
+                    settled_at = Some(Instant::now());
+                    std::thread::sleep(Duration::from_millis(4));
+                    continue;
+                }
+                break;
+            }
+            if settled_at.is_some() {
+                break;
+            }
+            if live.last.is_some() && !settle {
+                break; // nothing newer than the cached frame: the window has not changed
+            }
+            if started.elapsed() >= wait {
+                break;
+            }
+            if t0.elapsed() >= timeout {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        live.last
+            .clone()
+            .ok_or_else(|| "no frame within timeout".into())
     }
 
     /// WGC capture of a whole monitor (fallback where DXGI duplication is unavailable).

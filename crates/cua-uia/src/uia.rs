@@ -565,7 +565,7 @@ impl Engine {
                 .role
                 .as_ref()
                 .is_none_or(|r| r.eq_ignore_ascii_case(&k[1]))
-            && sel.name.as_ref().is_none_or(|x| norm(x) == norm(&k[3]))
+            && sel.name.as_ref().is_none_or(|x| crate::name_eq(x, &k[3]))
     }
 
     /// FindAllBuildCache with a bounded retry (up to 3 re-tries) for the provider failure an app causes when it
@@ -602,7 +602,7 @@ impl Engine {
     }
 
     /// Enumerate the window with a minimal cache request (the tree walk dominates; fetching more
-    /// properties per node does not change its cost, see results/raw/m2_uia_profile_*).
+    /// properties per node does not change its cost, see reports/raw/m2_uia_profile_*).
     #[allow(clippy::type_complexity)]
     fn enumerate_min(
         &self,
@@ -976,7 +976,7 @@ impl Engine {
                 };
                 let n = self.info(&e, with_rid);
                 if let Some(name) = &sel.name {
-                    if norm(name) != norm(&n.name) {
+                    if !crate::name_eq(name, &n.name) {
                         continue;
                     }
                 }
@@ -1061,7 +1061,7 @@ impl Engine {
                     };
                     let n = self.info(&e, with_rid);
                     if let Some(name) = &sel.name {
-                        if norm(name) != norm(&n.name) {
+                        if !crate::name_eq(name, &n.name) {
                             continue;
                         }
                     }
@@ -1201,6 +1201,17 @@ impl Engine {
             nodes.retain(|n| n.runtime_id == r.runtime_id);
         }
         Ok((nodes, t.elapsed().as_micros() as u64))
+    }
+
+    /// UIA keyboard-focus element when it belongs to the process of `hwnd` (else None: another app has the focus).
+    pub fn focused(&self, hwnd: u64) -> Option<NodeInfo> {
+        let pid = crate::winutil::window_pid(crate::winutil::hwnd_of(hwnd));
+        let e = unsafe { self.auto.GetFocusedElement() }.ok()?;
+        let epid = unsafe { e.CurrentProcessId() }.ok()? as u32;
+        if epid != pid {
+            return None;
+        }
+        self.info_fresh(&e)
     }
 
     pub fn observe(
@@ -1430,6 +1441,8 @@ impl Engine {
             state,
             keys,
             to,
+            nth,
+            format,
             require_unique: _,
             require_enabled,
             allow_physical,
@@ -1508,6 +1521,12 @@ impl Engine {
         }
         if *op == Op::Stroke {
             return self.stroke(out, el, node, value, h, *allowed_pid, *allow_physical, t0);
+        }
+        if *op == Op::SelectText {
+            return self.select_text(out, &el, value, *nth, *allowed_pid);
+        }
+        if *op == Op::SetFormat {
+            return self.set_format(out, &el, format, *allowed_pid);
         }
         if *op == Op::Drag {
             return self.drag(
@@ -1743,6 +1762,88 @@ impl Engine {
     }
 
     /// The only SetFocus call site; refused in background delivery.
+    /// select_text: exact text (nth occurrence) inside a text control, TextPattern first, rich-edit messages as fallback.
+    fn select_text(
+        &mut self,
+        mut out: ActOutcome,
+        el: &IUIAutomationElement,
+        value: &Option<String>,
+        nth: Option<u32>,
+        pid: u32,
+    ) -> ActOutcome {
+        let t1 = Instant::now();
+        let tg = crate::text::Target {
+            el,
+            own: Self::native_hwnd(el),
+            pid,
+        };
+        match crate::text::select_text(&tg, value.as_deref().unwrap_or(""), nth.unwrap_or(1)) {
+            Ok(route) => {
+                out.executed = true;
+                out.pattern = route.into();
+            }
+            Err(e) => out.error = Some(e),
+        }
+        out.act_us = t1.elapsed().as_micros() as u64;
+        self.last_act.set(Some(Instant::now()));
+        out
+    }
+
+    /// set_format: write character attributes to the current selection (rich-edit message route only).
+    fn set_format(
+        &mut self,
+        mut out: ActOutcome,
+        el: &IUIAutomationElement,
+        format: &Option<FormatSet>,
+        pid: u32,
+    ) -> ActOutcome {
+        let t1 = Instant::now();
+        let tg = crate::text::Target {
+            el,
+            own: Self::native_hwnd(el),
+            pid,
+        };
+        match format {
+            None => out.error = Some("set_format_without_format".into()),
+            Some(f) => match crate::text::set_format(&tg, f) {
+                Ok(route) => {
+                    out.executed = true;
+                    out.pattern = route.into();
+                }
+                Err(e) if e == "no_format_route" && crate::bgmsg::is_background() => {
+                    out.blocked = Some("needs_foreground".into());
+                }
+                Err(e) => out.error = Some(e),
+            },
+        }
+        out.act_us = t1.elapsed().as_micros() as u64;
+        self.last_act.set(Some(Instant::now()));
+        out
+    }
+
+    /// Fresh selection / format read of a uniquely resolved text control.
+    pub fn text_read(
+        &self,
+        hwnd: u64,
+        sel: &Selector,
+        text: Option<&str>,
+        nth: Option<u32>,
+    ) -> Result<TextState, String> {
+        let mut s = sel.clone();
+        s.node_ref = None;
+        let mut found = self.find_all(hwnd, &s, false, false)?;
+        if found.len() != 1 {
+            return Err(format!("target matched {} nodes on re-read", found.len()));
+        }
+        let (el, _) = found.pop().unwrap();
+        let tg = crate::text::Target {
+            el: &el,
+            own: Self::native_hwnd(&el),
+            pid: window_pid(hwnd_of(hwnd)),
+        };
+        Ok(crate::text::read_state(&tg, text, nth.unwrap_or(1)))
+    }
+
     fn set_focus(el: &IUIAutomationElement) -> Result<(), String> {
         if crate::bgmsg::is_background() {
             return Err("blocked:needs_foreground".into());
@@ -2113,7 +2214,12 @@ impl Engine {
                     self.finish_input(out, r);
                     Ok(())
                 }
-                Op::Drag | Op::Stroke | Op::Branch | Op::Foreach => Err("handled_elsewhere".into()),
+                Op::Drag
+                | Op::Stroke
+                | Op::SelectText
+                | Op::SetFormat
+                | Op::Branch
+                | Op::Foreach => Err("handled_elsewhere".into()),
             }
         }
     }
@@ -2588,7 +2694,7 @@ pub fn sel_matches_info(sel: &Selector, n: &NodeInfo) -> bool {
             .role
             .as_ref()
             .is_none_or(|r| r.eq_ignore_ascii_case(&n.role))
-        && sel.name.as_ref().is_none_or(|x| norm(x) == norm(&n.name))
+        && sel.name.as_ref().is_none_or(|x| crate::name_eq(x, &n.name))
 }
 
 /// Dispatch one wire request (used by the worker binary and by in-process tests).
@@ -2618,6 +2724,21 @@ pub fn handle(eng: &mut Engine, req: WorkerRequest) -> WorkerReply {
                 truncated: false,
                 us,
             },
+            Err(message) => WorkerReply::Error { message },
+        },
+        WorkerRequest::Focused { hwnd } => WorkerReply::Nodes {
+            nodes: eng.focused(hwnd).into_iter().collect(),
+            generation: String::new(),
+            truncated: false,
+            us: 0,
+        },
+        WorkerRequest::TextRead {
+            hwnd,
+            selector,
+            text,
+            nth,
+        } => match eng.text_read(hwnd, &selector, text.as_deref(), nth) {
+            Ok(st) => WorkerReply::Text(st),
             Err(message) => WorkerReply::Error { message },
         },
         WorkerRequest::Observe { hwnd, max_nodes } => match eng.observe(hwnd, max_nodes) {

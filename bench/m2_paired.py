@@ -6,6 +6,7 @@ sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(_
 import baseline as B
 from baseline import Fixture, build_workflows, oracle_check, CuaBackend, run_workflow, now, unix_ms
 from cuaclient import Daemon, prog
+import os as _os_fg; _os_fg.environ.setdefault("CUA_ALLOW_FOREGROUND", "1")  # dev#26: this harness uses the protocol default (foreground) delivery; owner opt-in is explicit
 import m1_bench as M
 
 def to_steps(wf, man):

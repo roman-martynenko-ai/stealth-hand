@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "app": "calculator",
+  "version": 1,
+  "description": "Classic Calculator (CalcFrame, win32calc.exe; automation ids are language independent). Standard mode evaluates left to right.",
+  "window": {"title_contains": "Calculator|Калькулятор", "class_name": "CalcFrame"},
+  "actions": {
+    "compute": {
+      "intent": "clear, key in a digit/operator expression (0-9 + - * / .), press equals and verify the display",
+      "params": {
+        "expression": {"type": "string", "required": true, "max_len": 60, "sample": "12+7*3", "description": "keys to press, e.g. 12+7*3 (no spaces, no = sign)"},
+        "expect_display": {"type": "string", "required": true, "max_len": 30, "sample": "57", "description": "text the result display must contain, e.g. 57"}
+      },
+      "tables": {"keys": {"0": "130", "1": "131", "2": "132", "3": "133", "4": "134", "5": "135", "6": "136", "7": "137", "8": "138", "9": "139",
+                          "+": "93", "-": "94", "*": "92", "/": "91", ".": "84"}},
+      "steps": [
+        {"id": "a1", "op": "invoke", "deferred": true, "target": {"role": "Button", "automation_id": "81"}},
+        {"id": "k", "each_char": {"param": "expression", "table": "keys"},
+         "step": {"op": "invoke", "deferred": true, "target": {"role": "Button", "automation_id": "{key}"}}},
+        {"id": "eq", "op": "invoke", "deferred": true, "target": {"role": "Button", "automation_id": "121"}}
+      ],
+      "verify": [
+        {"id": "v1", "op": "assert", "target": {"role": "Text", "automation_id": "150"}, "predicate": {"value_contains": "{{expect_display}}"}}
+      ]
+    },
+    "clear": {
+      "intent": "clear the calculation (C) and verify the display is 0",
+      "params": {},
+      "steps": [{"id": "a1", "op": "invoke", "deferred": true, "target": {"role": "Button", "automation_id": "81"}}],
+      "verify": [{"id": "v1", "op": "assert", "target": {"role": "Text", "automation_id": "150"}, "predicate": {"value_contains": "0"}}]
+    }
+  }
+}

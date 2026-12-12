@@ -24,3 +24,5 @@ Run from the repository root with the daemon built and nothing else using the fo
 | Stroke gate | `python bench/r18_stroke_gate.py` |
 
 Frozen task lists and their sha256 files are in `bench/holdout/`; the harnesses refuse to run if the hash differs. Raw outputs are one JSON object per line; `docs/RESULTS.md` says which file backs which number.
+
+Note on `r25_tasks_B.json`: its task prompts and checks contain absolute paths under `E:\CUA-Runtime\build\r25\work`. The file is frozen (sha-checked by `r25_compare.py`), so the paths were kept; clone the repo to `E:\CUA-Runtime` or edit a copy and the freeze hash to reproduce. Hidden sets C/D are read from `%CUA_HIDDEN_SETS%` and are not published.

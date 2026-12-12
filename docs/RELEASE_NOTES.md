@@ -1,4 +1,28 @@
-# CUA Runtime 1.0.0-rc2 - release notes
+# CUA Runtime V2 - release notes: 1.0.0 (12.12.2026)
+
+## New in 1.0.0
+- Persistent per-app consent: `cua.exe allow --app notepad.exe` / `--pick`; Explorer, terminals and UAC always denied.
+- Adaptive layer for unknown apps: app-type detection, background probe of safe controls (never menus, never "Delete/Send/Pay"),
+  local recipes from verified tasks, memory of routes proven not to work in the background. Learned data never upgrades a status.
+- Fewer calls: the first answer carries the window, its elements and the app "remote" (skill actions); every action returns the new state.
+- Vision: `cua_view` (one window, background capture, numbered marks), per-step visual proof of the changed region.
+- `file_written` predicate: proves a Save reached the disk (this program / last N seconds). Notepad/WordPad save skills use it.
+- Excel grid cells: background UI Automation writes are refused before acting (`needs_foreground_typing`): Excel echoes them
+  but never stores them (found as the only false "done" of the first 1.0 run).
+- Daemon: a transient named-pipe failure no longer stops the daemon (retry with back-off; seen once in the soak).
+
+## Results
+See README.md, section Results (fresh 31-task set D, soak, recovery, latency).
+
+## Known limits
+- Windows 10 only; Windows 11 not tested. Binaries unsigned (SmartScreen may warn).
+- Strict UIA equivalence suite was not re-run after round 6 (its changes there are additive); `allow --pick` not tested live.
+- Unknown apps: honest refusals instead of guesses, but more calls/time than known apps.
+
+
+---
+
+# History: 1.0.0-rc2
 
 This is a release candidate, not 1.0.0: some gates FAIL (see Known limits; the mix latency gate is the main one). Numbers and caveats are in [RESULTS.md](RESULTS.md); every figure comes from a file under `results/raw/`. Anything not measured is marked as such.
 

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "app": "paint",
+  "version": 1,
+  "description": "Classic Paint (MSPaintApp, ribbon). Only ribbon commands that expose Invoke are scripted; canvas pixels are not readable through UIA so drawing actions are not offered as verified skills. select_tool is honest: result stays unknown (no readable tool state).",
+  "window": {
+    "title_contains": "Paint",
+    "class_name": "MSPaintApp"
+  },
+  "actions": {
+    "select_tool": {
+      "intent": "choose a drawing tool on the Home ribbon (background invoke); outcome is reported unknown unless the app exposes the tool state",
+      "params": {
+        "tool": {
+          "type": "enum",
+          "required": true,
+          "enum": [
+            "Карандаш",
+            "Заливка цветом",
+            "Текст",
+            "Ластик",
+            "Палитра",
+            "Масштаб"
+          ],
+          "sample": "Карандаш",
+          "description": "tool button name on this UI language (ribbon names are localized; list shows the current set)"
+        }
+      },
+      "steps": [
+        {
+          "id": "a1",
+          "op": "invoke",
+          "target": {
+            "role": "Button",
+            "name": "{{tool}}"
+          }
+        }
+      ],
+      "verify": []
+    }
+  }
+}

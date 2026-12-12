@@ -1,0 +1,252 @@
+{
+  "actions": {
+    "button_2": {
+      "evidence": {
+        "dialog_closed": true,
+        "effect": {
+          "focused": null,
+          "status": "unknown",
+          "values": null,
+          "windows_closed": null,
+          "windows_opened": null
+        },
+        "probe_status": "unknown",
+        "verify_hint": []
+      },
+      "intent": "press Button \"Выбрать\"",
+      "promotable": false,
+      "steps": [
+        {
+          "id": "a1",
+          "op": "invoke",
+          "target": {
+            "automation_id": "103",
+            "role": "Button"
+          }
+        }
+      ],
+      "verify": []
+    },
+    "button_5": {
+      "evidence": {
+        "dialog_closed": true,
+        "effect": {
+          "focused": null,
+          "status": "unknown",
+          "values": null,
+          "windows_closed": null,
+          "windows_opened": [
+            {
+              "class": "ComboLBox",
+              "id": "w4918436",
+              "pid": 15040,
+              "title": ""
+            },
+            {
+              "class": "SysShadow",
+              "id": "w2166062",
+              "pid": 15040,
+              "title": ""
+            }
+          ]
+        },
+        "probe_status": "unknown",
+        "verify_hint": [
+          {
+            "deadline_ms": 3000,
+            "id": "v1",
+            "op": "wait_for",
+            "predicate": {
+              "window_exists": {
+                "title_equals": ""
+              }
+            }
+          }
+        ]
+      },
+      "intent": "press Button \"Открыть\"",
+      "promotable": false,
+      "steps": [
+        {
+          "id": "a1",
+          "op": "invoke",
+          "target": {
+            "automation_id": "DropDown",
+            "role": "Button"
+          }
+        },
+        {
+          "id": "a2",
+          "keys": "Escape",
+          "op": "shortcut",
+          "window": {
+            "title_equals": ""
+          }
+        }
+      ],
+      "verify": []
+    },
+    "button_7": {
+      "evidence": {
+        "dialog_closed": true,
+        "effect": {
+          "focused": null,
+          "status": "ambiguous",
+          "values": null,
+          "windows_closed": null,
+          "windows_opened": null
+        },
+        "probe_status": "ambiguous",
+        "verify_hint": []
+      },
+      "intent": "press Button \"Строка вверх\"",
+      "promotable": false,
+      "steps": [
+        {
+          "id": "a1",
+          "op": "invoke",
+          "target": {
+            "automation_id": "UpButton",
+            "role": "Button"
+          }
+        }
+      ],
+      "verify": []
+    },
+    "button_8": {
+      "evidence": {
+        "dialog_closed": true,
+        "effect": {
+          "focused": null,
+          "status": "ambiguous",
+          "values": null,
+          "windows_closed": null,
+          "windows_opened": null
+        },
+        "probe_status": "ambiguous",
+        "verify_hint": []
+      },
+      "intent": "press Button \"Прокрутить вниз\"",
+      "promotable": false,
+      "steps": [
+        {
+          "id": "a1",
+          "op": "invoke",
+          "target": {
+            "automation_id": "DownPageButton",
+            "role": "Button"
+          }
+        }
+      ],
+      "verify": []
+    },
+    "button_9": {
+      "evidence": {
+        "dialog_closed": true,
+        "effect": {
+          "focused": null,
+          "status": "ambiguous",
+          "values": null,
+          "windows_closed": null,
+          "windows_opened": null
+        },
+        "probe_status": "ambiguous",
+        "verify_hint": []
+      },
+      "intent": "press Button \"Строка вниз\"",
+      "promotable": false,
+      "steps": [
+        {
+          "id": "a1",
+          "op": "invoke",
+          "target": {
+            "automation_id": "DownButton",
+            "role": "Button"
+          }
+        }
+      ],
+      "verify": []
+    },
+    "set_checkbox_3": {
+      "evidence": {
+        "probed": false,
+        "toggle_on": false
+      },
+      "intent": "turn \"Дополнительные параметры\" on or off",
+      "params": {
+        "on": {
+          "required": true,
+          "type": "bool"
+        }
+      },
+      "promotable": false,
+      "steps": [
+        {
+          "id": "a1",
+          "op": "ensure_toggle",
+          "state": "{{on}}",
+          "target": {
+            "automation_id": "119",
+            "role": "CheckBox"
+          }
+        }
+      ],
+      "verify": []
+    },
+    "set_edit_1": {
+      "evidence": {
+        "note": "generic text entry; replay needed before promotion",
+        "probed": false
+      },
+      "intent": "set the text of Edit \"Для копирования:\"",
+      "params": {
+        "text": {
+          "max_len": 4000,
+          "required": true,
+          "type": "string"
+        }
+      },
+      "promotable": false,
+      "steps": [
+        {
+          "id": "a1",
+          "op": "set_value",
+          "target": {
+            "automation_id": "104",
+            "role": "Edit"
+          },
+          "value": "{{text}}"
+        }
+      ],
+      "verify": [
+        {
+          "id": "v1",
+          "op": "assert",
+          "predicate": {
+            "value_equals": "{{text}}"
+          },
+          "target": {
+            "automation_id": "104",
+            "role": "Edit"
+          }
+        }
+      ]
+    }
+  },
+  "app": "charmap",
+  "description": "CANDIDATES explored from \"Таблица символов\" by cua-explore; not loaded by cua_skill run until promoted",
+  "schema": 1,
+  "source": {
+    "probes": 17,
+    "skipped": [
+      "Button \"Справка\": deny-list",
+      "Button \"Свернуть\": deny-list",
+      "Button \"Закрыть\": deny-list"
+    ],
+    "tool": "cua-explore"
+  },
+  "version": 0,
+  "window": {
+    "title_contains": "Таблица символов"
+  }
+}

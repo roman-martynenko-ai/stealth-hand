@@ -335,25 +335,37 @@ pub fn post_text(root: HWND, pid: u32, target: HWND, text: &str) -> Result<(), S
     Ok(())
 }
 
-/// A single key without modifiers (apps read modifiers through GetKeyState, which a posted message cannot set).
+/// A key sequence of unmodified keys ("Right Right F5") posted to the control's own hwnd, in order. Apps read modifier
+/// state through GetKeyState, which a posted message cannot set: any chord that needs a modifier is refused as
+/// `needs_foreground` BEFORE anything is posted (all-or-nothing).
 pub fn post_key(root: HWND, pid: u32, target: HWND, keys: &str) -> Result<(), String> {
     usable(root)?;
     same_app(target, root, pid)?;
-    let Some(vks) = crate::input::parse_keys(keys) else {
+    let Some(seq) = crate::input::parse_sequence(keys) else {
         return Err("bad_keys".into());
     };
-    if vks.len() != 1 || matches!(vks[0], 0x10..=0x12) {
+    if seq
+        .iter()
+        .any(|c| c.len() != 1 || crate::input::is_modifier(c[0]))
+    {
         return Err("blocked:needs_foreground".into());
     }
     unsafe {
-        let vk = vks[0] as u32;
-        let sc = MapVirtualKeyW(vk, MAPVK_VK_TO_VSC);
-        let down = 1isize | ((sc as isize) << 16);
-        let up = down | (0xC000_0000u32 as isize);
-        PostMessageW(Some(target), WM_KEYDOWN, WPARAM(vk as usize), LPARAM(down))
-            .map_err(|e| format!("blocked:post_failed:{e}"))?;
-        PostMessageW(Some(target), WM_KEYUP, WPARAM(vk as usize), LPARAM(up))
-            .map_err(|e| format!("blocked:post_failed:{e}"))?;
+        for c in &seq {
+            let vk = c[0] as u32;
+            let sc = MapVirtualKeyW(vk, MAPVK_VK_TO_VSC);
+            let ext = if crate::input::is_extended(c[0]) {
+                1isize << 24
+            } else {
+                0
+            };
+            let down = 1isize | ((sc as isize) << 16) | ext;
+            let up = down | (0xC000_0000u32 as isize);
+            PostMessageW(Some(target), WM_KEYDOWN, WPARAM(vk as usize), LPARAM(down))
+                .map_err(|e| format!("blocked:post_failed:{e}"))?;
+            PostMessageW(Some(target), WM_KEYUP, WPARAM(vk as usize), LPARAM(up))
+                .map_err(|e| format!("blocked:post_failed:{e}"))?;
+        }
     }
     Ok(())
 }

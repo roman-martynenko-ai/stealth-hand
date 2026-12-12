@@ -154,23 +154,25 @@ dependencies = [
 
 [[package]]
 name = "cua-bench"
-version = "1.0.0-rc2"
+version = "1.0.0"
 
 [[package]]
 name = "cua-cli"
-version = "1.0.0-rc2"
+version = "1.0.0"
 dependencies = [
  "cua-protocol",
+ "cua-uia",
  "serde_json",
 ]
 
 [[package]]
 name = "cua-daemon"
-version = "1.0.0-rc2"
+version = "1.0.0"
 dependencies = [
  "cua-protocol",
  "cua-uia",
  "cua-verify",
+ "cua-vision",
  "serde",
  "serde_json",
  "windows 0.61.3",
@@ -178,9 +180,10 @@ dependencies = [
 
 [[package]]
 name = "cua-mcp"
-version = "1.0.0-rc2"
+version = "1.0.0"
 dependencies = [
  "cua-protocol",
+ "cua-skills",
  "rmcp",
  "serde",
  "serde_json",
@@ -189,7 +192,7 @@ dependencies = [
 
 [[package]]
 name = "cua-protocol"
-version = "1.0.0-rc2"
+version = "1.0.0"
 dependencies = [
  "proptest",
  "serde",
@@ -198,8 +201,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cua-skills"
+version = "1.0.0"
+dependencies = [
+ "cua-protocol",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "cua-uia"
-version = "1.0.0-rc2"
+version = "1.0.0"
 dependencies = [
  "cua-protocol",
  "serde",
@@ -210,7 +222,7 @@ dependencies = [
 
 [[package]]
 name = "cua-verify"
-version = "1.0.0-rc2"
+version = "1.0.0"
 dependencies = [
  "cua-protocol",
  "serde_json",
@@ -218,7 +230,7 @@ dependencies = [
 
 [[package]]
 name = "cua-vision"
-version = "1.0.0-rc2"
+version = "1.0.0"
 dependencies = [
  "png",
  "serde",

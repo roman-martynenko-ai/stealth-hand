@@ -6,6 +6,7 @@ import argparse, json, sys, time, os
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import baseline as B
 from cuaclient import Daemon, prog
+import os as _os_fg; _os_fg.environ.setdefault("CUA_ALLOW_FOREGROUND", "1")  # dev#26: this harness uses the protocol default (foreground) delivery; owner opt-in is explicit
 import m1_bench as M
 from m2_tail import phases
 now = time.perf_counter

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CUAHtml-R25 Contact us</title></head><body style="font:16px sans-serif;margin:30px">
+<h2>Contact us</h2>
+<p><label>Your name <input id="nm" type="text"></label></p>
+<p><label>Email address <input id="em" type="text"></label></p>
+<p><label>Topic <select id="tp"><option value="">Choose...</option><option>Billing</option><option>Support</option><option>Other</option></select></label></p>
+<p><label>Message <textarea id="ms" rows="4" cols="40"></textarea></label></p>
+<p><label><input id="cp" type="checkbox"> Send me a copy</label></p>
+<p><button id="go">Send message</button></p><p id="out"></p>
+<script>
+const O=new URLSearchParams(location.search).get('oracle');
+function post(e,s){if(O)fetch(O+'/e',{method:'POST',body:JSON.stringify({event:e,state:s})}).catch(()=>{});}
+document.getElementById('go').onclick=()=>{const s={name:nm.value,email:em.value,topic:tp.value,message:ms.value,copy:cp.checked};
+post('submit',s);document.getElementById('out').textContent='Thank you, your message was sent.';};
+</script></body></html>

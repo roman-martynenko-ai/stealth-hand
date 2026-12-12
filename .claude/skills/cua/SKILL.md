@@ -1,12 +1,12 @@
 ---
 name: cua
-version: 1.0.0-rc2
+version: 1.0.0
 description: Drive native Windows apps (and browser pages through the same runtime) with verified semantic actions. Use when asked to operate a desktop GUI application, fill forms, click buttons, read UI state, or test a Windows app.
 ---
 
 # CUA Runtime V2
 
-Fast, verified Windows UI control. Tools: `cua_doctor`, `cua_windows`, `cua_observe`, `cua_resolve`, `cua_run`, `cua_verify`, `cua_status`, `cua_stop`, `cua_skill`.
+Fast, verified Windows UI control. Tools: `cua_doctor`, `cua_windows`, `cua_observe`, `cua_resolve`, `cua_view`, `cua_run`, `cua_verify`, `cua_status`, `cua_stop`, `cua_skill`.
 
 ## Rules
 
@@ -18,8 +18,10 @@ Fast, verified Windows UI control. Tools: `cua_doctor`, `cua_windows`, `cua_obse
    - `ambiguous`: more than one match. Narrow the selector (automation_id first, then role+name) and retry.
    - `stale`: the UI changed. Call `cua_observe` again, then retry once.
    - `blocked`, `timeout`, `failed`: report the evidence to the user; do not loop.
+   - A Save / Save As / Export: put `expect:{"file_written":{"path":"<full path>"}}` on the save step (passes only if the file was written during this program), or after an `unknown` save call `cua_verify` with that predicate. An unproven save is NEVER reported as saved.
+   - `needs_foreground_typing` (Excel grid cells): the app shows a background cell write but does not store it. Select the cell, `type` the value, `shortcut` Enter with `delivery:"foreground"`.
    - `unknown` or `partial`: a side effect may have happened. Re-observe, verify with `cua_verify`, never blindly repeat a side-effecting step. After an `unknown` step the batch keeps running only non-committing steps (set_value, toggle, select, expand/collapse, assert/wait); it STOPS before any invoke/click/shortcut/Enter step (`stopped_before_commit_after_unknown`, listed in `unresolved_steps`): verify the unknown step with `cua_verify`, then re-send the remaining committing steps. Mark custom committing steps with `commit:true`.
-5. Prefer `"delivery":"background"` on every program. It never brings a window to the front, never takes focus and never moves the real mouse or keyboard, so the user can keep working. Patterns, window messages to the control's own HWND, vision clicks and the browser all work this way. A step that truly needs the foreground (drag, focus, key chords with modifiers, list/combo selection on legacy controls, minimized windows) comes back `blocked` with reason `needs_foreground`: tell the user and, only with their OK, re-run that step with `"delivery":"foreground"`. Never retry a blocked step in the foreground on your own.
+5. Prefer `"delivery":"background"` on every program. It never brings a window to the front, never takes focus and never moves the real mouse or keyboard, so the user can keep working. Patterns, window messages to the control's own HWND, vision clicks and the browser all work this way. A step that truly needs the foreground (drag, focus, key chords with modifiers, list/combo selection on legacy controls, minimized windows) comes back `blocked` with reason `needs_foreground`: then re-send the steps that were not done with `"delivery":"foreground"`. The owner allows foreground when the task needs it, but every such step is marked `foreground:true` and the program `used_foreground:true`; say in your final answer that the foreground was used. Only if the owner turned it off (`CUA_ALLOW_FOREGROUND=0`) the daemon answers `blocked` / `foreground_not_allowed`: then stop and report it. Foreground has one input lease and pauses while the human is active.
 6. Stop on any unexpected dialog. Observe it, tell the user, and wait.
 7. Tabs, ribbon tabs and gallery items (WordPad/Paint ribbon, shape galleries, tab strips): use `select`, and target THE ITEM ITSELF: `{"op":"select","target":{"role":"TabItem","name":"View"}}` or `{"op":"select","target":{"role":"ListItem","name":"Heart"}}` (role + visible name; no `item` field, or `item` equal to that same name). `item` is only for a container that holds options (combo box, list box): `{"op":"select","target":{"name":"Color"},"item":"Red"}`. Do not target the gallery/list container with `item`, and do not use click on tabs/gallery items (click needs the foreground). `invoke` on such a tab/item is accepted and does the same verified select, but `select` is the documented route. If a bare name is `ambiguous` (a group and an item share it), add `"role":"ListItem"` / `"role":"TabItem"`.
 8. Numeric sliders: `set_value` with the number. A discrete slider (Paint zoom: 11 levels, thumb positions 0,7,21,50,57,64,71,78,85,92,100) refuses a value that is not one of its levels (`trackbar_value_not_representable`, state unchanged): ask for an existing level, do not retry.
@@ -31,13 +33,36 @@ Fast, verified Windows UI control. Tools: `cua_doctor`, `cua_windows`, `cua_obse
   - Layer B (precision, DOM-level, background tabs): the CUA Bridge extension + native host (`chrome-ext/`). Needs the user to load it (developer mode is the user's decision); until then only layer A exists for the user's profile. Shows the "is debugging" infobar. Never navigates/closes tabs it did not open.
 - Hard rules for the user's Chrome: never open another window or tab (never `chrome.exe <url>`), never type passwords, one window and one tab unless the program asks for a new tab, and ANY input into the live browser needs the user's explicit OK. Read-only UIA probing is fine.
 
-## Workflow
+## Workflow (fewest calls: orient once, one program, done)
 
-1. `cua_doctor` once per task (health, boundaries). 
-2. `cua_windows` to get the window handle (`w<hwnd>`).
-3. `cua_observe` with a small `max_nodes` (default 200 is plenty). Prefer ids from `automation_id`; names are localized and may repeat.
-4. `cua_run` with a program of up to 32 steps and a `deadline_ms`. Batch related steps in one call: the runtime verifies each one. Fewer calls is faster and cheaper than many single steps.
-5. `cua_verify` for a final read-only check when the program had no `assert`.
+1. ONE orientation call: `cua_observe {window_title:"<app>"}`. It returns the window identity, ranked actionable controls (`Role "name" #id =value on/off disabled`), the focused element, open dialogs with their controls, other windows of the app and (first call per window) the app's skills as `name(params*) intent`. No separate `cua_doctor`, `cua_windows` or `cua_skill list` is needed. `find:["A","B"]` answers several lookups in the same call; `raw:true` gives the full node list (ambiguity, geometry).
+2. If a skill covers the job: ONE `cua_skill {action:"run", app, name, params}`. Otherwise ONE `cua_run` program with ALL steps (up to 32), `expect` on every step whose outcome you must be sure of (inline verification, same call), `wait_for` / `if` / `on_dialog` for dialogs and slow results.
+3. Read the result: `verified:"n/m"` and `unverified:[..]` say what is proven (a step with `verified:false` is not). `post` (controls + dialogs after the run) and `changes` are evidence for planning the next program: use them instead of another `cua_observe`. They never turn an unverified step into a success.
+4. Several reads or lookups: ONE `cua_resolve {selectors:[..]}` (batch, up to 12) or one `cua_observe {find:[..]}`; several read-only checks: `cua_verify {checks:[..]}`. Use `cua_verify` only for read-only checks; after an action put `expect` on the step.
+5. Done = every needed step verified. Do not re-read or repeat verified steps.
+
+## Seeing the window (cua_view, marks, proof)
+- `cua_view {window_title|window, marks?, region?}` returns a PNG of that ONE window (WGC, works when covered, never activates it) plus a legend `N -> role "name" (automation_id)` and a `generation`. Cost is about width*height/750 tokens; the full view is capped at ~1400 px long side.
+- Use it when the layout is unclear, for canvases/custom-drawn UI/text formatting, or when a result is `unknown` and you need to look. For plain forms `cua_observe` by name is cheaper.
+- Prefer marks over coordinates: act with a step target `{"mark":N,"generation":"<generation from that cua_view>"}`. `stale_generation` means the view is outdated: call `cua_view` again. `unknown_mark` means that number was not drawn. Never guess a mark from an older view.
+- `region {x,y,w,h}` (window-relative image px) gives a native-scale crop (tiny crops are upscaled x2): cheap way to read small text or confirm a result.
+- `cua_run` proof (`proof:"auto"` default, `"off"` disables): a state-changing step that visibly changed the window gets ONE cropped image of the changed region (max 3 per call) or the note "no visible change". It is evidence for you to look at. It does NOT change statuses: `unknown` stays `unknown`, never report it as success because the crop looks right unless you verify it.
+- Errors: `capture_unavailable` = minimized, cloaked, black or protected window. Restore it or fall back to `cua_observe`; do not pretend you saw it.
+
+## One-call scenarios and `changes` (prefer ONE cua_run over many small calls)
+- `wait_for` step (with `deadline_ms`) waits for a predicate: `exists`/`absent` (+target), `value_equals`/`value_contains` (+target), `window_exists`/`window_absent` `{title?,title_equals?,class_name?,owned?,pid?}` (a window or dialog of the app), `file_exists:"C:/path"` (exists with size>0).
+- `{op:"if", predicate:{...}, flow:{then:[...], else:[...]}}` branches on a fresh read, e.g. `window_exists` of a dialog.
+- A step with `window:{title:"Save As"}` acts inside a window/dialog that appeared during the run. It must match exactly one window of the allowed process (`window_not_found` / `ambiguous_window` otherwise).
+- Program `on_dialog:[{title,text?,button}]` presses that exact button only when a dialog matching the title (and the text, if given) appears, e.g. `{title:"Confirm Save As",text:"already exists",button:"Yes"}`. Unmatched dialogs are never touched; they appear in `changes`. Handled ones are steps `dlg:N` (backend `on_dialog`).
+- Every result has `changes` (<=600 chars): `windows_opened`/`windows_closed`, `foreground {to,cause}`, `focused`, `values {name,before,after}`. Read it instead of calling `cua_observe`/`cua_windows` again. `cua_view` carries `changes` too (windows opened/closed since the last run/view).
+- If the app itself activates a window during a background step, that step is `foreground:true` with `fg_cause:"app_activated"` (declared, never hidden); `fg_cause:"runtime"` = the runtime delivered it in the foreground.
+
+## Text ops: select_text, selection/format predicates, key sequences (any rich edit / TextPattern control)
+- `{op:"select_text", target:{role:"Document"}, value:"exact text", nth:2}` selects the nth (default 1; non-overlapping, case-sensitive) occurrence. Works in the background (no focus, no input) on WordPad, Notepad, WinForms RichTextBox/TextBox, WPF RichTextBox/TextBox. Route: UIA TextPattern (FindText+Select); when the control has no TextPattern: rich-edit messages (EM_FINDTEXTEXW + EM_EXSETSEL) or EM_SETSEL on a stock Edit. The default postcondition reads the selection back and requires it to be exactly that occurrence (`selection` predicate). `text_occurrence_not_found` = no such text (nothing changed).
+- Predicates (expect/assert/wait_for/if), relative to a text target: `{selection:{text,nth?}}`; `{format:{text?,nth?,bold?,italic?,underline?,strikethrough?,font_name?,font_size?,color?:"RRGGBB"}}` = attributes of the current selection, or of that text occurrence when `text` is given. Mixed or unreadable attributes never match (evidence shows `mixed/none`). Plain Edit controls expose no formatting.
+- To format in the BACKGROUND: select_text, then `{op:"set_format", target, format:{bold?,italic?,underline?,strikethrough?,font_name?,font_size?,color?:"RRGGBB"}}` (EM_SETCHARFORMAT on the selection; rich edits: WordPad, WinForms RichTextBox; verified by reading the format back). WPF / plain Edit: `blocked needs_foreground` -> then select_text, ctrl+b / ctrl+i / ctrl+u via `shortcut` (foreground, marked), then `assert {format:{text:"..",bold:true}}`.
+- Selector `name` accepts alternatives `"Save|Сохранить"` (locale independent). Step flag `deferred:true`: an unproven (`unknown`) result does not stop later steps; the program is only success if a later `assert`/`wait_for` is verified.
+- `shortcut` keys: one chord (`ctrl+shift+end`) or a space-separated sequence in ONE step (`"Right Right shift+End"`); F1..F24, PageUp/PageDown/Insert work. Background delivery posts only unmodified keys; a sequence containing a modified chord returns `blocked needs_foreground` before anything is sent (all or nothing).
 
 ## Program shape
 
@@ -52,13 +77,15 @@ Fast, verified Windows UI control. Tools: `cua_doctor`, `cua_windows`, `cua_obse
  ]}
 ```
 
-Operations: resolve, invoke, set_value, ensure_toggle, select, expand, collapse, focus, type, shortcut, click, drag, stroke, scroll, wait_for, assert, observe, branch, foreach, repeat. `stroke` (physical freehand drawing, FOREGROUND only, needs the user's OK and the input lease): `target` = the canvas pane (e.g. in Paint `{"role":"Pane","ancestor":{"automation_id":"59648"}}`), `value` = JSON string of 2..400 `[x,y]` points in CLIENT pixels of that canvas (0,0 = its top-left); the stroke is drawn with the app's current tool and colour and is `verified_success` only if an independent pixel diff changed inside the points' bounding box, else `unknown`. Straight segments are interpolated, so give curves as many points. No shell, script or code execution exists in the DSL.
+Operations: resolve, invoke, set_value, ensure_toggle, select, select_text, expand, collapse, focus, type, shortcut, click, drag, stroke, scroll, wait_for, assert, observe, branch, foreach, repeat. `stroke` (physical freehand drawing, FOREGROUND only: marked `foreground:true`, refused with `foreground_not_allowed` only if the owner set `CUA_ALLOW_FOREGROUND=0`; it also needs the single input lease and pauses on human activity): `target` = the canvas pane (e.g. in Paint `{"role":"Pane","ancestor":{"automation_id":"59648"}}`), `value` = JSON string of 2..400 `[x,y]` points in CLIENT pixels of that canvas (0,0 = its top-left); the stroke is drawn with the app's current tool and colour and is `verified_success` only if an independent pixel diff changed inside the points' bounding box, else `unknown`. Straight segments are interpolated, so give curves as many points. No shell, script or code execution exists in the DSL.
 
-Predicates (`expect`): value_equals, toggled_on, selected, range_equals, expanded, enabled, name_equals, exists, absent.
+Predicates (`expect`): value_equals, value_contains, toggled_on, selected, range_equals, expanded, enabled, name_equals, selection, format, window_exists, window_absent, file_exists, exists, absent.
 
-## Skills (reusable workflows)
-
-`cua_skill` with `action:"save"` stores a validated program under a name; `action:"run"` replays it with a new `session`/`target_window`. Save a workflow only after it reached `verified_success` once. Skills are re-validated on every run; if the UI changed, the run fails closed.
+## Skills (app actions) - check FIRST
+Before composing steps for WordPad / Notepad / Paint / Calculator (or any app with a file in `skills/apps/`) call `cua_skill {action:"list", app:"wordpad"}` (or `window_title`), then ONE call: `cua_skill {action:"run", app, name, params:{...}}` runs a named, parameterised, verified action (e.g. wordpad `set_text`, `format_text` {text,nth,bold,..}, `save_new` {path}; notepad `set_text`, `save_as` (foreground, declared); calculator `compute` {expression,expect_display}). One skill call replaces 3-9 cua_run steps. `action:"show"` prints the program shape. Skills are per-app versioned JSON (schema 1: params, preconditions, steps, verify, on_dialog); unknown/blocked results are reported as-is, never faked.
+- Paint: `select_tool` only (result honestly `unknown`: canvas pixels are not readable).
+- `action:"save"` still stores a validated ad-hoc program (legacy flat skills); save only after one `verified_success`.
+- Tools (CLI, offline, no LLM): `cua-skill check|run`, `cua-explore --app-title T --app-id id` (walks menus/buttons/dialogs in the background, deny-list for destructive commands, writes `skills/candidates/<app>.json`; candidates are never run by `cua_skill run` until promoted by hand), `cua-learn --audit audit.jsonl [--replay --pipe P]` (groups repeated verified programs into parameterised recipes, replays them, `promotable` only at 100 % verified with 0 foreground steps).
 
 ## Output hygiene
 

@@ -12,7 +12,12 @@ pub const MAX_DEPTH: usize = 3;
 pub const MAX_LOOP_ITERATIONS: u32 = 20;
 pub const MAX_PROGRAM_WALL_MS: u64 = 30_000;
 pub const DEFAULT_STEP_DEADLINE_MS: u64 = 5_000;
+pub mod adaptive;
+pub mod consent;
 pub const MAX_STRING_LEN: usize = 4 << 20;
+pub const MAX_DIALOG_RULES: usize = 8;
+/// Hard bound of the serialized `changes` block (chars).
+pub const MAX_CHANGES_CHARS: usize = 600;
 
 /// Outcome of an action or program (spec 7, "Result contract").
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -96,6 +101,13 @@ pub struct Selector {
     /// Snapshot-bound reference; a missing node in the current tree means `stale`.
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "ref")]
     pub node_ref: Option<NodeRef>,
+    /// Set-of-marks target: the number drawn on a `cua_view` image. Needs `generation` (the view's generation);
+    /// the daemon resolves it to the exact node of that view or answers `stale_generation` (never a guess).
+    /// Only valid as a step `target` / `to` (rejected inside predicates and ancestors).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mark: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub generation: Option<String>,
 }
 
 impl Selector {
@@ -105,7 +117,21 @@ impl Selector {
             && self.name.is_none()
             && self.ancestor.is_none()
             && self.node_ref.is_none()
+            && self.mark.is_none()
     }
+    /// True when this selector (or a nested ancestor) uses a mark.
+    pub fn has_mark(&self) -> bool {
+        self.mark.is_some() || self.ancestor.as_ref().is_some_and(|a| a.has_mark())
+    }
+}
+
+/// `file_written` predicate: see [`Predicate::file_written`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FileWritten {
+    pub path: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub within_s: Option<u32>,
 }
 
 /// Postcondition. Exactly one field must be set (validated).
@@ -128,6 +154,31 @@ pub struct Predicate {
     /// Accessible name of the (unique) target equals this text (e.g. an app status line).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name_equals: Option<String>,
+    /// Relative: the target's value contains this text (case-sensitive).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value_contains: Option<String>,
+    /// Absolute: a visible window of an allowed process matches (e.g. a dialog appeared).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub window_exists: Option<WindowSel>,
+    /// Absolute: no visible window of an allowed process matches (e.g. the dialog closed).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub window_absent: Option<WindowSel>,
+    /// Absolute: this file exists and has size > 0 (metadata only, the content is never read).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file_exists: Option<String>,
+    /// Absolute: this file exists, has size > 0 and was written DURING this program (inside `cua_run`; also no
+    /// older than `within_s`), or within the last `within_s` seconds (standalone `cua_verify`, default 60, max
+    /// 3600). Proves a Save really reached the disk. Metadata only, the content is never read.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file_written: Option<FileWritten>,
+    /// Relative (text controls): the control's current selection is exactly the `nth` occurrence of `text` (read back
+    /// through UIA TextPattern, or the rich-edit messages when the control has no TextPattern).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selection: Option<SelectionPred>,
+    /// Relative (text controls): character formatting of the current selection (or of the `nth` occurrence of
+    /// `text`) equals every given attribute; a mixed attribute never matches.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub format: Option<FormatPred>,
     /// Absolute: at least one node matches.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub exists: Option<Selector>,
@@ -146,6 +197,13 @@ impl Predicate {
             self.expanded.is_some(),
             self.enabled.is_some(),
             self.name_equals.is_some(),
+            self.value_contains.is_some(),
+            self.window_exists.is_some(),
+            self.window_absent.is_some(),
+            self.file_exists.is_some(),
+            self.file_written.is_some(),
+            self.selection.is_some(),
+            self.format.is_some(),
             self.exists.is_some(),
             self.absent.is_some(),
         ]
@@ -153,6 +211,202 @@ impl Predicate {
         .filter(|b| **b)
         .count()
     }
+}
+
+/// `selection` predicate: the selection equals the `nth` (1-based, default 1) occurrence of `text` in the document.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SelectionPred {
+    pub text: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nth: Option<u32>,
+}
+
+/// Character attributes written by `set_format` to the current selection (at least one required).
+/// `color` is "RRGGBB"; `font_size` is in points.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FormatSet {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bold: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub italic: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub underline: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub strikethrough: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub font_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub font_size: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
+}
+
+impl FormatSet {
+    pub fn is_empty(&self) -> bool {
+        self.bold.is_none()
+            && self.italic.is_none()
+            && self.underline.is_none()
+            && self.strikethrough.is_none()
+            && self.font_name.is_none()
+            && self.font_size.is_none()
+            && self.color.is_none()
+    }
+    /// Same attributes as a `format` predicate over the current selection (the read-back that verifies the write).
+    pub fn as_pred(&self) -> FormatPred {
+        FormatPred {
+            text: None,
+            nth: None,
+            bold: self.bold,
+            italic: self.italic,
+            underline: self.underline,
+            strikethrough: self.strikethrough,
+            font_name: self.font_name.clone(),
+            font_size: self.font_size,
+            color: self.color.clone(),
+        }
+    }
+    pub fn validate(&self) -> Result<(), String> {
+        if self.is_empty() {
+            return Err("format needs at least one attribute".into());
+        }
+        if let Some(c) = &self.color {
+            if c.len() != 6 || !c.chars().all(|x| x.is_ascii_hexdigit()) {
+                return Err("format color must be RRGGBB".into());
+            }
+        }
+        if self.font_size.is_some_and(|z| !(1.0..=1638.0).contains(&z)) {
+            return Err("font_size out of range".into());
+        }
+        if self
+            .font_name
+            .as_deref()
+            .is_some_and(|n| n.is_empty() || n.chars().count() > 31)
+        {
+            return Err("font_name must be 1..31 chars".into());
+        }
+        Ok(())
+    }
+}
+
+/// `format` predicate. `text`/`nth` choose the range to inspect (default: the current selection). At least one
+/// attribute is required. `color` is "RRGGBB" (hex, case-insensitive); `font_size` is in points.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FormatPred {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nth: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bold: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub italic: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub underline: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub strikethrough: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub font_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub font_size: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
+}
+
+impl FormatPred {
+    pub fn attr_count(&self) -> usize {
+        [
+            self.bold.is_some(),
+            self.italic.is_some(),
+            self.underline.is_some(),
+            self.strikethrough.is_some(),
+            self.font_name.is_some(),
+            self.font_size.is_some(),
+            self.color.is_some(),
+        ]
+        .iter()
+        .filter(|b| **b)
+        .count()
+    }
+}
+
+/// What the worker read from a text control (TextPattern or rich-edit messages). Every attribute is `None` when it
+/// is mixed over the range or not exposed; the reader never guesses.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct TextState {
+    /// "uia_text" | "richedit".
+    pub route: String,
+    /// The requested `text` occurrence exists (None when no text was requested).
+    pub occurrence_found: Option<bool>,
+    /// Current selection text (single selection only; None when there is none / several).
+    pub selection: Option<String>,
+    /// The current selection spans exactly the requested occurrence (None when no text was requested).
+    pub selection_is_occurrence: Option<bool>,
+    /// Attributes of the inspected range (the occurrence when `text` was given, else the selection).
+    pub bold: Option<bool>,
+    pub italic: Option<bool>,
+    pub underline: Option<bool>,
+    pub strikethrough: Option<bool>,
+    pub font_name: Option<String>,
+    pub font_size: Option<f64>,
+    /// "RRGGBB".
+    pub color: Option<String>,
+    pub error: Option<String>,
+}
+
+/// Selects a top-level window of an allowed process (dialogs, windows that appear during a run).
+/// All given fields must match; at least one is required. Default scope = the process of the program's window.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WindowSel {
+    /// Case-insensitive substring of the title.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// Exact title.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title_equals: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub class_name: Option<String>,
+    /// Only windows owned (GW_OWNER chain) by the program's target window.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub owned: bool,
+    /// Process id (must be an allowed process); default: the program window's process.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pid: Option<u32>,
+}
+
+impl WindowSel {
+    pub fn is_empty(&self) -> bool {
+        self.title.is_none()
+            && self.title_equals.is_none()
+            && self.class_name.is_none()
+            && !self.owned
+            && self.pid.is_none()
+    }
+    /// Field match on a window's title/class (scope: pid / ownership is checked by the caller).
+    pub fn matches_text(&self, title: &str, class_name: &str) -> bool {
+        self.title
+            .as_ref()
+            .is_none_or(|t| title.to_lowercase().contains(&t.to_lowercase()))
+            && self.title_equals.as_ref().is_none_or(|t| t == title)
+            && self.class_name.as_ref().is_none_or(|c| c == class_name)
+    }
+}
+
+/// `on_dialog` rule: when a window matching `title` (and showing `text`, if given) of the program's process
+/// appears, press `button` in it. A dialog no rule names explicitly is never touched (it is only reported in `changes`).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DialogRule {
+    /// Case-insensitive substring of the dialog title (required: rules must be explicit).
+    pub title: String,
+    /// Case-insensitive substring that must appear in the dialog's text (e.g. "already exists").
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    /// Accessible name of the button to press (exact, case-insensitive).
+    pub button: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -177,6 +431,12 @@ pub enum Op {
     Focus,
     Type,
     Shortcut,
+    /// Select the `nth` (default 1) exact occurrence of `value` inside the text control `target` (UIA TextPattern, or the
+    /// rich-edit messages EM_FINDTEXTEXW / EM_EXSETSEL when the control has no TextPattern). Background: no focus change.
+    SelectText,
+    /// Apply `format` to the current selection of the rich-edit control `target` with EM_SETCHARFORMAT (SCF_SELECTION);
+    /// background, no focus change. Controls without a message route (WPF) return blocked needs_foreground.
+    SetFormat,
     Click,
     Scroll,
     WaitFor,
@@ -189,6 +449,8 @@ pub enum Op {
     /// if an independent PrintWindow before/after diff changed inside the stroke's bounding box (else `unknown`).
     Stroke,
     /// Run `flow.then` or `flow.else` depending on a locally verifiable `predicate` (one fresh read).
+    /// JSON name `branch`; `if` is accepted as an alias.
+    #[serde(alias = "if")]
     Branch,
     /// Run `flow.body` for each of `flow.items` (placeholder `{item}`) or `flow.repeat` times
     /// (at most MAX_LOOP); an optional `predicate` is an until-condition checked before each pass.
@@ -208,6 +470,8 @@ impl Op {
                 | Op::Collapse
                 | Op::Type
                 | Op::Shortcut
+                | Op::SelectText
+                | Op::SetFormat
                 | Op::Click
                 | Op::Drag
                 | Op::Stroke
@@ -217,7 +481,13 @@ impl Op {
     pub fn idempotent(self) -> bool {
         matches!(
             self,
-            Op::SetValue | Op::EnsureToggle | Op::Select | Op::Expand | Op::Collapse
+            Op::SetValue
+                | Op::EnsureToggle
+                | Op::Select
+                | Op::SelectText
+                | Op::SetFormat
+                | Op::Expand
+                | Op::Collapse
         )
     }
     /// Operations that may need the single physical input lease (`select` falls back to click/keyboard on
@@ -253,9 +523,15 @@ pub struct Step {
     /// ensure_toggle desired state.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub state: Option<bool>,
-    /// shortcut, e.g. "ctrl+a".
+    /// shortcut: one chord ("ctrl+a") or a space-separated sequence ("Right Right shift+End"); F1..F24 are valid keys.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub keys: Option<String>,
+    /// select_text: which occurrence of `value` (1-based, default 1).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nth: Option<u32>,
+    /// set_format: attributes to apply to the current selection.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub format: Option<FormatSet>,
     /// assert / wait_for predicate.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub predicate: Option<Predicate>,
@@ -271,16 +547,21 @@ pub struct Step {
     /// Marks a step as committing (submit/delete/send...): after an earlier `unknown` such a step is not run.
     #[serde(default, skip_serializing_if = "is_false")]
     pub commit: bool,
+    /// Deferred proof: an `unknown` result of this step neither stops later commit steps nor needs `continue_on_unknown`,
+    /// but the program can only end `verified_success` if a LATER `assert`/`wait_for` step of the same program is
+    /// verified (e.g. calculator keys proven by the final display). Never hides failed/blocked/stale.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub deferred: bool,
     /// drag destination.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub to: Option<Selector>,
     /// branch / foreach bodies.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub flow: Option<Flow>,
-}
-
-fn is_false(b: &bool) -> bool {
-    !*b
+    /// Run this step against another window of an allowed process (a dialog that appeared during the run)
+    /// instead of the program window; resolved when the step starts (fails `window_not_found` / `ambiguous_window`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub window: Option<WindowSel>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -434,7 +715,25 @@ pub struct Program {
     pub on_failure: OnFailure,
     #[serde(default)]
     pub delivery: Delivery,
+    /// Per-step visual proof crops (evidence only, never changes a status). Protocol default `off` so programs sent
+    /// straight to the daemon (gates, benches) are unchanged; the MCP front end defaults it to `auto`.
+    #[serde(default)]
+    pub proof: ProofMode,
+    /// Post-state of the window after the program (evidence only). Protocol default `off`; the MCP front end defaults to `auto`.
+    #[serde(default)]
+    pub post: ProofMode,
+    /// Explicit dialog handlers (max 8), checked after every mutating step and while a `wait_for` polls.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_dialog: Vec<DialogRule>,
     pub steps: Vec<Step>,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ProofMode {
+    #[default]
+    Off,
+    Auto,
 }
 
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
@@ -490,6 +789,80 @@ impl Step {
                 return bad("predicate must set exactly one field");
             }
         }
+        if let Some(t) = &self.target {
+            if t.mark.is_some() != t.generation.is_some() {
+                return bad("mark and generation must be given together");
+            }
+        }
+        if let Some(t) = &self.to {
+            if t.mark.is_some() != t.generation.is_some() {
+                return bad("mark and generation must be given together");
+            }
+        }
+        for p in [&self.predicate, &self.expect].into_iter().flatten() {
+            for s in [&p.exists, &p.absent].into_iter().flatten() {
+                if s.has_mark() {
+                    return bad("mark is only valid as step target/to");
+                }
+            }
+        }
+        if self
+            .target
+            .as_ref()
+            .is_some_and(|t| t.ancestor.as_ref().is_some_and(|a| a.has_mark()))
+        {
+            return bad("mark is only valid as step target/to");
+        }
+        for w in [&self.window].into_iter().flatten().chain(
+            [&self.predicate, &self.expect]
+                .into_iter()
+                .flatten()
+                .flat_map(|p| [&p.window_exists, &p.window_absent].into_iter().flatten()),
+        ) {
+            if w.is_empty() {
+                return bad("window selector is empty");
+            }
+        }
+        for p in [&self.predicate, &self.expect].into_iter().flatten() {
+            if let Some(f) = &p.file_exists {
+                if f.is_empty() || f.len() > 1024 || f.contains('\0') {
+                    return bad("file_exists needs a path (1..1024 chars)");
+                }
+            }
+            if let Some(f) = &p.file_written {
+                if f.path.is_empty() || f.path.len() > 1024 || f.path.contains('\0') {
+                    return bad("file_written needs a path (1..1024 chars)");
+                }
+                if matches!(f.within_s, Some(s) if s == 0 || s > 3600) {
+                    return bad("file_written.within_s must be 1..3600");
+                }
+            }
+        }
+        for p in [&self.predicate, &self.expect].into_iter().flatten() {
+            if let Some(f) = &p.format {
+                if f.attr_count() == 0 {
+                    return bad("format predicate needs at least one attribute");
+                }
+                if f.nth == Some(0) {
+                    return bad("nth is 1-based");
+                }
+                if f.nth.is_some() && f.text.is_none() {
+                    return bad("format nth needs text");
+                }
+                if f.color.as_deref().is_some_and(|c| {
+                    let c = c.trim_start_matches('#');
+                    c.len() != 6 || !c.chars().all(|x| x.is_ascii_hexdigit())
+                }) {
+                    return bad("format color must be RRGGBB");
+                }
+            }
+            if p.selection
+                .as_ref()
+                .is_some_and(|s| s.text.is_empty() || s.nth == Some(0))
+            {
+                return bad("selection needs text (nth is 1-based)");
+            }
+        }
         let needs_target = !matches!(
             self.op,
             Op::Type
@@ -507,6 +880,15 @@ impl Step {
             Op::SetValue | Op::Type if self.value.is_none() => bad("value required"),
             Op::EnsureToggle if self.state.is_none() => bad("state required"),
             Op::Shortcut if self.keys.is_none() => bad("keys required"),
+            Op::SelectText if self.value.as_deref().is_none_or(str::is_empty) => {
+                bad("select_text needs a non-empty value (the text to select)")
+            }
+            Op::SelectText if self.nth == Some(0) => bad("nth is 1-based"),
+            Op::SetFormat => match self.format.as_ref().map(|f| f.validate()) {
+                Some(Ok(())) => Ok(()),
+                Some(Err(e)) => bad(&e),
+                None => bad("set_format needs format:{bold?,italic?,underline?,strikethrough?,font_name?,font_size?,color?}"),
+            },
             Op::Shortcut
                 if self
                     .keys
@@ -524,6 +906,15 @@ impl Step {
 /// Shortcut policy: the runtime never injects Win-key combinations or shell/system hotkeys
 /// (Alt+Tab, Alt+Esc, Ctrl+Esc, Ctrl+Shift+Esc, Alt+F4, Ctrl+Alt+Del). Returns the reason when `keys` is forbidden.
 pub fn forbidden_shortcut(keys: &str) -> Option<&'static str> {
+    // a sequence is checked chord by chord
+    let mut it = keys.split_whitespace();
+    let first = it.next();
+    let rest: Vec<&str> = it.collect();
+    if !rest.is_empty() {
+        return std::iter::once(first.unwrap_or(""))
+            .chain(rest)
+            .find_map(forbidden_shortcut);
+    }
     let parts: Vec<String> = keys.split('+').map(|k| k.trim().to_lowercase()).collect();
     let has = |n: &[&str]| parts.iter().any(|p| n.contains(&p.as_str()));
     if has(&[
@@ -560,6 +951,20 @@ impl Program {
         if let Some(d) = self.deadline_ms {
             if d > MAX_PROGRAM_WALL_MS {
                 return Err(ProgramError::DeadlineTooLong(d, MAX_PROGRAM_WALL_MS));
+            }
+        }
+        if self.on_dialog.len() > MAX_DIALOG_RULES {
+            return Err(ProgramError::BadStep(
+                "on_dialog".into(),
+                format!("at most {MAX_DIALOG_RULES} rules"),
+            ));
+        }
+        for r in &self.on_dialog {
+            if r.title.trim().is_empty() || r.button.trim().is_empty() {
+                return Err(ProgramError::BadStep(
+                    "on_dialog".into(),
+                    "a rule needs an explicit title and button".into(),
+                ));
             }
         }
         let mut seen = std::collections::HashSet::new();
@@ -655,6 +1060,20 @@ pub enum WorkerRequest {
         #[serde(default)]
         fast: bool,
     },
+    /// UIA keyboard-focus element if it belongs to the process of `hwnd` (zero or one node).
+    Focused {
+        hwnd: u64,
+    },
+    /// Read selection / character formatting of a text control (TextPattern or rich-edit messages).
+    TextRead {
+        hwnd: u64,
+        selector: Selector,
+        /// Inspect the `nth` occurrence of this text instead of the selection.
+        #[serde(default)]
+        text: Option<String>,
+        #[serde(default)]
+        nth: Option<u32>,
+    },
     /// Scoped snapshot of the window.
     Observe {
         hwnd: u64,
@@ -671,6 +1090,12 @@ pub enum WorkerRequest {
         keys: Option<String>,
         #[serde(default)]
         to: Option<Selector>,
+        /// select_text occurrence (1-based).
+        #[serde(default)]
+        nth: Option<u32>,
+        /// set_format attributes.
+        #[serde(default)]
+        format: Option<FormatSet>,
         require_unique: bool,
         require_enabled: bool,
         /// Physical input is only allowed when the daemon holds the lease and says so.
@@ -720,6 +1145,7 @@ pub enum WorkerReply {
         us: u64,
     },
     Act(ActOutcome),
+    Text(TextState),
     Error {
         message: String,
     },
@@ -745,6 +1171,10 @@ pub enum Request {
         window: String,
         #[serde(default = "default_max_nodes")]
         max_nodes: usize,
+        /// Orientation bundle: also return the focused element, the other windows of the app and the open
+        /// dialogs with their ranked controls (read-only).
+        #[serde(default)]
+        orient: bool,
     },
     Resolve {
         session: String,
@@ -758,6 +1188,16 @@ pub enum Request {
         predicate: Predicate,
     },
     Run(Program),
+    /// Image of ONE window (WGC, no activation) + numbered marks of the same snapshot generation.
+    View {
+        session: String,
+        window: String,
+        /// Window-relative crop [x, y, w, h] in image px (native scale; tiny crops are upscaled x2).
+        #[serde(default)]
+        region: Option<[i32; 4]>,
+        #[serde(default = "default_true")]
+        marks: bool,
+    },
     Status,
     Stop {
         #[serde(default)]
@@ -767,6 +1207,10 @@ pub enum Request {
     DebugKillWorker,
     /// Stop the daemon process (cancels everything first).
     Shutdown,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 fn default_max_nodes() -> usize {
@@ -812,6 +1256,36 @@ pub struct StepResult {
     /// none | applied | unknown
     pub side_effect_state: String,
     pub reason: Option<String>,
+    /// Owner rule (11.12): foreground is allowed when a task needs it, but every use is marked.
+    /// true = this step passed the foreground gate and was delivered in the foreground (focus/real input).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub foreground: bool,
+    /// Why `foreground` is set when the runtime did not take the foreground itself: `app_activated` = the target
+    /// application activated its own window/dialog during a background step (audit event `foreground_app_activated`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fg_cause: Option<String>,
+    /// Visual evidence for the model (never a verifier: it cannot change `status`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub proof: Option<StepProof>,
+}
+
+/// Before/after window capture evidence of one step. EVIDENCE ONLY.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct StepProof {
+    pub changed: bool,
+    /// "no visible change" | "changed region attached" | "changed (image omitted: budget)" | "proof unavailable: ..."
+    pub note: String,
+    /// Changed region, window-relative image px [x, y, w, h].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub region: Option<[i32; 4]>,
+    pub changed_fraction: f64,
+    /// PNG of the (padded, capped) changed region, base64. Converted to an image content block by the MCP layer.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub png_b64: Option<String>,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -823,6 +1297,238 @@ pub struct ProgramResult {
     pub unresolved_steps: Vec<String>,
     pub total_us: u64,
     pub reason: Option<String>,
+    /// Marker: at least one step of this program was delivered in the foreground (see StepResult::foreground).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub used_foreground: bool,
+    /// What changed on the desktop (allowed processes only) while the program ran.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub changes: Option<Box<Changes>>,
+    /// Compact state of the window (and of open dialogs) after the program: enough to plan the next program.
+    /// EVIDENCE ONLY: it never changes a step or program status.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub post: Option<Box<PostState>>,
+}
+
+/// Post-run / orientation state: ranked actionable controls as one-line strings (see `ctl_line`).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PostState {
+    pub controls: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub dialogs: Vec<DialogState>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub truncated: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DialogState {
+    pub id: String,
+    pub title: String,
+    pub controls: Vec<String>,
+}
+
+pub const POST_MAIN_CAP: usize = 24;
+pub const POST_DIALOG_CAP: usize = 10;
+pub const POST_MAX_DIALOGS: usize = 2;
+
+/// One control as a short line: `Role "name" #id =value [on|off|sel|disabled]`. Strings are clipped.
+pub fn ctl_line(n: &NodeInfo) -> String {
+    let mut s = n.role.clone();
+    if !n.name.is_empty() {
+        s.push_str(&format!(" {:?}", clip(&n.name, 40)));
+    }
+    if !n.automation_id.is_empty() {
+        s.push_str(&format!(" #{}", clip(&n.automation_id, 30)));
+    }
+    if let Some(v) = &n.value {
+        if !v.is_empty() {
+            s.push_str(&format!(" ={:?}", clip(&v.replace(['\r', '\n'], " "), 40)));
+        }
+    }
+    if let Some(t) = n.toggle_on {
+        s.push_str(if t { " on" } else { " off" });
+    }
+    if n.selected == Some(true) {
+        s.push_str(" sel");
+    }
+    if let Some(e) = n.expanded {
+        s.push_str(if e { " expanded" } else { " collapsed" });
+    }
+    if !n.enabled {
+        s.push_str(" disabled");
+    }
+    s
+}
+
+fn ctl_class(n: &NodeInfo) -> Option<u8> {
+    match n.role.as_str() {
+        "Edit" | "Document" | "ComboBox" | "CheckBox" | "RadioButton" | "Slider" | "Spinner" => {
+            Some(0)
+        }
+        "Button" | "SplitButton" | "ToggleButton" | "MenuItem" | "Hyperlink" | "TabItem"
+        | "ListItem" | "TreeItem" | "DataItem" => Some(1),
+        // static text carries results and prompts (display, labels): only when it says something
+        "Text" if !n.name.is_empty() || n.value.as_deref().is_some_and(|v| !v.is_empty()) => {
+            Some(2)
+        }
+        _ => None,
+    }
+}
+
+/// Rank (inputs, then buttons/tabs/items, then text; document order kept inside a class), drop off-screen and
+/// non-actionable nodes and duplicates, cap at `cap`. Deterministic. Returns (lines, something_was_dropped).
+pub fn rank_controls(nodes: &[NodeInfo], cap: usize) -> (Vec<String>, bool) {
+    let mut v: Vec<(u8, usize, String)> = Vec::new();
+    for (i, n) in nodes.iter().enumerate() {
+        if n.offscreen {
+            continue;
+        }
+        if let Some(c) = ctl_class(n) {
+            v.push((c, i, ctl_line(n)));
+        }
+    }
+    v.sort_by_key(|(c, i, _)| (*c, *i));
+    let mut seen = std::collections::HashSet::new();
+    v.retain(|(_, _, l)| seen.insert(l.clone()));
+    let lost = v.len() > cap;
+    (v.into_iter().take(cap).map(|(_, _, l)| l).collect(), lost)
+}
+
+/// One window in a `changes` block.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct WinRef {
+    pub id: String,
+    pub title: String,
+    pub class: String,
+    pub pid: u32,
+    /// pid of the owner window's process (dialogs), when the window has an owner.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub owner_pid: Option<u32>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FgChange {
+    /// Window that became foreground. `title` is empty for processes the runtime may not touch (only a pid is told).
+    pub to: WinRef,
+    /// `runtime` (a step delivered in the foreground) | `app_activated` (an allowed app took it during the run)
+    /// | `other` (a process outside the policy: not caused by this run).
+    pub cause: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FocusRef {
+    pub role: String,
+    pub name: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub automation_id: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ValueChange {
+    pub name: String,
+    pub before: String,
+    pub after: String,
+}
+
+/// Compact state push: computed by the daemon from the window list, the foreground hook and UIA reads of the
+/// controls the program touched. Deterministic and bounded (`compact` keeps it under MAX_CHANGES_CHARS).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Changes {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub windows_opened: Vec<WinRef>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub windows_closed: Vec<WinRef>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub foreground: Option<FgChange>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub focused: Option<FocusRef>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub values: Vec<ValueChange>,
+    /// Something was dropped to stay inside the size bound.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub truncated: bool,
+}
+
+fn clip(s: &str, n: usize) -> String {
+    if s.chars().count() <= n {
+        s.to_string()
+    } else {
+        let mut t: String = s.chars().take(n.saturating_sub(1)).collect();
+        t.push('\u{2026}');
+        t
+    }
+}
+
+impl Changes {
+    pub fn is_empty(&self) -> bool {
+        self.windows_opened.is_empty()
+            && self.windows_closed.is_empty()
+            && self.foreground.is_none()
+            && self.focused.is_none()
+            && self.values.is_empty()
+    }
+
+    /// Deterministic bound: clip strings, cap list lengths, then drop the least valuable parts (values, closed
+    /// windows, focus) until the JSON fits MAX_CHANGES_CHARS. Sets `truncated` when anything was lost.
+    pub fn compact(&mut self) {
+        let mut lost = false;
+        let cap = |v: &mut Vec<WinRef>, n: usize, lost: &mut bool| {
+            if v.len() > n {
+                v.truncate(n);
+                *lost = true;
+            }
+            for w in v.iter_mut() {
+                w.title = clip(&w.title, 40);
+                w.class = clip(&w.class, 24);
+            }
+        };
+        cap(&mut self.windows_opened, 4, &mut lost);
+        cap(&mut self.windows_closed, 4, &mut lost);
+        if let Some(f) = &mut self.foreground {
+            f.to.title = clip(&f.to.title, 40);
+            f.to.class = clip(&f.to.class, 24);
+        }
+        if let Some(f) = &mut self.focused {
+            f.name = clip(&f.name, 40);
+            f.automation_id = clip(&f.automation_id, 30);
+        }
+        if self.values.len() > 4 {
+            self.values.truncate(4);
+            lost = true;
+        }
+        for v in &mut self.values {
+            v.name = clip(&v.name, 30);
+            v.before = clip(&v.before, 40);
+            v.after = clip(&v.after, 40);
+        }
+        self.truncated = lost;
+        let size = |c: &Changes| {
+            serde_json::to_string(c)
+                .map(|s| s.chars().count())
+                .unwrap_or(0)
+        };
+        // drop order: oldest information first
+        while size(self) > MAX_CHANGES_CHARS {
+            self.truncated = true;
+            if self.values.pop().is_some() {
+                continue;
+            }
+            if self.windows_closed.pop().is_some() {
+                continue;
+            }
+            if self.windows_opened.len() > 1 {
+                self.windows_opened.pop();
+                continue;
+            }
+            if self.focused.take().is_some() {
+                continue;
+            }
+            if self.windows_opened.pop().is_some() {
+                continue;
+            }
+            self.foreground = None;
+            break;
+        }
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -836,6 +1542,107 @@ pub enum Response {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn nd(role: &str, name: &str, id: &str, value: Option<&str>) -> NodeInfo {
+        NodeInfo {
+            runtime_id: "r".into(),
+            automation_id: id.into(),
+            name: name.into(),
+            role: role.into(),
+            class_name: String::new(),
+            enabled: true,
+            offscreen: false,
+            rect: [0, 0, 1, 1],
+            pid: 1,
+            value: value.map(String::from),
+            toggle_on: None,
+            selected: None,
+            range: None,
+            expanded: None,
+            patterns: vec![],
+            parent_automation_id: None,
+        }
+    }
+
+    #[test]
+    fn rank_controls_orders_inputs_first_caps_and_is_deterministic() {
+        let mut off = nd("Button", "Hidden", "h", None);
+        off.offscreen = true;
+        let nodes = vec![
+            nd("Button", "OK", "ok", None),
+            nd("Pane", "chrome", "p", None),
+            nd("Text", "", "", None),
+            nd("Edit", "Name", "n", Some("abc")),
+            nd("Text", "Result", "", Some("42")),
+            off,
+            nd("Button", "OK", "ok", None),
+            nd("CheckBox", "Agree", "c", None),
+        ];
+        let (l, lost) = rank_controls(&nodes, 10);
+        assert!(!lost);
+        assert_eq!(l[0], "Edit \"Name\" #n =\"abc\"");
+        assert!(l[1].starts_with("CheckBox"));
+        assert_eq!(l.iter().filter(|x| x.starts_with("Button")).count(), 1);
+        assert!(l.last().unwrap().starts_with("Text \"Result\""));
+        assert!(!l.iter().any(|x| x.contains("Hidden") || x.contains("Pane")));
+        let (c, lost) = rank_controls(&nodes, 2);
+        assert!(lost && c.len() == 2);
+        assert_eq!(rank_controls(&nodes, 10).0, l);
+    }
+
+    #[test]
+    fn ctl_line_marks_state_and_clips() {
+        let mut n = nd("CheckBox", &"x".repeat(80), "", None);
+        n.toggle_on = Some(true);
+        n.enabled = false;
+        let l = ctl_line(&n);
+        assert!(l.ends_with(" on disabled"), "{l}");
+        assert!(l.chars().count() < 70, "{l}");
+    }
+
+    #[test]
+    fn forbidden_shortcut_checks_every_chord_of_a_sequence() {
+        assert!(forbidden_shortcut("Right Right shift+End").is_none());
+        assert!(forbidden_shortcut("Right alt+tab End").is_some());
+        assert!(forbidden_shortcut("F1 F24").is_none());
+    }
+
+    #[test]
+    fn select_text_and_format_predicates_validate() {
+        let mut s = step("t", Op::SelectText);
+        s.value = Some("abc".into());
+        s.nth = Some(2);
+        assert!(s.validate().is_ok());
+        s.value = Some(String::new());
+        assert!(s.validate().is_err());
+        s.value = Some("abc".into());
+        s.nth = Some(0);
+        assert!(s.validate().is_err());
+        let mut a = step("a", Op::Assert);
+        a.predicate = Some(Predicate {
+            format: Some(FormatPred {
+                bold: Some(true),
+                color: Some("zz".into()),
+                ..Default::default()
+            }),
+            ..Default::default()
+        });
+        assert!(a.validate().is_err());
+        a.predicate = Some(Predicate {
+            format: Some(FormatPred {
+                bold: Some(true),
+                color: Some("FF0000".into()),
+                ..Default::default()
+            }),
+            ..Default::default()
+        });
+        assert!(a.validate().is_ok());
+        a.predicate = Some(Predicate {
+            format: Some(FormatPred::default()),
+            ..Default::default()
+        });
+        assert!(a.validate().is_err());
+    }
 
     fn step(id: &str, op: Op) -> Step {
         Step {
@@ -858,8 +1665,12 @@ mod tests {
             deadline_ms: None,
             debug_fault: None,
             commit: false,
+            deferred: false,
             to: None,
             flow: None,
+            window: None,
+            nth: None,
+            format: None,
         }
     }
 
@@ -873,6 +1684,9 @@ mod tests {
             extended: false,
             on_failure: OnFailure::StopAndReport,
             delivery: Delivery::Foreground,
+            proof: ProofMode::Off,
+            post: ProofMode::Off,
+            on_dialog: vec![],
             steps: (0..n).map(|i| step(&format!("s{i}"), Op::Invoke)).collect(),
         }
     }
@@ -905,6 +1719,56 @@ mod tests {
             serde_json::to_string(&Status::NoopVerified).unwrap(),
             "\"noop_verified\""
         );
+    }
+
+    #[test]
+    fn set_format_validation() {
+        let ok = FormatSet {
+            bold: Some(true),
+            color: Some("FF00aa".into()),
+            font_size: Some(12.5),
+            ..Default::default()
+        };
+        assert!(ok.validate().is_ok());
+        assert_eq!(ok.as_pred().bold, Some(true));
+        assert!(FormatSet::default()
+            .validate()
+            .unwrap_err()
+            .contains("at least one"));
+        for bad in [
+            FormatSet {
+                color: Some("red".into()),
+                ..Default::default()
+            },
+            FormatSet {
+                color: Some("#FF0000".into()),
+                ..Default::default()
+            },
+            FormatSet {
+                font_size: Some(0.0),
+                ..Default::default()
+            },
+            FormatSet {
+                font_size: Some(5000.0),
+                ..Default::default()
+            },
+            FormatSet {
+                font_name: Some(String::new()),
+                ..Default::default()
+            },
+            FormatSet {
+                font_name: Some("x".repeat(32)),
+                ..Default::default()
+            },
+        ] {
+            assert!(bad.validate().is_err(), "{bad:?}");
+        }
+        // as a program step: a set_format step without a format is refused, with one it is accepted
+        let mut p = prog(1);
+        p.steps[0].op = Op::SetFormat;
+        assert!(p.validate().is_err());
+        p.steps[0].format = Some(ok);
+        assert!(p.validate().is_ok(), "{:?}", p.validate());
     }
 
     #[test]
@@ -1128,5 +1992,41 @@ mod prop_tests {
             let j = format!(r#"{{"version":1,"session":"s","target_window":"w1","steps":[],"{k}":1}}"#);
             prop_assert!(serde_json::from_str::<Program>(&j).is_err());
         }
+    }
+
+    #[test]
+    fn scenario_fields_parse_and_validate() {
+        let js = r#"{"version":1,"session":"s","target_window":"w1","on_dialog":[{"title":"Confirm","text":"exists","button":"Yes"}],
+          "steps":[{"id":"a","op":"if","predicate":{"window_exists":{"title":"Save"}},"flow":{"then":[{"id":"b","op":"observe","window":{"title":"Save","owned":true}}]}},
+                   {"id":"c","op":"wait_for","predicate":{"file_exists":"C:/t/out.txt"}}]}"#;
+        let p: Program = serde_json::from_str(js).expect("parses");
+        assert_eq!(p.steps[0].op, Op::Branch);
+        assert_eq!(p.on_dialog.len(), 1);
+        p.validate().expect("valid");
+        let bad = js.replace(
+            r#""window":{"title":"Save","owned":true}"#,
+            r#""window":{}"#,
+        );
+        let p2: Program = serde_json::from_str(&bad).unwrap();
+        assert!(
+            p2.validate().is_err(),
+            "empty window selector must be rejected"
+        );
+        let bad2 = js.replace(r#""button":"Yes""#, r#""button":"Yes","x":1"#);
+        assert!(serde_json::from_str::<Program>(&bad2).is_err());
+    }
+    #[test]
+    fn file_written_predicate_parses_and_validates() {
+        let ok = r#"{"cmd":"verify","session":"s","window":"w1","selector":{},"predicate":{"file_written":{"path":"C:/t/a.xlsx","within_s":30}}}"#;
+        let r: Request = serde_json::from_str(ok).unwrap();
+        if let Request::Verify { predicate, .. } = r {
+            assert_eq!(predicate.set_count(), 1);
+            assert_eq!(predicate.file_written.unwrap().within_s, Some(30));
+        } else {
+            panic!("not verify");
+        }
+        let bad = r#"{"version":1,"session":"s","target_window":"w1","steps":[{"id":"a","op":"wait_for","predicate":{"file_written":{"path":"C:/t/a","within_s":0}}}]}"#;
+        let p: Program = serde_json::from_str(bad).unwrap();
+        assert!(p.validate().is_err());
     }
 }

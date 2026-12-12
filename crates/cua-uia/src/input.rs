@@ -134,7 +134,22 @@ fn vk_of(name: &str) -> Option<u16> {
         "left" => 0x25,
         "right" => 0x27,
         "space" => 0x20,
-        "f4" => 0x73,
+        "pageup" | "pgup" | "prior" => 0x21,
+        "pagedown" | "pgdn" | "next" => 0x22,
+        "insert" | "ins" => 0x2D,
+        // F1..F24
+        s if s.len() >= 2
+            && s.len() <= 3
+            && s.starts_with('f')
+            && s[1..].chars().all(|c| c.is_ascii_digit()) =>
+        {
+            let n: u16 = s[1..].parse().ok()?;
+            if (1..=24).contains(&n) {
+                0x6F + n
+            } else {
+                return None;
+            }
+        }
         s if s.len() == 1 => {
             let c = s.chars().next().unwrap();
             if c.is_ascii_alphanumeric() {
@@ -147,6 +162,10 @@ fn vk_of(name: &str) -> Option<u16> {
     })
 }
 
+/// Maximum chords in one key sequence step.
+pub const MAX_CHORDS: usize = 32;
+
+/// One chord ("ctrl+shift+end"): modifiers first, one key last (any order of modifiers).
 pub fn parse_keys(keys: &str) -> Option<Vec<u16>> {
     if cua_protocol::forbidden_shortcut(keys).is_some() {
         return None;
@@ -154,16 +173,44 @@ pub fn parse_keys(keys: &str) -> Option<Vec<u16>> {
     keys.split('+').map(|k| vk_of(k.trim())).collect()
 }
 
+/// A key sequence: chords separated by whitespace ("Right Right shift+End"). `None` when empty, too long, forbidden
+/// by policy or any key is unknown.
+pub fn parse_sequence(keys: &str) -> Option<Vec<Vec<u16>>> {
+    if cua_protocol::forbidden_shortcut(keys).is_some() {
+        return None;
+    }
+    let v: Vec<Vec<u16>> = keys
+        .split_whitespace()
+        .map(parse_keys)
+        .collect::<Option<_>>()?;
+    (!v.is_empty() && v.len() <= MAX_CHORDS).then_some(v)
+}
+
+pub fn is_modifier(vk: u16) -> bool {
+    matches!(vk, 0x10..=0x12)
+}
+
+/// Keys whose WM_KEYDOWN carries the "extended key" bit (arrows, Home/End, PgUp/PgDn, Insert, Delete).
+pub fn is_extended(vk: u16) -> bool {
+    matches!(vk, 0x21..=0x28 | 0x2D | 0x2E)
+}
+
 pub fn shortcut(hwnd: HWND, pid: u32, keys: &str) -> Result<(), Blocked> {
     check_foreground(hwnd, pid)?;
-    let Some(vks) = parse_keys(keys) else {
+    let Some(seq) = parse_sequence(keys) else {
         return b("bad_keys");
     };
-    let mut v: Vec<INPUT> = vks.iter().map(|k| key(*k, false)).collect();
-    v.extend(vks.iter().rev().map(|k| key(*k, true)));
-    let r = send(&v);
-    // drop guard: whatever happened (partial injection, error), none of the keys this gesture pressed may stay logically down
-    release_if_down(&vks);
+    let mut r = Ok(());
+    for vks in &seq {
+        let mut v: Vec<INPUT> = vks.iter().map(|k| key(*k, false)).collect();
+        v.extend(vks.iter().rev().map(|k| key(*k, true)));
+        r = send(&v);
+        // drop guard: whatever happened (partial injection, error), none of the keys this chord pressed may stay logically down
+        release_if_down(vks);
+        if r.is_err() {
+            break;
+        }
+    }
     r
 }
 
@@ -510,6 +557,19 @@ fn avoid_double_click(x: i32, y: i32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sequences_and_function_keys_parse() {
+        let s = parse_sequence("Right Right shift+End").expect("seq");
+        assert_eq!(s.len(), 3);
+        assert_eq!(s[2].len(), 2);
+        for n in 1..=24u16 {
+            let k = parse_sequence(&format!("F{n}")).unwrap_or_else(|| panic!("F{n}"));
+            assert_eq!(k[0], vec![0x6F + n]);
+        }
+        assert!(parse_sequence("F25").is_none());
+        assert!(parse_sequence("").is_none());
+    }
 
     #[test]
     fn parse_keys_rejects_forbidden_system_shortcuts() {

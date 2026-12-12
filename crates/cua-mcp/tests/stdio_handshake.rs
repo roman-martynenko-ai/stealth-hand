@@ -36,7 +36,7 @@ async fn initialize_list_call_cancel() -> Result<(), Box<dyn std::error::Error>>
 
     let tools = client.list_all_tools().await?;
     let names: Vec<String> = tools.iter().map(|t| t.name.to_string()).collect();
-    assert_eq!(names.len(), 9, "{names:?}");
+    assert_eq!(names.len(), 10, "{names:?}");
     for hidden in ["allow", "revoke", "shutdown"] {
         assert!(
             !names.iter().any(|n| n.contains(hidden)),
@@ -74,7 +74,7 @@ async fn initialize_list_call_cancel() -> Result<(), Box<dyn std::error::Error>>
     let t = Instant::now();
     h.cancel(Some("test".into())).await?;
     let again = client.list_all_tools().await?;
-    assert_eq!(again.len(), 9);
+    assert_eq!(again.len(), 10);
     assert!(
         t.elapsed() < Duration::from_secs(2),
         "server not responsive after cancel: {:?}",

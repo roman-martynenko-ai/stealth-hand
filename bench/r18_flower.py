@@ -12,7 +12,7 @@ TOOLS = ",".join("mcp__cua__" + t for t in ["cua_doctor", "cua_windows", "cua_ob
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--attempt", type=int, required=True); ap.add_argument("--idle", type=int, default=180); ap.add_argument("--model", default="claude-opus-5-5"); ap.add_argument("--ref", default="")
     ap.add_argument("--max-turns", type=int, default=80); ap.add_argument("--timeout", type=int, default=3600); a = ap.parse_args()
-    os.environ["CUA_ALLOW_PHYSICAL"] = "1"; os.environ["CUA_FG_ABORT"] = "0"
+    os.environ["CUA_ALLOW_PHYSICAL"] = "1"; os.environ["CUA_ALLOW_FOREGROUND"] = "1"; os.environ["CUA_FG_ABORT"] = "0"
     G.wait_user_idle("flower%d:start" % a.attempt, a.idle); fgguard.require_physical_ok(min(a.idle, 120))
     os.makedirs(SCR + r"\cwd\.claude\skills\cua", exist_ok=True); shutil.copy(ROOT + r"\.claude\skills\cua\SKILL.md", SCR + r"\cwd\.claude\skills\cua\SKILL.md")
     REFP = SCR + "/cwd/ref.jpg"

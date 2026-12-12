@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "app": "wordpad",
+  "version": 1,
+  "description": "WordPad (WordPadClass, rich edit). Background-first; names are given as En|Ru alternatives.",
+  "window": {"title_contains": "WordPad", "class_name": "WordPadClass"},
+  "actions": {
+    "set_text": {
+      "intent": "replace the whole document text",
+      "params": {"text": {"type": "string", "required": true, "max_len": 4000, "description": "new document text"}},
+      "steps": [
+        {"id": "a1", "op": "set_value", "target": {"role": "Document"}, "value": "{{text}}"}
+      ],
+      "verify": [
+        {"id": "v1", "op": "assert", "target": {"role": "Document"}, "predicate": {"value_contains": "{{text}}"}}
+      ]
+    },
+    "format_text": {
+      "intent": "format the nth occurrence of a text (bold/italic/underline/strikethrough/font/size/colour) in the background",
+      "params": {
+        "text": {"type": "string", "required": true, "max_len": 200, "description": "exact text to format"},
+        "nth": {"type": "int", "default": 1, "min": 1, "max": 50},
+        "bold": {"type": "bool", "sample": true},
+        "italic": {"type": "bool"},
+        "underline": {"type": "bool"},
+        "strikethrough": {"type": "bool"},
+        "font_name": {"type": "string", "max_len": 31},
+        "font_size": {"type": "int", "min": 1, "max": 400, "description": "points"},
+        "color": {"type": "string", "max_len": 6, "description": "RRGGBB hex, e.g. FF0000"}
+      },
+      "steps": [
+        {"id": "a1", "op": "select_text", "target": {"role": "Document"}, "value": "{{text}}", "nth": "{{nth}}"},
+        {"id": "a2", "op": "set_format", "target": {"role": "Document"},
+         "format": {"bold": "{{bold}}", "italic": "{{italic}}", "underline": "{{underline}}", "strikethrough": "{{strikethrough}}",
+                    "font_name": "{{font_name}}", "font_size": "{{font_size}}", "color": "{{color}}"}}
+      ],
+      "verify": [
+        {"id": "v1", "op": "assert", "target": {"role": "Document"},
+         "predicate": {"format": {"text": "{{text}}", "nth": "{{nth}}", "bold": "{{bold}}", "italic": "{{italic}}", "underline": "{{underline}}",
+                                  "strikethrough": "{{strikethrough}}", "font_name": "{{font_name}}", "font_size": "{{font_size}}", "color": "{{color}}"}}}
+      ]
+    },
+    "save_new": {
+      "intent": "save the UNSAVED document to a path via the Save dialog (confirms overwrite), verifies the file was written now",
+      "params": {"path": {"type": "path", "required": true, "description": "absolute path, e.g. C:/dir/note.rtf"}},
+      "steps": [
+        {"id": "a1", "op": "invoke", "target": {"role": "Button", "name": "Save|Сохранить"},
+         "expect": {"window_exists": {"class_name": "#32770", "owned": true}}},
+        {"id": "a3", "op": "set_value", "window": {"class_name": "#32770", "owned": true}, "target": {"role": "Edit", "automation_id": "1001"}, "value": "{{path|win}}"},
+        {"id": "a4", "op": "invoke", "window": {"class_name": "#32770", "owned": true}, "target": {"role": "Button", "automation_id": "1"},
+         "expect": {"window_absent": {"class_name": "#32770", "owned": true}}}
+      ],
+      "on_dialog": [
+        {"title": "Confirm Save As|Подтвердить|Подтверждение", "text": "already exists|уже существует", "button": "Yes|Да"}
+      ],
+      "verify": [
+        {"id": "v1", "op": "wait_for", "predicate": {"file_written": {"path": "{{path|fwd}}"}}, "deadline_ms": 5000}
+      ]
+    }
+  }
+}

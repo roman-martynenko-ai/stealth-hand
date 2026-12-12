@@ -1,0 +1,104 @@
+{
+ "minutes_active": 15.0,
+ "minutes_paused": 0.0,
+ "iterations": 2263,
+ "failures": 0,
+ "fail_samples": [],
+ "rss_start_mb": 7.2,
+ "rss_end_mb": 47.4,
+ "rss_max_mb": 47.4,
+ "rss_series": [
+  {
+   "min": 0.0,
+   "rss_mb": 43.4
+  },
+  {
+   "min": 1.0,
+   "rss_mb": 44.5
+  },
+  {
+   "min": 2.0,
+   "rss_mb": 44.7
+  },
+  {
+   "min": 3.0,
+   "rss_mb": 44.8
+  },
+  {
+   "min": 4.0,
+   "rss_mb": 45.1
+  },
+  {
+   "min": 5.0,
+   "rss_mb": 45.3
+  },
+  {
+   "min": 6.0,
+   "rss_mb": 45.5
+  },
+  {
+   "min": 7.0,
+   "rss_mb": 45.8
+  },
+  {
+   "min": 8.0,
+   "rss_mb": 46.0
+  },
+  {
+   "min": 9.0,
+   "rss_mb": 45.8
+  },
+  {
+   "min": 10.0,
+   "rss_mb": 46.3
+  },
+  {
+   "min": 11.0,
+   "rss_mb": 46.3
+  },
+  {
+   "min": 12.0,
+   "rss_mb": 46.6
+  },
+  {
+   "min": 13.0,
+   "rss_mb": 46.8
+  },
+  {
+   "min": 14.0,
+   "rss_mb": 47.0
+  },
+  {
+   "min": 15.0,
+   "rss_mb": 47.4
+  }
+ ],
+ "latency_ms": {
+  "cua_observe": {
+   "n": 2263,
+   "p50": 13.3,
+   "p95": 15.4,
+   "max": 23.4
+  },
+  "cua_run": {
+   "n": 2263,
+   "p50": 345.2,
+   "p95": 352.4,
+   "max": 477.2
+  },
+  "cua_resolve": {
+   "n": 2263,
+   "p50": 13.6,
+   "p95": 14.9,
+   "max": 28.2
+  },
+  "cua_view": {
+   "n": 452,
+   "p50": 121.9,
+   "p95": 124.9,
+   "max": 132.5
+  }
+ },
+ "fg_steals": 0,
+ "crashes": 0
+}

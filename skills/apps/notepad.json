@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "app": "notepad",
+  "version": 1,
+  "description": "Classic Notepad (class Notepad). Text is edited in background through the edit control; menu commands (Save As, Open) need foreground delivery because background menu expansion is not available.",
+  "window": {"title_contains": "Notepad|Блокнот", "class_name": "Notepad"},
+  "actions": {
+    "set_text": {
+      "intent": "replace the whole document text and verify it was stored",
+      "params": {"text": {"type": "string", "required": true, "max_len": 4000, "sample": "hello"}},
+      "steps": [
+        {"id": "a1", "op": "set_value", "target": {"role": "Edit", "automation_id": "15"}, "value": "{{text}}",
+         "expect": {"value_equals": "{{text}}"}}
+      ],
+      "verify": []
+    },
+    "save_as": {
+      "intent": "FOREGROUND (declared): File > Save As to an absolute path, confirm overwrite, verify the file exists",
+      "delivery": "foreground",
+      "params": {"path": {"type": "path", "required": true, "sample": "C:/tmp/x.txt"}},
+      "on_dialog": [
+        {"title": "Confirm Save As|Подтвердить|Подтверждение", "text": "already exists|уже существует", "button": "Yes|Да"}
+      ],
+      "steps": [
+        {"id": "a1", "op": "expand", "target": {"role": "MenuItem", "name": "File|Файл"}},
+        {"id": "a2", "op": "invoke", "target": {"role": "MenuItem", "automation_id": "4"}, "expect": {"window_exists": {"class_name": "#32770", "owned": true}}},
+        {"id": "a3", "op": "set_value", "window": {"class_name": "#32770", "owned": true}, "target": {"role": "Edit", "automation_id": "1001"}, "value": "{{path|win}}"},
+        {"id": "a4", "op": "invoke", "window": {"class_name": "#32770", "owned": true}, "target": {"role": "Button", "automation_id": "1"}, "expect": {"window_absent": {"class_name": "#32770", "owned": true}}}
+      ],
+      "verify": [{"id": "v1", "op": "wait_for", "predicate": {"file_written": {"path": "{{path|fwd}}"}}, "deadline_ms": 4000}]
+    }
+  }
+}

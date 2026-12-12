@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CUAHtml-R25 My tasks</title></head><body style="font:16px sans-serif;margin:30px">
+<h2>My tasks</h2><p><input id="in" type="text" aria-label="New task"> <button id="add">Add task</button></p><ul id="ul"></ul>
+<script>
+const Q=new URLSearchParams(location.search);const O=Q.get('oracle');
+function post(e,s){if(O)fetch(O+'/e',{method:'POST',body:JSON.stringify({event:e,state:s})}).catch(()=>{});}
+let L=(Q.get('seed_items')||'').split('|').filter(x=>x).map(x=>({t:x,d:false}));
+function draw(){const ul=document.getElementById('ul');ul.innerHTML='';L.forEach((it,i)=>{const li=document.createElement('li');
+const c=document.createElement('input');c.type='checkbox';c.checked=it.d;c.setAttribute('aria-label','Done: '+it.t);c.onchange=()=>{it.d=c.checked;sync();};
+li.appendChild(c);li.appendChild(document.createTextNode(' '+it.t+' '));const b=document.createElement('button');b.textContent='Delete '+it.t;b.onclick=()=>{L.splice(i,1);sync();};li.appendChild(b);ul.appendChild(li);});}
+function sync(){draw();post('state',{items:L.map(x=>({t:x.t,d:x.d}))});}
+document.getElementById('add').onclick=()=>{const v=document.getElementById('in').value.trim();if(v){L.push({t:v,d:false});document.getElementById('in').value='';sync();}};
+draw();
+</script></body></html>

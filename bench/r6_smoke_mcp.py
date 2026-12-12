@@ -46,7 +46,8 @@ try:
     check("serverInfo.version == " + want_ver, si.get("version") == want_ver, si)
     tools = req("tools/list")["result"]["tools"]
     names = [t["name"] for t in tools]
-    check("tools/list = 9 tools", len(names) == 9, names)
+    want_tools = {"cua_doctor", "cua_windows", "cua_observe", "cua_resolve", "cua_view", "cua_run", "cua_verify", "cua_status", "cua_stop", "cua_skill"}
+    check("tools/list = exactly the 10 public tools", sorted(names) == sorted(want_tools), names)
     check("no allow/revoke/shutdown tool exposed", not any(k in n for n in names for k in ("allow", "revoke", "shutdown")), names)
     d = req("tools/call", {"name": "cua_doctor", "arguments": {}}, 60)
     dt = json.dumps(d.get("result", d))

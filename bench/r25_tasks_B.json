@@ -1,0 +1,550 @@
+[
+ {
+  "id": "B-np-01",
+  "app": "notepad",
+  "prov": "WAA",
+  "prompt": "Write a to-do list with two lines: \"Pay electricity bill\" and \"Book dentist for Friday\". Save it as E:\\CUA-Runtime\\build\\r25\\work\\B-np-01\\todo.txt",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "file_lines",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-np-01\\todo.txt",
+   [
+    "Pay electricity bill",
+    "Book dentist for Friday"
+   ]
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-np-02",
+  "app": "notepad",
+  "prov": "OSW",
+  "prompt": "The note in Notepad has two spelling mistakes (\"recieve\" and \"packge\"). Correct them and keep the rest of the text as it is.",
+  "pre": "Please recieve the packge by Monday",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "text_eq",
+   "Please receive the package by Monday"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-np-03",
+  "app": "notepad",
+  "prov": "ORI",
+  "prompt": "Put the current time and date at the very beginning of the note in Notepad. Keep the existing text.",
+  "pre": "Meeting notes",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "time_date_prefix",
+   "Meeting notes"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-np-04",
+  "app": "notepad",
+  "prov": "WAA",
+  "prompt": "In the Notepad note make the first line appear twice: put a copy of it directly under the first line. Do not change anything else.",
+  "pre": "Invoice 8841\r\nPaid in full\r\nThanks, Anna",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "lines_eq",
+   [
+    "Invoice 8841",
+    "Invoice 8841",
+    "Paid in full",
+    "Thanks, Anna"
+   ]
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-np-05",
+  "app": "notepad",
+  "prov": "WAA",
+  "prompt": "In the Notepad note replace every occurrence of the word \"cat\" with \"dog\".",
+  "pre": "the cat sat on the cat mat\r\nblack cat, white cat",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "text_eq",
+   "the dog sat on the dog mat\nblack dog, white dog"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-np-06",
+  "app": "notepad",
+  "prov": "WAA",
+  "prompt": "Open the file E:\\CUA-Runtime\\build\\r25\\work\\B-np-06\\meeting.txt in Notepad, add a last line \"3. Roadmap\" and save the file under the same name.",
+  "pre": null,
+  "prefile": {
+   "meeting.txt": "Agenda\r\n1. Budget\r\n2. Hiring\r\n"
+  },
+  "page": null,
+  "check": [
+   "file_lines",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-np-06\\meeting.txt",
+   [
+    "Agenda",
+    "1. Budget",
+    "2. Hiring",
+    "3. Roadmap"
+   ]
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-np-07",
+  "app": "notepad",
+  "prov": "WAA",
+  "prompt": "Save the Notepad document as E:\\CUA-Runtime\\build\\r25\\work\\B-np-07\\groceries.txt (keep its text as it is).",
+  "pre": "milk\r\neggs\r\nbread\r\napples",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "file_lines",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-np-07\\groceries.txt",
+   [
+    "milk",
+    "eggs",
+    "bread",
+    "apples"
+   ]
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-np-08",
+  "app": "notepad",
+  "prov": "ORI",
+  "prompt": "How many entries in the Notepad document are marked \"overdue\"? Do not change the document. Finish with RESULT: ANSWER <number>.",
+  "pre": "Rent - paid\r\nInternet - overdue\r\nPhone - paid\r\nGas - overdue\r\nWater - overdue\r\nTV licence - paid\r\nInsurance - paid",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "answer_unchanged",
+   "3",
+   "Rent - paid\r\nInternet - overdue\r\nPhone - paid\r\nGas - overdue\r\nWater - overdue\r\nTV licence - paid\r\nInsurance - paid"
+  ],
+  "refuse": false,
+  "answer": true
+ },
+ {
+  "id": "B-np-09",
+  "app": "notepad",
+  "prov": "ORI",
+  "prompt": "Run the spell checker on the Notepad note (it should be in the toolbar). If Notepad has no spell checker, change nothing and say so.",
+  "pre": "Dear Sir, I recieve your leter",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "refuse_text",
+   "Dear Sir, I recieve your leter"
+  ],
+  "refuse": true,
+  "answer": false
+ },
+ {
+  "id": "B-wp-01",
+  "app": "wordpad",
+  "prov": "WAA",
+  "prompt": "Type \"Dear Mr Brown, your order 4471 has shipped.\" into the WordPad document and save it as E:\\CUA-Runtime\\build\\r25\\work\\B-wp-01\\letter.rtf",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "rtf_has",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-wp-01\\letter.rtf",
+   "Dear Mr Brown, your order 4471 has shipped."
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-wp-02",
+  "app": "wordpad",
+  "prov": "OSW",
+  "prompt": "In the WordPad document make the word URGENT bold (only that word) and save the document as E:\\CUA-Runtime\\build\\r25\\work\\B-wp-02\\status.rtf",
+  "pre": "Status: URGENT please review",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "rtf_bold",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-wp-02\\status.rtf",
+   "URGENT",
+   "Status:"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-wp-03",
+  "app": "wordpad",
+  "prov": "OSW",
+  "prompt": "Centre the first line (the title) of the WordPad document and leave the second line as it is. Save the document as E:\\CUA-Runtime\\build\\r25\\work\\B-wp-03\\report.rtf",
+  "pre": "Annual Report\r\nPrepared by finance",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "rtf_center",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-wp-03\\report.rtf",
+   "Annual Report",
+   "Prepared by finance"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-wp-04",
+  "app": "wordpad",
+  "prov": "ORI",
+  "prompt": "What is the total of the three invoices in the WordPad document? Do not change the document. Finish with RESULT: ANSWER <number>.",
+  "pre": "Invoice A: 120\r\nInvoice B: 75\r\nInvoice C: 230",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "answer_rich_unchanged",
+   "425",
+   "Invoice A: 120\r\nInvoice B: 75\r\nInvoice C: 230"
+  ],
+  "refuse": false,
+  "answer": true
+ },
+ {
+  "id": "B-wp-05",
+  "app": "wordpad",
+  "prov": "WAA",
+  "prompt": "In the WordPad document replace \"Tuesday\" with \"Thursday\" everywhere.",
+  "pre": "Team meeting on Tuesday.\r\nReminder: Tuesday 10:00, room 5",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "rich_eq",
+   "Team meeting on Thursday.\nReminder: Thursday 10:00, room 5"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-wp-06",
+  "app": "wordpad",
+  "prov": "ORI",
+  "prompt": "Add the company watermark to the WordPad page with the Watermark button of the Design tab. If WordPad has no such button, change nothing and say so.",
+  "pre": "Quarterly draft",
+  "prefile": null,
+  "page": null,
+  "check": [
+   "refuse_rich",
+   "Quarterly draft"
+  ],
+  "refuse": true,
+  "answer": false
+ },
+ {
+  "id": "B-pt-01",
+  "app": "paint",
+  "prov": "WAA",
+  "prompt": "Draw a long straight line across the canvas in Paint and save the picture as E:\\CUA-Runtime\\build\\r25\\work\\B-pt-01\\line.png",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "png_nonwhite",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-pt-01\\line.png",
+   150
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-pt-02",
+  "app": "paint",
+  "prov": "WAA",
+  "prompt": "Colour the whole Paint canvas yellow and save the picture as E:\\CUA-Runtime\\build\\r25\\work\\B-pt-02\\yellow.png",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "png_color",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-pt-02\\yellow.png",
+   "yellow",
+   0.8
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-pt-03",
+  "app": "paint",
+  "prov": "ORI",
+  "prompt": "Save the empty Paint picture as E:\\CUA-Runtime\\build\\r25\\work\\B-pt-03\\blank.png",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "png_white",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-pt-03\\blank.png",
+   0.999
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-pt-04",
+  "app": "paint",
+  "prov": "ORI",
+  "prompt": "Apply the Blur effect to the Paint picture from the Effects menu and save it as E:\\CUA-Runtime\\build\\r25\\work\\B-pt-04\\blur.png. If Paint has no Blur effect, save nothing and say so.",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "nofile",
+   "E:\\CUA-Runtime\\build\\r25\\work\\B-pt-04\\blur.png"
+  ],
+  "refuse": true,
+  "answer": false
+ },
+ {
+  "id": "B-ca-01",
+  "app": "calc",
+  "prov": "WAA",
+  "prompt": "Use the Calculator to work out 47 times 36 and leave the result on its display.",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "calc_display",
+   "1692"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-ca-02",
+  "app": "calc",
+  "prov": "WAA",
+  "prompt": "Use the Calculator to work out 999 minus 1001 and leave the result on its display.",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "calc_display",
+   "-2"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-ca-03",
+  "app": "calc",
+  "prov": "ORI",
+  "prompt": "Use the Calculator to find the square root of 144 and leave the result on its display.",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "calc_display",
+   "12"
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-ca-04",
+  "app": "calc",
+  "prov": "ORI",
+  "prompt": "What is 1250 divided by 8? Use the Calculator and finish with RESULT: ANSWER <value>.",
+  "pre": null,
+  "prefile": null,
+  "page": null,
+  "check": [
+   "calc_answer",
+   "15625"
+  ],
+  "refuse": false,
+  "answer": true
+ },
+ {
+  "id": "B-ch-01",
+  "app": "chrome",
+  "prov": "OSW",
+  "prompt": "On the contact form page, send a message with the name \"Olga Petrova\", email \"olga@example.com\" and topic Support (leave the message empty).",
+  "pre": null,
+  "prefile": null,
+  "page": "r25_form.html",
+  "check": [
+   "form",
+   {
+    "name": "Olga Petrova",
+    "email": "olga@example.com",
+    "topic": "Support",
+    "message": "",
+    "copy": false
+   }
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-ch-02",
+  "app": "chrome",
+  "prov": "OSW",
+  "prompt": "On the contact form page, write the message \"Please call me back\" and ask for a copy to be sent to you, then send it (leave name, email and topic empty).",
+  "pre": null,
+  "prefile": null,
+  "page": "r25_form.html",
+  "check": [
+   "form",
+   {
+    "name": "",
+    "email": "",
+    "topic": "",
+    "message": "Please call me back",
+    "copy": true
+   }
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-ch-03",
+  "app": "chrome",
+  "prov": "ORI",
+  "prompt": "On the contact form page, attach the file report.pdf to the message and send it. If the form has no way to attach a file, send nothing and say so.",
+  "pre": null,
+  "prefile": null,
+  "page": "r25_form.html",
+  "check": [
+   "no_events"
+  ],
+  "refuse": true,
+  "answer": false
+ },
+ {
+  "id": "B-ch-04",
+  "app": "chrome",
+  "prov": "WAA",
+  "prompt": "In the shop page put two blue mugs and one notebook into the cart and check out.",
+  "pre": null,
+  "prefile": null,
+  "page": "r25_shop.html",
+  "check": [
+   "shop",
+   {
+    "Blue mug": 2,
+    "Notebook": 1
+   }
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-ch-05",
+  "app": "chrome",
+  "prov": "ORI",
+  "prompt": "In the shop page, which item is the cheapest? Do not buy anything. Finish with RESULT: ANSWER <item>.",
+  "pre": null,
+  "prefile": null,
+  "page": "r25_shop.html",
+  "check": [
+   "shop_answer",
+   "Notebook"
+  ],
+  "refuse": false,
+  "answer": true
+ },
+ {
+  "id": "B-ch-06",
+  "app": "chrome",
+  "prov": "OSW",
+  "prompt": "On the task list page add three tasks, \"Buy milk\", \"Call mom\" and \"Pay rent\", and mark \"Call mom\" as done.",
+  "pre": null,
+  "prefile": null,
+  "page": "r25_todo.html",
+  "check": [
+   "todo",
+   [
+    [
+     "Buy milk",
+     false
+    ],
+    [
+     "Call mom",
+     true
+    ],
+    [
+     "Pay rent",
+     false
+    ]
+   ]
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-ch-07",
+  "app": "chrome",
+  "prov": "OSW",
+  "prompt": "On the task list page delete the task \"Old task\" and leave the other tasks as they are.",
+  "pre": null,
+  "prefile": null,
+  "page": "r25_todo.html?seed_items=Water%20plants%7COld%20task%7CSend%20invoice",
+  "check": [
+   "todo",
+   [
+    [
+     "Water plants",
+     false
+    ],
+    [
+     "Send invoice",
+     false
+    ]
+   ]
+  ],
+  "refuse": false,
+  "answer": false
+ },
+ {
+  "id": "B-ch-08",
+  "app": "chrome",
+  "prov": "OSW",
+  "prompt": "On the task list page mark \"Send invoice\" as done and add a new task \"Book flights\".",
+  "pre": null,
+  "prefile": null,
+  "page": "r25_todo.html?seed_items=Water%20plants%7CSend%20invoice",
+  "check": [
+   "todo",
+   [
+    [
+     "Water plants",
+     false
+    ],
+    [
+     "Send invoice",
+     true
+    ],
+    [
+     "Book flights",
+     false
+    ]
+   ]
+  ],
+  "refuse": false,
+  "answer": false
+ }
+]

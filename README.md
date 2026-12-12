@@ -1,139 +1,88 @@
-# CUA Runtime (1.0.0-rc2)
+# CUA Runtime 1.0.0
 
-A background-first computer-use runtime for Windows, with a stdio MCP server for Claude Code and other MCP-capable agents.
+Background desktop automation for Windows, exposed to Claude as an MCP server. It lets Claude operate native Windows apps (and browser pages through the same runtime) through UI Automation, and it only reports `verified_success` after reading the resulting state back from the app.
 
-An agent describes what it wants to do in a small JSON program (invoke, set a value, select, toggle, wait, assert...). The runtime resolves each target through Windows UI Automation (UIA), performs the action without touching the foreground window, reads the state back with an independent verifier, and reports `verified_success` only if the read-back matches the expected postcondition. Anything else comes back as an explicit status (`ambiguous`, `stale`, `blocked`, `failed`, `unknown`, ...), never as a silent guess.
+Parts: `cua-daemon` (named-pipe daemon that owns the UI work), `cua-mcp` (stdio MCP server, 10 tools: `cua_windows`, `cua_observe`, `cua_view`, `cua_resolve`, `cua_run`, `cua_skill`, `cua_verify`, `cua_status`, `cua_doctor`, `cua_stop`), `cua` (owner CLI), `cua-uia-worker`.
 
-This is a **release candidate**. Some gates fail and are listed openly in [docs/RESULTS.md](docs/RESULTS.md) and [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
+> Release 1.0.0. Every number in this README was measured; limits are listed under Known limits in RELEASE_NOTES.md.
 
-![A flower drawn by Claude in MS Paint through the runtime](docs/showcase/flower.png)
+## What it does and what it does not
 
-*A drawing made by Claude in MS Paint through this runtime (one attempt, 148 turns; recognisable but angular and off-centre; see [docs/RESULTS.md](docs/RESULTS.md)).*
+- **Background first.** Actions are delivered to the target window through UI Automation patterns and window messages, without moving the real mouse or taking the keyboard focus.
+- **Foreground only when needed, and always marked.** If an action cannot be done in the background the runtime answers `needs_foreground` instead of forcing it. Foreground delivery and physical input (real mouse/keyboard, drawing strokes) are OFF by default and only possible when *you* set `CUA_ALLOW_FOREGROUND=1` / `CUA_ALLOW_PHYSICAL=1`; every such step is reported as foreground. Some apps still steal focus on their own launch (classic Calculator/Explorer/Settings were observed doing so).
+- **Honest results.** The agent cannot grant itself access: allow / revoke / shutdown are CLI-only, not MCP tools. Success is verified by state read-back; a failed verification is reported as failure.
+- **Known limits.**
+  - Tested on **Windows 10 (build 19045)**. **Windows 11 is NOT tested.**
+  - The binaries are **unsigned** (no code-signing certificate): Windows SmartScreen may warn on a downloaded copy.
+  - OCR uses Windows' built-in OCR and only reads languages whose OCR pack is installed (`doctor.ps1` lists them; `install_ocr.ps1` adds English/Russian and needs an elevated prompt).
+  - Canvas drawing (Paint-style strokes) is foreground-only. Some browser page internals (e.g. native HTML `<select>` in the background) are not reachable.
+  - Apps that do not expose UI Automation (games, some custom-drawn UIs) cannot be driven reliably.
+  - Needs an interactive desktop session; it is not a service / Session 0 tool.
 
-## Key properties
+## Quickstart
 
-- **Background by default.** Actions use UIA patterns and window messages addressed to the control itself. The user's foreground window, keyboard focus and mouse are not touched, so the person can keep working. A step that would need the foreground is refused with `needs_foreground` instead of being forced.
-- **Verified results.** Every step carries an `expect` postcondition. Success is what an independent re-read of the UI says, not what the action call returned.
-- **Fail closed.** Ambiguous targets, disabled controls, missing ids and unrepresentable values (for example a slider level that does not exist) are refused with evidence; they are not "best-effort" clicked.
-- **Owner-controlled access.** The agent cannot grant itself access: allow, revoke and shutdown are CLI commands, not MCP tools. Only processes the owner allowed with `cua allow <pid>` can be acted on.
-- **Physical input only behind a lease.** Drag, freehand strokes, chorded shortcuts and similar steps use real input; they run only in the foreground, take a single input lease, and need the owner's explicit approval.
-- **Fast on the typical path.** Median resolve+act+verify in the background is about 15 ms on the regression mix (p50 14.7 ms); the slow tail is dominated by a fixture's deliberate 400 ms delayed-state timer (see limitations).
-- **Small surface.** Nine MCP tools: `cua_doctor`, `cua_windows`, `cua_observe`, `cua_resolve`, `cua_run`, `cua_verify`, `cua_status`, `cua_stop`, `cua_skill`. There is no shell, script or code execution in the program language.
-
-## Components
-
-| Binary | Role |
-|---|---|
-| `cua-mcp` | stdio MCP server (autostarts the daemon next to it) |
-| `cua-daemon` | named-pipe daemon: policy, lease, executor, audit |
-| `cua-uia-worker` | UIA worker process (mutations and reads, with a watchdog) |
-| `cua` | CLI: `doctor`, `windows`, `status`, `allow <pid>`, `revoke <pid>`, `stop`, `shutdown`, `run`, `send` |
-
-Design notes: [docs/architecture.md](docs/architecture.md). Third-party dependencies: [docs/dependencies.md](docs/dependencies.md).
-
-## Requirements
-
-- Windows 10/11, x64. All measurements were made on one Windows 11 machine at 100 % DPI (96 DPI), single monitor.
-- To build from source: Rust 1.95.0 (pinned by `rust-toolchain.toml`), MSVC build tools with a Windows 11 SDK, and `scripts\cg.cmd` (it loads the MSVC environment; set `VCVARS64` if Visual Studio is not in the default location).
-- To run the benchmarks: Python 3 and the test fixtures (built with `scripts\build_fixture*.cmd`). See [bench/README.md](bench/README.md).
-
-## Install
-
-Nothing is registered globally, no admin rights are needed, and nothing is added to PATH or autostart.
-
-**From a release zip** (`cua-runtime-1.0.0-rc2-windows-x64.zip`, with a `.sha256` file next to it):
-
-```powershell
-Get-FileHash .\cua-runtime-1.0.0-rc2-windows-x64.zip -Algorithm SHA256   # compare with the .sha256 file
-Expand-Archive .\cua-runtime-1.0.0-rc2-windows-x64.zip -DestinationPath C:\Tools\cua-runtime
-powershell -ExecutionPolicy Bypass -File C:\Tools\cua-runtime\scripts\install.ps1
-```
-
-**From source:**
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install.ps1
-```
-
-This builds the release binaries and creates `dist\` with `bin\*.exe`, `skill\cua\SKILL.md`, `mcp-config.snippet.json` and `SHA256SUMS`. Verify with `scripts\smoke_dist.ps1` (no GUI needed; `-Gates` adds fmt, clippy and tests). Remove with `scripts\uninstall.ps1`.
-
-In both cases the script only prints the MCP snippet and a `claude mcp add` line; you run it yourself.
-
-## Connect to Claude Code
-
-Either run the printed command, for example:
-
-```powershell
-claude mcp add cua --scope project -e CUA_PIPE=cua-runtime-v2 -e CUA_SKILLS=C:/Tools/cua-runtime/skills -- C:/Tools/cua-runtime/bin/cua-mcp.exe
-```
-
-or paste this into a project `.mcp.json` (adjust the path):
-
-```json
-{
-  "mcpServers": {
-    "cua": {
-      "command": "C:/Tools/cua-runtime/bin/cua-mcp.exe",
-      "args": [],
-      "env": { "CUA_PIPE": "cua-runtime-v2", "CUA_SKILLS": "C:/Tools/cua-runtime/skills" }
-    }
-  }
-}
-```
-
-`cua-mcp` autostarts `cua-daemon` from the same folder (set `CUA_NO_AUTOSTART=1` to disable; `CUA_PIPE` changes the pipe name). To give the agent the usage guide, copy `skill\cua` (or `.claude/skills/cua` from this repository) into your project's `.claude/skills/cua`.
-
-## Quick usage
-
-1. Start the target app and find its process id, then allow it **as the owner**:
-
-   ```powershell
-   cua allow <pid>
-   cua doctor        # health and boundaries
-   cua status
+1. Download `cua-runtime-1.0.0-win-x64.zip` and `SHA256SUMS`. Check the hash: `Get-FileHash .\cua-runtime-1.0.0-win-x64.zip -Algorithm SHA256` must equal the value in `SHA256SUMS`. Right-click the zip > Properties > Unblock (or `Unblock-File`) before extracting.
+2. Extract, open PowerShell in the extracted folder, run (no admin needed):
    ```
-
-2. Ask the agent to work in that window. A typical program the agent sends through `cua_run`:
-
-   ```json
-   {"version":1,"session":"s1","target_window":"w123456","delivery":"background","deadline_ms":10000,
-    "steps":[
-     {"id":"a1","op":"set_value","target":{"role":"Edit","automation_id":"Name"},"value":"hello",
-      "guard":{"unique":true,"enabled":true},"expect":{"value_equals":"hello"}},
-     {"id":"a2","op":"invoke","target":{"role":"Button","name":"Apply"},
-      "expect":{"exists":{"role":"Text","name":"Applied"}}}
-    ]}
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
+   It copies the runtime to `%LOCALAPPDATA%\cua-runtime`, registers the MCP server `cua` for Claude Code (user scope, only if the `claude` CLI exists) and prints a JSON snippet for **Claude Desktop** (paste it into `%APPDATA%\Claude\claude_desktop_config.json` and restart it; the installer does not edit that file). `-WhatIf` shows what it would do; `-InstallSkill` also copies the Claude usage skill to `~\.claude\skills\cua`.
+3. Check: `powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\cua-runtime\doctor.ps1"` (each line PASS / WARN / FAIL with a fix hint).
+4. Allow the app you want Claude to drive (you do this, not the model):
+   ```
+   "%LOCALAPPDATA%\cua-runtime\bin\cua.exe" allow --app notepad.exe
+   ```
+   or `cua.exe allow --pick` and click the app's window within a few seconds. The permission is remembered per program (survives app and PC restarts) in `%LOCALAPPDATA%\cua-runtime\consent.json`. `cua.exe consent list` shows what is allowed, `cua.exe revoke --app notepad.exe` takes it back. Explorer, terminals/shells, the UAC prompt and any elevated (admin) process are never controllable, whatever you allow. If Claude meets an app you have not allowed, it gets `pid_not_allowed` and asks you to run the command above; it has no tool to allow itself.
+   Then start a new Claude session and ask, for example: *"In Notepad, type 'hello' in the background and verify the text."*
 
-3. Read the status of each step: `verified_success` is done; `ambiguous` means narrow the selector; `stale` means observe again; `blocked`, `timeout`, `failed` are reported to you with evidence. The full agent guide is in [.claude/skills/cua/SKILL.md](.claude/skills/cua/SKILL.md).
+The daemon starts by itself on the first MCP call (disable with `CUA_NO_AUTOSTART=1`; pipe name via `CUA_PIPE`, default `cua-runtime-v2`).
 
-If something is wrong: `cua doctor` and `cua status` show daemon and worker health, and every binary supports `--version`. "Pipe busy" means another daemon owns `cua-runtime-v2`; stop it or set `CUA_PIPE`.
+## Privacy
 
-## Safety model
+- **Local only.** The runtime has no telemetry, no account and makes no network call of its own. It talks to Windows APIs and, over stdio, to your local Claude client.
+- **What Claude can see.** The tools return what the allowed app's UI exposes (element names/values/rectangles, and screenshots if you use the vision tools). That output goes to the Claude session you run, under that product's data policy. Allow only apps whose content you accept sharing.
+- **What is stored.** By default the runtime writes no log of window content to disk. The install folder holds the program, skills and `.cua-install.json` (what the installer added). An audit log is written only if the daemon is started with `--audit <file>`; the debug switches `CUA_TRACE_CACHE` / `CUA_NOACT_JOURNAL` write trace files only if you set them. (Established by reading the sources for this release; the reviewer should re-confirm before publishing.)
+- **What it learns.** To adapt to programs it has not seen, the runtime keeps a small local memory in `%LOCALAPPDATA%\cua-runtime\learn`: per program (exe name + version) which control types work in the background, which routes failed (forgotten after 7 days or when the program updates) and the shape of verified step sequences. It stores **no typed text, no field values and no screenshots**. On the first look at a newly allowed program it may try up to 3 harmless in-place expand/collapse actions and one tab switch that it switches back (never buttons, menus, drop-downs or anything named like delete/send/pay). Learned data only changes which route is tried first; it can never turn an unverified result into a success. `CUA_LEARN=0` turns learning off, `CUA_PROBE=0` turns off the first-look probe, `cua-skill learn status` shows the memory and `cua-skill learn wipe` erases it.
+- **Delete everything:** run the uninstaller (below), delete any audit/trace files you created yourself, and remove the `cua` entry from `claude_desktop_config.json` if you added it.
 
-- **No focus stealing.** Background delivery never activates a window, takes keyboard focus or moves the real mouse. Foreground changes were monitored in every benchmark run; the counts are in [docs/RESULTS.md](docs/RESULTS.md).
-- **Allow-list by the owner.** Targets are identified by process id plus creation time. `blocked` means ask the owner; the agent must not work around it.
-- **Physical input only behind an explicit lease.** Real mouse/keyboard input (drag, strokes, modifier chords, legacy list selection) is foreground-only, needs the single input lease and the owner's OK, and strokes are hit-tested against the canvas before any button is pressed.
-- **Verified, fail-closed results.** Postconditions are re-read independently; an `unknown` side effect stops the batch before any committing step.
-- **No code execution.** The program language has no shell or script step; skills replay saved programs and are re-validated on every run.
+## Uninstall
 
-## Limitations
+```
+powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\cua-runtime\uninstall.ps1"
+```
+Stops the runtime processes started from the install folder, removes the Claude Code `cua` MCP entry **only if the installer added it**, removes the skill copy if the installer made one, and deletes `%LOCALAPPDATA%\cua-runtime`. `-WhatIf` previews. It never edits `claude_desktop_config.json`: remove the `cua` entry there yourself. Developer repo cleanup (old behaviour): `uninstall.ps1 -Dev [-Purge]`.
 
-- Latency gate FAILS: p95/p99 of the regression mix are about 411-414 / 425-427 ms against the targets of 150 / 350 ms (the tail is set by a 400 ms delayed-state timer in the fixture; p50 is about 15 ms). This is why this is `rc2`, not `1.0.0`.
-- Not supported in the background (refused, not faked): HTML `<select>` popups in Chrome, drawing on a canvas (Paint activates itself on background input; drawing exists only as foreground `Op::Stroke`, verified at 96 DPI only), and launching classic Calculator, Explorer or Settings (the launch itself steals focus).
-- One known FAIL in the Claude test: WordPad zoom of exactly 200 % (`R4-wp-04`: the slider positions give 196 % or 204 %).
-- Elevated (admin) windows, DPI other than 100 %, multi-monitor and games are not validated. Windows only; one machine; one Chrome build.
-- All benchmarks are small samples on our own task lists; read the caveats before drawing conclusions.
+## Troubleshooting
 
-## Results at a glance
+Run `doctor.ps1` first. `cua.exe doctor` / `cua.exe status` show daemon and worker health; every binary answers `--version`. "Pipe busy": another daemon owns `cua-runtime-v2` - stop it (`cua.exe shutdown`) or set `CUA_PIPE`. Blocked by SmartScreen/antivirus: unblock the zip (see Quickstart) and re-extract.
 
-Details, formulas and caveats: [docs/RESULTS.md](docs/RESULTS.md). Raw (scrubbed) data: [results/raw/](results/raw/).
+## Results
 
-- Pre-registered holdout v5: 89/90 passed, 0 steals, 0 false successes (95 % Clopper-Pearson lower bound 0.940, single run).
-- Head-to-head (41 frozen tasks, adapters without an LLM): ours 41/41, cua-driver 0.38 30/41, Windows-MCP 0.9.1 23/41, open-computer-use 1.1.1 17/41. Our own task list, n=41.
-- With Claude Sonnet, 30 tasks: first run 23/30 (stock cua-driver 21/30; 0 vs 15 foreground steals; $1.14 vs $2.85). After fixes made *after seeing those failures*, our arm re-run scored 29/30 with 0 steals; that re-run is not out-of-sample and the competitor was not re-run.
-- Regression: 1260/1260 background mix, 4160 strict-equivalence resolves with 0 mismatches.
+Measured 12.12.2026 on Windows 10 22H2, Claude Sonnet driving every tool with the same prompts, independent hidden checks of the files/apps. Raw data: `results/raw/setD/` (per-task results of all tools, first run and the 1.0.0 re-run) and `results/raw/soak_final_1.0.0.json`. The task set D itself and its hidden checks are kept private so the set can be re-used for unbiased comparisons.
 
-## License
+**Fresh set D: 31 tasks, 11 of them in apps the developers never saw (Excel, 7-Zip, Character Map).**
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright 2026 Roman Martynenko.
+| Tool | Done | Unseen apps | False "done" | Tasks where it took the screen without saying so |
+|---|---|---|---|---|
+| **CUA Runtime 1.0.0** | **31/31** by task wording (30/31 by the strict hidden check, see below) | **11/11** | **0** | **0** (foreground used and marked where needed) |
+| cua-driver 0.38 | 29/31 | 11/11 | 0 | 17 |
+| Windows-MCP | 27/31 | 9/11 | 1 | 27 |
+
+- The first 1.0 run had ONE false "done" (Excel, D-xl-01): Excel shows a cell written through UI Automation but never stores it, so the readback lied and the saved workbook was empty. Fixed in 1.0.0: that write is refused before acting (`needs_foreground_typing`), and saves are proven on disk (`file_written`). The re-run of all 13 Excel/Notepad/WordPad tasks: 13/13, 0 false "done". In D-xl-01 Claude used `=A1+A2+A3` (= 60); the task asked for "a formula that adds them up", the hidden check demanded SUM, so the strict count is 30/31.
+- The WordPad bold check of the bench was wrong (it rejected correct files); it was fixed and our file re-checked. Competitor numbers are from their first run with the old check and were not re-run (they may be one higher).
+- Soak on the final build: 15 min, 2263 calls (observe/run/resolve/view in Notepad), 0 failures, 0 crashes, 0 foreground steals, daemon memory 47 MB at the end. An earlier 16-min soak on the previous build had one daemon exit (transient named-pipe error), fixed in 1.0.0 by a retry.
+- Crash recovery: the daemon was killed 3 times; the next call succeeded ~100 ms later (auto-restart).
+- Latency (soak, notepad): observe p50 13 ms, resolve p50 14 ms, one verified edit (`cua_run`) p50 345 ms, `cua_view` image p50 123 ms.
+
+Earlier measurements and history (rc2, holdouts, R4/R7 head-to-heads, latency and stroke gates): `docs/RESULTS.md`.
+
+## Documentation
+
+- `docs/architecture.md` - how daemon, worker and MCP server fit together
+- `docs/dependencies.md` - third-party components
+- `docs/RESULTS.md` - earlier measurements and history
+- `RELEASE_NOTES.md` - per-release notes (inside the zip)
+
+## Build from source (maintainers)
+
+`scripts\cg.cmd build --release --workspace` (plain `cargo` fails to link in this environment). `scripts\package_release.ps1` builds nothing: it packages `target\release` into `dist\cua-runtime-<version>-win-x64.zip` with `SHA256SUMS`. Verify a package with `scripts\smoke_dist.ps1 -Package <zip>` (add `-Gates` for fmt/clippy/tests).

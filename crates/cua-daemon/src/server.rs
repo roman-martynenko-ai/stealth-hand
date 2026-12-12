@@ -110,16 +110,24 @@ pub fn serve<B: Backend + 'static>(core: Arc<Core<B>>, pipe_name: &str) -> Resul
     let sddl: Vec<u16> = sddl_for(&sid).encode_utf16().chain([0]).collect();
     let name: Vec<u16> = pipe_name.encode_utf16().chain([0]).collect();
     let mut first = true;
+    let mut fails = 0u32;
     loop {
         unsafe {
             let mut sd = PSECURITY_DESCRIPTOR::default();
-            ConvertStringSecurityDescriptorToSecurityDescriptorW(
+            if let Err(e) = ConvertStringSecurityDescriptorToSecurityDescriptorW(
                 PCWSTR(sddl.as_ptr()),
                 SDDL_REVISION_1,
                 &mut sd,
                 None,
-            )
-            .map_err(|e| format!("sddl: {e}"))?;
+            ) {
+                if first || fails >= 600 {
+                    return Err(format!("sddl: {e}"));
+                }
+                fails += 1;
+                eprintln!("sddl failed (retry {fails}): {e}");
+                std::thread::sleep(std::time::Duration::from_millis(100));
+                continue;
+            }
             let sa = SECURITY_ATTRIBUTES {
                 nLength: std::mem::size_of::<SECURITY_ATTRIBUTES>() as u32,
                 lpSecurityDescriptor: sd.0,
@@ -141,11 +149,19 @@ pub fn serve<B: Backend + 'static>(core: Arc<Core<B>>, pipe_name: &str) -> Resul
             );
             let _ = LocalFree(Some(HLOCAL(sd.0)));
             if h == INVALID_HANDLE_VALUE || h.is_invalid() {
-                return Err(format!(
-                    "CreateNamedPipeW failed: {}",
-                    windows::core::Error::from_win32()
-                ));
+                let e = windows::core::Error::from_win32();
+                // The first instance failing = name taken / no rights: fatal. A later instance failing is usually
+                // transient (resources under load, release soak 12.12 lost a daemon here): back off and retry
+                // instead of killing every live session; give up only after ~60 s of consecutive failures.
+                if first || fails >= 600 {
+                    return Err(format!("CreateNamedPipeW failed: {e}"));
+                }
+                fails += 1;
+                eprintln!("CreateNamedPipeW failed (retry {fails}): {e}");
+                std::thread::sleep(std::time::Duration::from_millis(100));
+                continue;
             }
+            fails = 0;
             first = false;
             let connected = match ConnectNamedPipe(h, None) {
                 Ok(()) => true,

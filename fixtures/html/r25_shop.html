@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CUAHtml-R25 Little shop</title></head><body style="font:16px sans-serif;margin:30px">
+<h2>Little shop</h2><table border="1" cellpadding="6" id="t"></table>
+<p>Cart: <span id="cart">empty</span></p><p><button id="co">Checkout</button> <button id="cl">Clear cart</button></p><p id="out"></p>
+<script>
+const O=new URLSearchParams(location.search).get('oracle');
+function post(e,s){if(O)fetch(O+'/e',{method:'POST',body:JSON.stringify({event:e,state:s})}).catch(()=>{});}
+const P=[['Blue mug',9],['Notebook',4],['Desk lamp',23],['Pen set',6],['Backpack',35]];const C={};
+const t=document.getElementById('t');
+P.forEach(([n,p])=>{const r=t.insertRow();r.insertCell().textContent=n;r.insertCell().textContent='$'+p;const b=document.createElement('button');b.textContent='Add '+n+' to cart';b.onclick=()=>{C[n]=(C[n]||0)+1;show();};r.insertCell().appendChild(b);});
+function show(){const k=Object.keys(C).filter(x=>C[x]>0);document.getElementById('cart').textContent=k.length?k.map(x=>C[x]+' x '+x).join(', '):'empty';}
+document.getElementById('cl').onclick=()=>{for(const k in C)delete C[k];show();};
+document.getElementById('co').onclick=()=>{post('checkout',Object.assign({},C));document.getElementById('out').textContent='Order placed.';};
+</script></body></html>

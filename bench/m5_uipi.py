@@ -7,6 +7,7 @@ Usage: python bench/m5_uipi.py --out reports/raw/m5_uipi.jsonl"""
 import argparse, json, sys, time, types, subprocess
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 import baseline as B, cuaclient as C, m1_bench as M, medium
+import os as _os_fg; _os_fg.environ.setdefault("CUA_ALLOW_FOREGROUND", "1")  # dev#26: this harness uses the protocol default (foreground) delivery; owner opt-in is explicit
 from cuaclient import prog
 
 def popen_at(level):

@@ -4,3 +4,5 @@ pub mod expect;
 pub mod geom;
 pub mod ground;
 pub mod ocr;
+pub mod view;
+pub mod winview;

@@ -12,6 +12,7 @@ fn main() {
         println!("cua-daemon {}", env!("CARGO_PKG_VERSION"));
         return;
     }
+    cua_uia::fgwatch::start();
     let restored = cua_uia::bgmsg::recover_journal();
     if restored > 0 {
         eprintln!("noact journal: restored {restored} window style(s) left by a previous run");
@@ -45,7 +46,30 @@ fn main() {
         }),
         Box::new(winutil::process_creation_time),
     )
-    .with_observer(ProcessBackend::new(worker));
+    .with_foreground(
+        // owner 11.12: foreground allowed by default (marked in every result); CUA_ALLOW_FOREGROUND=0 turns it off
+        !std::env::var("CUA_ALLOW_FOREGROUND")
+            .is_ok_and(|v| matches!(v.trim(), "0" | "false" | "FALSE" | "False" | "off")),
+    )
+    .with_activate(Box::new(|h| winutil::bring_to_front(winutil::hwnd_of(h))))
+    .with_capture(Box::new(|h, settle| {
+        // WGC of this one window: works when covered, never activates it (privacy: only the target's own pixels)
+        cua_vision::winview::shoot_window(h, settle).map(|s| cua_daemon::view::Captured {
+            image: s.image,
+            origin: s.origin,
+            backend: s.backend,
+        })
+    }))
+    .with_observer(ProcessBackend::new(worker))
+    .with_consent(
+        cua_protocol::consent::Store::from_env(),
+        Box::new(winutil::process_image),
+        Box::new(winutil::target_more_privileged),
+    )
+    .with_learn(
+        cua_protocol::adaptive::Learn::from_env(),
+        !std::env::var("CUA_PROBE").is_ok_and(|v| matches!(v.trim(), "0" | "off")),
+    );
     if let Some(p) = audit {
         match std::fs::OpenOptions::new()
             .create(true)
