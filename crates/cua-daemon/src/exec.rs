@@ -95,6 +95,19 @@ fn parse_window_id(id: &str) -> Option<u64> {
     id.strip_prefix('w')?.parse().ok()
 }
 
+/// `capture_unavailable: <backend error>`; the Windows Graphics Capture refusal (E_INVALIDARG 0x80070057 from
+/// CreateForWindow) gets a plain-language cause and the way out.
+fn capture_error_text(e: &str) -> String {
+    let refused = e.contains("0x80070057") || e.contains("CreateForWindow");
+    if refused {
+        format!(
+            "capture_unavailable: {e}; capture refused for this window (e.g. antivirus browser/screen protection, protected content); use cua_observe text instead"
+        )
+    } else {
+        format!("capture_unavailable: {e}")
+    }
+}
+
 fn is_exec_error(e: &str) -> bool {
     [
         "invoke:",
@@ -228,6 +241,106 @@ pub(crate) fn file_written_check(
             m.len()
         ),
     ))
+}
+
+/// Re-read helper for `select` / `set_value`: the control's accessible name often CHANGES with the new selection
+/// (ComboBox "Namespace: all" -> "Namespace: Talk"), so the step's own selector no longer matches on the re-read.
+/// When the selector matches nothing, look the node up again by what the act resolved: runtime id, then automation
+/// id, then (only with an `item` that the node's name/value now contains) the same rectangle. Never guesses between
+/// several candidates.
+struct Anchored<'a> {
+    inner: &'a mut dyn FreshReader,
+    anchor: &'a NodeInfo,
+    item: Option<&'a str>,
+    how: Option<&'static str>,
+}
+
+impl Anchored<'_> {
+    fn refind(&mut self, hwnd: u64) -> Result<Option<NodeInfo>, String> {
+        let sel = Selector {
+            role: Some(self.anchor.role.clone()),
+            ..Default::default()
+        };
+        let all = self.inner.query(hwnd, &sel)?;
+        let a = self.anchor;
+        let uniq = |f: &dyn Fn(&NodeInfo) -> bool| {
+            let m: Vec<&NodeInfo> = all.iter().filter(|n| f(n)).collect();
+            (m.len() == 1).then(|| m[0].clone())
+        };
+        if !a.runtime_id.is_empty() {
+            if let Some(n) = uniq(&|n| n.runtime_id == a.runtime_id) {
+                self.how = Some("runtime_id");
+                return Ok(Some(n));
+            }
+        }
+        if !a.automation_id.is_empty() {
+            if let Some(n) = uniq(&|n| n.automation_id == a.automation_id) {
+                self.how = Some("automation_id");
+                return Ok(Some(n));
+            }
+        }
+        if let Some(item) = self.item.filter(|i| !i.is_empty()) {
+            let has = |n: &NodeInfo| {
+                n.name.contains(item) || n.value.as_deref().is_some_and(|v| v.contains(item))
+            };
+            if let Some(n) = uniq(&|n| n.rect == a.rect && has(n)) {
+                self.how = Some("same_position");
+                return Ok(Some(n));
+            }
+        }
+        Ok(None)
+    }
+}
+
+impl FreshReader for Anchored<'_> {
+    fn query(&mut self, hwnd: u64, selector: &Selector) -> Result<Vec<NodeInfo>, String> {
+        let v = self.inner.query(hwnd, selector)?;
+        if !v.is_empty() {
+            return Ok(v);
+        }
+        Ok(self.refind(hwnd)?.into_iter().collect())
+    }
+    fn exists(&mut self, hwnd: u64, selector: &Selector) -> Result<Vec<NodeInfo>, String> {
+        self.inner.exists(hwnd, selector)
+    }
+    fn window_count(&mut self, hwnd: u64, sel: &WindowSel) -> Result<usize, String> {
+        self.inner.window_count(hwnd, sel)
+    }
+    fn text_state(
+        &mut self,
+        hwnd: u64,
+        selector: &Selector,
+        text: Option<&str>,
+        nth: Option<u32>,
+    ) -> Result<TextState, String> {
+        self.inner.text_state(hwnd, selector, text, nth)
+    }
+    fn file_ready(&mut self, path: &str) -> Result<bool, String> {
+        self.inner.file_ready(path)
+    }
+    fn file_written(&mut self, path: &str, within: Duration) -> Result<(bool, String), String> {
+        self.inner.file_written(path, within)
+    }
+}
+
+/// Predicate that reads the step target itself (not a window / file / other selector).
+fn predicate_is_relative(p: &Predicate) -> bool {
+    p.window_exists.is_none()
+        && p.window_absent.is_none()
+        && p.file_exists.is_none()
+        && p.file_written.is_none()
+        && p.exists.is_none()
+        && p.absent.is_none()
+        && p.selection.is_none()
+        && p.format.is_none()
+}
+
+/// The step's own postcondition is a `file_written` check: the window that carried the commit may legitimately
+/// disappear once the file is on disk (Save As / PDF export dialogs). Any other stale stays stale.
+fn commit_proves_by_file(step: &Step) -> bool {
+    step.expect
+        .as_ref()
+        .is_some_and(|p| p.file_written.is_some())
 }
 
 impl<B: Backend> Reader<'_, B> {
@@ -1477,7 +1590,7 @@ impl<B: Backend> Core<B> {
         }
         let cap_img = match cap(w.hwnd, true) {
             Ok(c) => c,
-            Err(e) => return err(format!("capture_unavailable: {e}")),
+            Err(e) => return err(capture_error_text(&e.to_string())),
         };
         if looks_blank(&cap_img.image) {
             return err("capture_unavailable: the frame is blank (protected content, or the window has not rendered)".into());
@@ -2354,8 +2467,41 @@ impl<B: Backend> Core<B> {
                     let tv = Instant::now();
                     let budget = Duration::from_millis(step.deadline_ms.unwrap_or(1000))
                         .min(step_dl.saturating_sub(t0.elapsed()));
-                    let (ev, fail, ps) =
+                    let (mut ev, fail, ps) =
                         self.verify_poll(win.hwnd, step.target.as_ref(), &exp, budget, cancel);
+                    // the control may have been renamed by the very change we made: re-find it by identity
+                    if !ev.ok
+                        && fail.is_none()
+                        && matches!(step.op, Op::Select | Op::SetValue)
+                        && predicate_is_relative(&exp)
+                    {
+                        if let (Some(anchor), Some(t)) = (&o.node, step.target.as_ref()) {
+                            let mut rd = Reader {
+                                core: self,
+                                timeout: Duration::from_millis(3000),
+                                fail: None,
+                                fast: false,
+                                obs: false,
+                            };
+                            let mut an = Anchored {
+                                inner: &mut rd,
+                                anchor,
+                                item: step.item.as_deref(),
+                                how: None,
+                            };
+                            let ev2 = verify(&mut an, win.hwnd, Some(t), &exp);
+                            if let (true, Some(how)) = (ev2.ok, an.how) {
+                                ev = Eval {
+                                    ok: true,
+                                    evidence: format!(
+                                        "{} (control re-found by {how}: its name changed after the {})",
+                                        ev2.evidence,
+                                        if step.op == Op::Select { "selection" } else { "write" }
+                                    ),
+                                };
+                            }
+                        }
+                    }
                     r.timings.verify_us += tv.elapsed().as_micros() as u64;
                     r.timings.verify_polls += ps.polls;
                     r.timings.verify_wakes += ps.early_wakes;
@@ -2367,10 +2513,15 @@ impl<B: Backend> Core<B> {
                     }
                     if ev.ok {
                         // app identity must be unchanged when the postcondition is accepted
+                        let window_gone = (self.lookup)(win.hwnd).is_none();
                         if let Err((s, why)) = self.recheck_identity_for(win, step) {
                             r.status = s;
                             r.reason = Some(why);
                             return done(r, t0);
+                        }
+                        if window_gone && commit_proves_by_file(step) {
+                            // Save As / PDF export: the dialog closes itself once the file is written
+                            r.evidence = format!("{}; window closed after commit", r.evidence);
                         }
                         if let (true, Some(n)) = (o.noop && !o.executed, noop_note) {
                             r.reason = Some(n.into());
@@ -2447,13 +2598,15 @@ impl<B: Backend> Core<B> {
         }
     }
 
-    /// Like `recheck_identity`, but a step that expects its own window to vanish (a dialog button) only needs the
+    /// Like `recheck_identity`, but a step that expects its own window to vanish (a dialog button, or a commit proved
+    /// by `file_written`: Save As / PDF export closes its dialog once the file is on disk) only needs the
     /// process identity to be unchanged once the window is gone.
     fn recheck_identity_for(&self, win: &Win, step: &Step) -> Result<(), (Status, String)> {
         let closing = step
             .expect
             .as_ref()
-            .is_some_and(|p| p.window_absent.is_some());
+            .is_some_and(|p| p.window_absent.is_some())
+            || commit_proves_by_file(step);
         if closing && (self.lookup)(win.hwnd).is_none() {
             let ct = (self.ctime)(win.pid);
             return match self.policy.lock().unwrap().get(&win.pid) {
@@ -2464,8 +2617,18 @@ impl<B: Backend> Core<B> {
         self.recheck_identity(win)
     }
 
+    /// Reason for a vanished window: `app_exited` when the whole process is gone too (crash or the app quit),
+    /// otherwise `window_gone`. The status stays Stale either way: a vanished app proves nothing.
+    fn gone_reason(&self, pid: u32) -> String {
+        if (self.ctime)(pid) == 0 {
+            "app_exited".to_string()
+        } else {
+            "window_gone".to_string()
+        }
+    }
+
     fn recheck_identity(&self, win: &Win) -> Result<(), (Status, String)> {
-        let info = (self.lookup)(win.hwnd).ok_or((Status::Stale, "window_gone".to_string()))?;
+        let info = (self.lookup)(win.hwnd).ok_or_else(|| (Status::Stale, self.gone_reason(win.pid)))?;
         match self.policy.lock().unwrap().get(&info.pid) {
             Some(ct) if *ct == info.creation_time && info.pid == win.pid => Ok(()),
             _ => Err((Status::Blocked, "identity_changed".to_string())),
@@ -2481,6 +2644,11 @@ impl<B: Backend> Core<B> {
                 let t = Instant::now();
                 let ping = self.call(&WorkerRequest::Ping, Duration::from_secs(5), false);
                 let restarts = self.backend.lock().unwrap().restarts();
+                let allowed_apps = {
+                    let mut c = self.consent.lock().unwrap();
+                    c.reload_if_changed();
+                    c.entries().iter().map(|e| e.exe.clone()).collect::<Vec<_>>()
+                };
                 ok(json!({
                     "protocol": PROTOCOL_VERSION,
                     "worker_ok": matches!(ping, Ok(WorkerReply::Pong)),
@@ -2493,7 +2661,10 @@ impl<B: Backend> Core<B> {
                     "fault_injection": self.fault_injection,
                     "allow_foreground": self.allow_foreground,
                     "allow_foreground_hint": if self.allow_foreground { "foreground delivery enabled by the owner (lease + human-activity pause still apply)" } else { FOREGROUND_NOT_ALLOWED_MSG },
+                    // pids admitted in this daemon session (consent admits lazily, so this can be empty right after start)
                     "allowed": self.policy.lock().unwrap().keys().collect::<Vec<_>>(),
+                    // programs the owner approved persistently (`cua allow --app`, consent.json): exe file names
+                    "allowed_apps": allowed_apps,
                 }))
             }
             Request::Windows => {
@@ -3492,6 +3663,28 @@ mod tests {
     }
 
     #[test]
+    fn doctor_lists_persistent_consent_apps() {
+        let f = consent_file("doctor");
+        let mut cli = cua_protocol::consent::Store::at(&f);
+        cli.add(r"C:\Apps\foo.exe").unwrap();
+        cli.add("bar.exe").unwrap();
+        let c = with_image(
+            core(vec![], "x"),
+            cua_protocol::consent::Store::at(&f),
+            r"C:\Apps\foo.exe",
+            false,
+        );
+        let r = c.handle(Request::Doctor);
+        let v = serde_json::to_value(&r).unwrap();
+        let s = v.to_string();
+        assert!(s.contains("\"allowed_apps\":[\"foo.exe\",\"bar.exe\"]"), "{s}");
+        assert!(s.contains("\"allowed\":[]"), "{s}");
+        cli.remove("bar.exe").unwrap();
+        let s2 = serde_json::to_value(&c.handle(Request::Doctor)).unwrap().to_string();
+        assert!(s2.contains("\"allowed_apps\":[\"foo.exe\"]"), "{s2}");
+    }
+
+    #[test]
     fn consent_never_admits_denied_or_elevated() {
         let f = consent_file("deny");
         // hand-edited file listing a denied exe
@@ -3997,6 +4190,151 @@ mod tests {
         assert!(!file_written_check(p, w, Some(earlier)).unwrap().0);
         let _ = std::fs::remove_dir_all(&dir);
     }
+    /// Core whose target window disappears as soon as the (mock) act ran: a dialog closing itself after a commit.
+    fn core_window_closes_on_act(expect: Predicate) -> (Core<Mock>, Program) {
+        let mut c = core(vec![act_ok("Invoke")], "x");
+        let alive = Arc::new(AtomicBool::new(true));
+        c.backend.lock().unwrap().dlg = Some(alive.clone());
+        let old = std::mem::replace(&mut c.lookup, Box::new(|_| None));
+        c.lookup = Box::new(move |h| {
+            if alive.load(Ordering::SeqCst) {
+                old(h)
+            } else {
+                None
+            }
+        });
+        let mut p = prog(Op::Invoke);
+        p.steps[0].expect = Some(expect);
+        (c, p)
+    }
+
+    #[test]
+    fn vanished_window_with_a_dead_process_is_app_exited_never_success() {
+        let (mut c, p) = core_window_closes_on_act(Predicate {
+            file_exists: Some(std::env::current_exe().unwrap().to_str().unwrap().into()),
+            ..Default::default()
+        });
+        // the process is gone too (GetProcessTimes fails -> 0)
+        c.ctime = Box::new(|_| 0);
+        let r = c.run_program(&p);
+        assert_eq!(r.steps[0].status, Status::Stale);
+        assert_eq!(r.steps[0].reason.as_deref(), Some("app_exited"));
+        assert!(!r.status.is_success());
+    }
+
+    #[test]
+    fn window_closing_after_a_proven_file_write_is_success_with_a_note() {
+        let dir = std::env::temp_dir().join(format!("cua_fw_gone_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let f = dir.join("out.pdf");
+        std::fs::write(&f, b"x").unwrap();
+        // mtime in the future of the program start: "written during this program"
+        std::fs::File::options()
+            .write(true)
+            .open(&f)
+            .unwrap()
+            .set_modified(std::time::SystemTime::now() + Duration::from_secs(30))
+            .unwrap();
+        let (c, p) = core_window_closes_on_act(Predicate {
+            file_written: Some(FileWritten {
+                path: f.to_str().unwrap().into(),
+                within_s: None,
+            }),
+            ..Default::default()
+        });
+        let r = c.run_program(&p);
+        assert_eq!(r.status, Status::VerifiedSuccess, "{:?} {:?}", r.reason, r.steps);
+        assert!(
+            r.steps[0].evidence.contains("window closed after commit"),
+            "{}",
+            r.steps[0].evidence
+        );
+        // any other postcondition with a vanished window stays stale
+        let (c, p) = core_window_closes_on_act(Predicate {
+            file_exists: Some(f.to_str().unwrap().into()),
+            ..Default::default()
+        });
+        let r = c.run_program(&p);
+        assert_eq!(r.steps[0].status, Status::Stale);
+        assert_eq!(r.steps[0].reason.as_deref(), Some("window_gone"));
+        // a file_written that is NOT true never turns into success
+        let (c, p) = core_window_closes_on_act(Predicate {
+            file_written: Some(FileWritten {
+                path: dir.join("missing.pdf").to_str().unwrap().into(),
+                within_s: None,
+            }),
+            ..Default::default()
+        });
+        let r = c.run_program(&p);
+        assert!(!r.status.is_success(), "{:?}", r.status);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Fake reader: the combobox was renamed by the selection, so its old name matches nothing.
+    struct Renamed {
+        nodes: Vec<NodeInfo>,
+    }
+    impl FreshReader for Renamed {
+        fn query(&mut self, _h: u64, sel: &Selector) -> Result<Vec<NodeInfo>, String> {
+            Ok(self
+                .nodes
+                .iter()
+                .filter(|n| sel.role.as_ref().is_none_or(|r| *r == n.role))
+                .filter(|n| sel.name.as_ref().is_none_or(|x| *x == n.name))
+                .filter(|n| sel.automation_id.as_ref().is_none_or(|x| *x == n.automation_id))
+                .cloned()
+                .collect())
+        }
+    }
+
+    #[test]
+    fn renamed_combobox_is_refound_by_identity_after_select() {
+        let mut combo = node("");
+        combo.role = "ComboBox".into();
+        combo.name = "Namespace: all".into();
+        combo.runtime_id = "42".into();
+        combo.automation_id = String::new();
+        combo.selected = Some(true);
+        let anchor = combo.clone(); // what the act resolved (before the change)
+        let mut after = combo.clone();
+        after.name = "Namespace: Talk".into();
+        let target = Selector {
+            role: Some("ComboBox".into()),
+            name: Some("Namespace: all".into()),
+            ..Default::default()
+        };
+        let want = Predicate {
+            selected: Some(true),
+            ..Default::default()
+        };
+        // plain verify: the old name matches nothing -> not ok (the reported bug)
+        let mut rd = Renamed { nodes: vec![after.clone()] };
+        let plain = verify(&mut rd, 1, Some(&target), &want);
+        assert!(!plain.ok, "{}", plain.evidence);
+        // anchored by runtime id
+        let mut rd = Renamed { nodes: vec![after.clone()] };
+        let mut an = Anchored { inner: &mut rd, anchor: &anchor, item: Some("Talk"), how: None };
+        assert!(verify(&mut an, 1, Some(&target), &want).ok);
+        assert_eq!(an.how, Some("runtime_id"));
+        // runtime id changed too: same rectangle AND the new name contains the item
+        let mut moved = after.clone();
+        moved.runtime_id = "43".into();
+        let mut rd = Renamed { nodes: vec![moved.clone()] };
+        let mut an = Anchored { inner: &mut rd, anchor: &anchor, item: Some("Talk"), how: None };
+        assert!(verify(&mut an, 1, Some(&target), &want).ok);
+        assert_eq!(an.how, Some("same_position"));
+        // ... but without the item in the name the position alone is not trusted
+        let mut rd = Renamed { nodes: vec![moved.clone()] };
+        let mut an = Anchored { inner: &mut rd, anchor: &anchor, item: Some("Other"), how: None };
+        assert!(!verify(&mut an, 1, Some(&target), &want).ok);
+        // two look-alikes: never guesses
+        let mut twin = after.clone();
+        twin.runtime_id = "99".into();
+        let mut rd = Renamed { nodes: vec![after.clone(), after.clone(), twin] };
+        let mut an = Anchored { inner: &mut rd, anchor: &anchor, item: None, how: None };
+        assert!(!verify(&mut an, 1, Some(&target), &want).ok);
+    }
+
     #[test]
     fn excel_cell_set_value_is_refused_before_acting() {
         let as_excel = |c: &mut Core<Mock>| {

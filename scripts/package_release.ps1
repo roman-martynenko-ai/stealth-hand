@@ -7,14 +7,14 @@
     <OutDir>\SHA256SUMS                            sha256sum format, covers the zip
     (inside the package) SHA256SUMS, RELEASE_NOTES.md (with results)
 
-  Usage:  powershell -ExecutionPolicy Bypass -File scripts\package_release.ps1 [-Version 1.0.2] [-OutDir dist]
+  Usage:  powershell -ExecutionPolicy Bypass -File scripts\package_release.ps1 [-Version 1.0.3] [-OutDir dist]
           -AllowVersionMismatch   package even if the exes do not report -Version (rc builds); notes say so
           -RequireResults         FAIL while the TBD-SET-D placeholder is still in README/RELEASE_NOTES (use for the final build)
   The previous behaviour of scripts\install.ps1 (build + dist\) is replaced by this script; install.ps1 is now the end-user installer.
 #>
 [CmdletBinding()]
 param(
-  [string]$Version = '1.0.2',
+  [string]$Version = '1.0.3',
   [string]$OutDir,
   [string]$ReleaseDir,
   [switch]$AllowVersionMismatch,
@@ -66,9 +66,9 @@ if (Test-Path $stage) {
   if ((Resolve-Path $stage).Path -ne (Join-Path $outFull $name)) { Fail 'refusing to delete unexpected stage path' }
   Remove-Item $stage -Recurse -Force
 }
-foreach ($d in 'bin', 'skills', 'skill\cua', 'docs') { New-Item -ItemType Directory -Force (Join-Path $stage $d) | Out-Null }
+foreach ($d in 'bin', 'skills\apps', 'skill\cua', 'docs') { New-Item -ItemType Directory -Force (Join-Path $stage $d) | Out-Null }
 foreach ($b in $bins) { Copy-Item (Join-Path $ReleaseDir $b) (Join-Path $stage "bin\$b") }
-foreach ($j in $appJson) { Copy-Item $j.FullName (Join-Path $stage "skills\$($j.Name)") }
+foreach ($j in $appJson) { Copy-Item $j.FullName (Join-Path $stage "skills\apps\$($j.Name)") }
 Copy-Item $skillSrc (Join-Path $stage 'skill\cua\SKILL.md')
 foreach ($d in $docNames) { Copy-Item (Join-Path $root "docs\$d") (Join-Path $stage "docs\$d") }
 Copy-Item (Join-Path $root 'README.md') (Join-Path $stage 'README.md')
@@ -84,7 +84,7 @@ Package: $name.zip   Built: $((Get-Date).ToString('yyyy-MM-dd HH:mm'))   Platfor
 $verLine
 ## What is in the zip
 - bin\cua.exe (CLI), cua-daemon.exe, cua-mcp.exe (stdio MCP server), cua-uia-worker.exe, cua-skill.exe (learn status|wipe, skill check)
-- skills\*.json (app skills used by the cua_skill tool), skill\cua\SKILL.md (Claude usage guide)
+- skills\apps\*.json (app skills used by the cua_skill tool), skill\cua\SKILL.md (Claude usage guide)
 - install.ps1 / uninstall.ps1 / doctor.ps1, README.md, docs\
 
 ## Install in one command

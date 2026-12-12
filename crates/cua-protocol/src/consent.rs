@@ -302,7 +302,7 @@ pub fn resolve_app(
         }
     }
     Err(format!(
-        "{name}: not running and not found in the known install paths; start it, or pass the full path"
+        "{name}: not running: start it first or pass the full path to the .exe (not found in the known install paths either)"
     ))
 }
 
@@ -400,6 +400,16 @@ mod tests {
         assert!(resolve_app("app.exe", &two, &[]).is_err());
         assert!(resolve_app("nope", &[], &[]).is_err());
         assert_eq!(resolve_app(r"C:\x\y.exe", &[], &[]).unwrap(), r"C:\x\y.exe");
+    }
+
+    #[test]
+    fn app_not_running_says_what_to_do() {
+        let e = resolve_app("notepad", &[], &[]).unwrap_err();
+        assert!(e.starts_with("notepad.exe: not running"), "{e}");
+        assert!(
+            e.contains("start it first or pass the full path to the .exe"),
+            "{e}"
+        );
     }
 
     #[test]

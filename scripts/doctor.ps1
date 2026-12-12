@@ -94,14 +94,20 @@ try {
   else { Row WARN 'ocr languages' 'no Windows OCR language installed' 'OCR only reads text in installed languages. As admin: scripts\install_ocr.ps1 (or Settings > Time & language > Language > add a language with OCR).' }
 } catch { Row WARN 'ocr languages' "WinRT OCR not reachable: $($_.Exception.Message)" 'Informational; OCR is optional.' }
 
-# ---- 7. skills
+# ---- 7. skills (the runtime reads <base>\skills\apps\*.json; releases 1.0.0-1.0.2 shipped them flat in <base>\skills and the loader falls back to that)
 $sk = Join-Path $base 'skills'
-$jsons = @(Get-ChildItem $sk -Filter *.json -File -ErrorAction SilentlyContinue)
-if (-not $jsons.Count) { Row FAIL 'app skills' "no *.json in $sk" 'Re-run install.ps1 from the unzipped release folder.' }
+$skApps = Join-Path $sk 'apps'
+$jsons = @(Get-ChildItem $skApps -Filter *.json -File -ErrorAction SilentlyContinue)
+$flat = $false
+if (-not $jsons.Count) { $jsons = @(Get-ChildItem $sk -Filter *.json -File -ErrorAction SilentlyContinue); $flat = ($jsons.Count -gt 0) }
+if (-not $jsons.Count) { Row FAIL 'app skills' "0 found: no *.json in $skApps" 'Re-run install.ps1 from the unzipped release folder.' }
 else {
   $badj = @($jsons | Where-Object { try { $null = Get-Content $_.FullName -Raw | ConvertFrom-Json; $false } catch { $true } })
   if ($badj.Count) { Row FAIL 'app skills' "invalid JSON: $($badj.Name -join ', ')" 'Re-install; do not hand-edit the shipped skills.' }
-  else { Row PASS 'app skills' "$($jsons.Count) skill file(s): $(($jsons | ForEach-Object { $_.BaseName }) -join ', ')" }
+  else {
+    $d = "$($jsons.Count) found: $(($jsons | ForEach-Object { $_.BaseName }) -join ', ')"
+    if ($flat) { Row WARN 'app skills' "$d (old flat layout in $sk; binaries accept it)" 'Re-run install.ps1 from a 1.0.3+ package to move them to skills\apps.' } else { Row PASS 'app skills' $d }
+  }
 }
 if (Test-Path (Join-Path $base 'skill\cua\SKILL.md')) {
   $us = Join-Path $HOME '.claude\skills\cua\SKILL.md'
@@ -126,10 +132,12 @@ if ($reg.Count) { Row PASS 'mcp registration' ($reg -join ' + ') }
 elseif (-not $claudeCmd) { Row WARN 'mcp registration' 'claude CLI not found and no cua-mcp entry in Claude Desktop config' "Paste $base\mcp-config.snippet.json into $desk and restart Claude Desktop." }
 else { Row WARN 'mcp registration' 'not registered in Claude Code or Claude Desktop' "Re-run install.ps1, or (in PowerShell type claude.cmd, not claude: the npm claude.ps1 drops the --):  claude mcp add cua --scope user -e CUA_PIPE=cua-runtime-v2 -e CUA_SKILLS=$($base.Replace([string][char]92,'/'))/skills -- $mcpPath" }
 
-# ---- 9. foreground policy (owner switches)
-$fg = @('CUA_ALLOW_FOREGROUND', 'CUA_ALLOW_PHYSICAL') | Where-Object { [Environment]::GetEnvironmentVariable($_, 'User') -or [Environment]::GetEnvironmentVariable($_, 'Process') }
-if ($fg) { Row WARN 'foreground policy' "$($fg -join ', ') set: the runtime MAY take the foreground / use real input" 'Unset them for background-only operation (default).' }
-else { Row PASS 'foreground policy' 'background-only (no foreground/physical override set)' }
+# ---- 9. foreground policy (owner switches; same parsing as crates\cua-daemon\src\main.rs and cua-vision)
+function EnvVal($n) { $v = [Environment]::GetEnvironmentVariable($n, 'Process'); if (-not $v) { $v = [Environment]::GetEnvironmentVariable($n, 'User') }; if ($v) { $v.Trim() } else { '' } }
+$fgv = EnvVal 'CUA_ALLOW_FOREGROUND'; $phv = EnvVal 'CUA_ALLOW_PHYSICAL'
+if ($phv -ceq '1') { Row WARN 'foreground policy' 'physical input (SendInput) enabled (CUA_ALLOW_PHYSICAL=1)' 'Unset CUA_ALLOW_PHYSICAL to keep real mouse/keyboard input off (default).' }
+elseif ($fgv -cin '0', 'false', 'FALSE', 'False', 'off') { Row PASS 'foreground policy' 'background-only (owner set CUA_ALLOW_FOREGROUND=0)' }
+else { Row PASS 'foreground policy' 'foreground allowed by default (marked per step; CUA_ALLOW_FOREGROUND=0 turns it off); physical input off' }
 
 # ---- output
 $fail = @($rows | Where-Object status -eq 'FAIL').Count; $warn = @($rows | Where-Object status -eq 'WARN').Count

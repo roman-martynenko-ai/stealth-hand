@@ -54,6 +54,15 @@ try:
     check("cua_doctor answers (health, no isError)", "result" in d and not d["result"].get("isError"), dt[:300])
     s = req("tools/call", {"name": "cua_skill", "arguments": {"action": "list"}})
     check("cua_skill list answers", "result" in s and not s["result"].get("isError"), json.dumps(s)[:200])
+    napps = -1
+    try:
+        for c in s["result"]["content"]:
+            if c.get("type") == "text":
+                napps = len(json.loads(c["text"]).get("apps", []))
+                break
+    except Exception as e:
+        napps = -1
+    check("cua_skill list returns >= 4 app skills (1.0.0-1.0.2 shipped a wrong folder layout: apps was [])", napps >= 4, "apps=%s" % napps)
     check("unknown tool refused", refused(req("tools/call", {"name": "cua_shutdown", "arguments": {}})))
     check("cua_run with no steps refused", refused(req("tools/call", {"name": "cua_run", "arguments": {"window_title": "x", "steps": []}})), "")
     check("cua_run with unknown op refused", refused(req("tools/call", {"name": "cua_run", "arguments": {"window_title": "cua-smoke-no-such-window", "steps": [{"op": "format_disk", "target": {"name": "x"}}]}})))

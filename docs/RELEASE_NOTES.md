@@ -1,5 +1,17 @@
 # Stealth Hand - release notes
 
+# 1.0.3 (12.12.2026)
+- App skills (Notepad, Paint, WordPad, Calculator) were missing from the zip: the packager put the files in `skills\` instead of `skills\apps\`, so `cua_skill list` was empty. Fixed in the package; the loader also accepts the old flat layout, so 1.0.0-1.0.2 installs work after an update. `doctor.ps1` shows "app skills: N found" (FAIL if 0), and `smoke_dist.ps1` now checks `skills\apps\*.json` and a real `cua_skill list` call.
+- `doctor.ps1` foreground row now matches the daemon: foreground allowed by default, "background-only" when `CUA_ALLOW_FOREGROUND=0`, a warning when `CUA_ALLOW_PHYSICAL=1`.
+- `cua allow --app NAME` for a program that is not running says "not running: start it first or pass the full path to the .exe". The install hint shows the `--app` form (`allow <pid>` stays for one process).
+- `cua_doctor` lists the persistent consent in `allowed_apps` (it only showed this session's pids in `allowed`).
+- A Save As / PDF export that closes its own dialog after the file was written is now `verified_success` (note "window closed after commit") when the step expects `file_written`. Every other vanished window stays `stale`.
+- A combo box that renames itself after `select` / `set_value` is found again by its id or position, so the step is no longer reported as failed.
+- If the program is gone after a step, the reason is `app_exited` (status stays honest, never success).
+- Clearer errors: `unknown role` lists the valid roles; a refused window capture says what to do; `no_invoke_pattern` / `no_toggle_pattern` / `no_expand_pattern` / `no_value_pattern` list the patterns the element has.
+- Docs: `shortcut` takes `keys`; background Enter / newline in Chromium browsers needs the foreground (and why); Excel cells, Notepad save and the modified flag, `fg_cause` vs `changes.foreground`, `allow --app` by name, consent per program not per window.
+- Thanks to the outside tester whose first test of 1.0.2 found these.
+
 # 1.0.2 (12.12.2026)
 - install.ps1 no longer aborts on a clean PC: `claude mcp get cua` writes "No MCP server named cua" to stderr, which Windows PowerShell 5.1
   turned into a terminating error under ErrorActionPreference=Stop. The claude CLI now runs with errors non-terminating and stderr read as text.

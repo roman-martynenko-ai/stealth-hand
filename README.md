@@ -1,10 +1,10 @@
-# Stealth Hand 1.0.2
+# Stealth Hand 1.0.3
 
 Background desktop automation for Windows, exposed to Claude as an MCP server. It lets Claude operate native Windows apps (and browser pages through the same runtime) through UI Automation, and it only reports `verified_success` after reading the resulting state back from the app.
 
 Parts: `cua-daemon` (named-pipe daemon that owns the UI work), `cua-mcp` (stdio MCP server, 10 tools: `cua_windows`, `cua_observe`, `cua_view`, `cua_resolve`, `cua_run`, `cua_skill`, `cua_verify`, `cua_status`, `cua_doctor`, `cua_stop`), `cua` (owner CLI), `cua-uia-worker`.
 
-> Release 1.0.2 (results below were measured on 1.0.0; 1.0.1 and 1.0.2 change only packaging, installer scripts and docs). Every number in this README was measured; limits are listed under Known limits in RELEASE_NOTES.md.
+> Release 1.0.3 (results below were measured on 1.0.0; 1.0.1 and 1.0.2 change only packaging, installer scripts and docs; 1.0.3 fixes the app-skills packaging and a few runtime results, see docs/RELEASE_NOTES.md). Every number in this README was measured; limits are listed under Known limits in RELEASE_NOTES.md.
 
 ## What it does and what it does not
 
@@ -17,11 +17,15 @@ Parts: `cua-daemon` (named-pipe daemon that owns the UI work), `cua-mcp` (stdio 
   - OCR uses Windows' built-in OCR and only reads languages whose OCR pack is installed (`doctor.ps1` lists them; `install_ocr.ps1` adds English/Russian and needs an elevated prompt).
   - Canvas drawing (Paint-style strokes) is foreground-only. Some browser page internals (e.g. native HTML `<select>` in the background) are not reachable.
   - Apps that do not expose UI Automation (games, some custom-drawn UIs) cannot be driven reliably.
+  - Chromium browsers (Chrome, Edge, Brave) and Electron apps: Enter and other keys, and `type` with a newline, into page content and the address bar return `needs_foreground` in the background (so a URL cannot be opened from the address bar in the background) (page elements have no window handle of their own, and a background key is posted to the control's own handle). The step is then re-sent in the foreground, marked.
+  - Excel grid cells: a background cell write is refused (`needs_foreground_typing`) because Excel shows it but does not store it; select the cell, type and press Enter in the foreground, then prove the save with `file_written`.
+  - Notepad: Save / Save As is foreground only (the `notepad.save_as` skill). A background `set_value` does not set Notepad's modified flag, so closing does not ask to save: save before closing.
+  - `foreground:true` with `fg_cause:"app_activated"` means the program activated its own window during a background step (internal); the system foreground change itself is reported in `changes.foreground`.
   - Needs an interactive desktop session; it is not a service / Session 0 tool.
 
 ## Quickstart
 
-1. Download `stealth-hand-1.0.2-win-x64.zip` and `SHA256SUMS`. Check the hash: `Get-FileHash .\stealth-hand-1.0.2-win-x64.zip -Algorithm SHA256` must equal the value in `SHA256SUMS`. Right-click the zip > Properties > Unblock (or `Unblock-File`) before extracting.
+1. Download `stealth-hand-1.0.3-win-x64.zip` and `SHA256SUMS`. Check the hash: `Get-FileHash .\stealth-hand-1.0.3-win-x64.zip -Algorithm SHA256` must equal the value in `SHA256SUMS`. Right-click the zip > Properties > Unblock (or `Unblock-File`) before extracting.
 2. Extract, open PowerShell in the extracted folder, run (no admin needed):
    ```
    powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -32,7 +36,7 @@ Parts: `cua-daemon` (named-pipe daemon that owns the UI work), `cua-mcp` (stdio 
    ```
    "%LOCALAPPDATA%\cua-runtime\bin\cua.exe" allow --app notepad.exe
    ```
-   or `cua.exe allow --pick` and click the app's window within a few seconds. The permission is remembered per program (survives app and PC restarts) in `%LOCALAPPDATA%\cua-runtime\consent.json`. `cua.exe consent list` shows what is allowed, `cua.exe revoke --app notepad.exe` takes it back. Explorer, terminals/shells, the UAC prompt and any elevated (admin) process are never controllable, whatever you allow. If Claude meets an app you have not allowed, it gets `pid_not_allowed` and asks you to run the command above; it has no tool to allow itself.
+   or `cua.exe allow --pick` and click the app's window within a few seconds. The permission is remembered per program (survives app and PC restarts) in `%LOCALAPPDATA%\cua-runtime\consent.json`. `allow --app notepad.exe` by name works only while the program is running (start it first); otherwise pass the full path to the .exe. Consent is per program, not per window: when you allow an app, Claude can also see its other windows and recent files that its UI shows. `cua.exe consent list` shows what is allowed, `cua.exe revoke --app notepad.exe` takes it back. Explorer, terminals/shells, the UAC prompt and any elevated (admin) process are never controllable, whatever you allow. If Claude meets an app you have not allowed, it gets `pid_not_allowed` and asks you to run the command above; it has no tool to allow itself.
    Then start a new Claude session and ask, for example: *"In Notepad, type 'hello' in the background and verify the text."*
 
 The daemon starts by itself on the first MCP call (disable with `CUA_NO_AUTOSTART=1`; pipe name via `CUA_PIPE`, default `cua-runtime-v2`).

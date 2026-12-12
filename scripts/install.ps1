@@ -164,6 +164,7 @@ Write-Host $snippet
 Write-Host ''
 Write-Host 'Next:'
 Write-Host "  1. check the install:   powershell -ExecutionPolicy Bypass -File `"$Prefix\doctor.ps1`""
-Write-Host "  2. allow an app (YOU, not the model):   `"$bin\cua.exe`" allow <pid>"
+Write-Host "  2. allow an app (YOU, not the model):   `"$bin\cua.exe`" allow --app <exe name of a RUNNING program, e.g. notepad, or the full path to its .exe>"
+Write-Host "     (one running process only:             `"$bin\cua.exe`" allow <pid>)"
 Write-Host '  3. in Claude Code: start a new session, then ask e.g. "Open Notepad in the background and type hello".'
 Write-Host "  Uninstall:   powershell -ExecutionPolicy Bypass -File `"$Prefix\uninstall.ps1`""

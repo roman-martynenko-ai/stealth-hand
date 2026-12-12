@@ -524,7 +524,7 @@ pub fn skills_root(exe_dir: &Path) -> PathBuf {
         return PathBuf::from(p);
     }
     let direct = exe_dir.join("skills");
-    if direct.join("apps").is_dir() {
+    if direct.join("apps").is_dir() || has_json(&direct) {
         return direct;
     }
     let mut cur = Some(exe_dir);
@@ -538,18 +538,36 @@ pub fn skills_root(exe_dir: &Path) -> PathBuf {
     direct
 }
 
+fn has_json(d: &Path) -> bool {
+    std::fs::read_dir(d).is_ok_and(|rd| {
+        rd.flatten()
+            .any(|e| e.path().extension().is_some_and(|x| x == "json"))
+    })
+}
+
+/// Folder with the app skill files: `<root>\apps`, or `<root>` itself for the flat layout that releases 1.0.0-1.0.2
+/// shipped by mistake (`skills\*.json`) when `<root>\apps` does not exist.
+pub fn apps_dir(root: &Path) -> PathBuf {
+    let a = root.join("apps");
+    if !a.is_dir() && has_json(root) {
+        root.to_path_buf()
+    } else {
+        a
+    }
+}
+
 pub fn load_app(root: &Path, app: &str) -> Result<AppSkill, String> {
     if !safe_name(app) {
         return Err("app must be [A-Za-z0-9_-]{1,64}".into());
     }
-    let p = root.join("apps").join(format!("{app}.json"));
+    let p = apps_dir(root).join(format!("{app}.json"));
     let t = std::fs::read_to_string(&p).map_err(|e| format!("app skill {app}: {e}"))?;
     AppSkill::parse(&t).map_err(|e| format!("{}: {e}", p.display()))
 }
 
 pub fn list_apps(root: &Path) -> Vec<String> {
     let mut v = Vec::new();
-    if let Ok(rd) = std::fs::read_dir(root.join("apps")) {
+    if let Ok(rd) = std::fs::read_dir(apps_dir(root)) {
         for e in rd.flatten() {
             let p = e.path();
             if p.extension().is_some_and(|x| x == "json") {
@@ -765,5 +783,20 @@ mod tests {
             let sk = load_app(&root, &a).unwrap();
             assert_eq!(sk.check_all(), Vec::<String>::new(), "{a}");
         }
+    }
+
+    #[test]
+    fn flat_layout_is_tolerated() {
+        let tmp = std::env::temp_dir().join(format!("cua_flat_skills_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        std::fs::create_dir_all(&tmp).unwrap();
+        let src = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../skills/apps/notepad.json");
+        std::fs::copy(&src, tmp.join("notepad.json")).unwrap();
+        assert_eq!(list_apps(&tmp), vec!["notepad".to_string()]);
+        assert!(load_app(&tmp, "notepad").is_ok());
+        // proper layout wins when both exist
+        std::fs::create_dir_all(tmp.join("apps")).unwrap();
+        assert!(list_apps(&tmp).is_empty());
+        let _ = std::fs::remove_dir_all(&tmp);
     }
 }

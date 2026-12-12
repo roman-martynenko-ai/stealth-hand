@@ -165,6 +165,28 @@ fn role_id(role: &str) -> Option<i32> {
     (50000..=50038).find(|c| role_name(*c).eq_ignore_ascii_case(role))
 }
 
+/// Error text for a selector role that is not a UIA control type: says what to write instead.
+fn unknown_role_msg(role: &str) -> String {
+    let valid: Vec<String> = (50000..=50038).map(role_name).collect();
+    format!(
+        "unknown role {role}; valid roles (case-insensitive): {}",
+        valid.join(", ")
+    )
+}
+
+/// `no_<x>_pattern` plus the patterns the element does have, so the caller can pick another op.
+fn no_pattern_msg(code: &str, node: &NodeInfo) -> String {
+    let have = if node.patterns.is_empty() {
+        "none".to_string()
+    } else {
+        node.patterns.join(", ")
+    };
+    format!(
+        "{code} ({} has patterns: {have}; choose an op that matches)",
+        node.role
+    )
+}
+
 /// Ancestor-scoped subtree search is a shortcut that cannot prove it saw every candidate (UIA non-client / proxy
 /// elements appear and vanish transiently), so equivalence with the full parent walk was not guaranteed. Off: ancestor
 /// selectors always use the full candidate walk with the per-candidate parent check.
@@ -402,7 +424,7 @@ impl Engine {
                 );
             }
             if let Some(role) = &sel.role {
-                let id = role_id(role).ok_or_else(|| format!("unknown role {role}"))?;
+                let id = role_id(role).ok_or_else(|| unknown_role_msg(role))?;
                 conds.push(
                     self.auto
                         .CreatePropertyCondition(UIA_ControlTypePropertyId, &VARIANT::from(id))
@@ -2020,7 +2042,7 @@ impl Engine {
                         }
                     }
                     if !has("Invoke") {
-                        return Err("no_invoke_pattern".into());
+                        return Err(no_pattern_msg("no_invoke_pattern", node));
                     }
                     let p: IUIAutomationInvokePattern = el
                         .GetCurrentPatternAs(UIA_InvokePatternId)
@@ -2060,7 +2082,7 @@ impl Engine {
                         return Ok(());
                     }
                     if !has("Value") {
-                        return Err("no_value_pattern".into());
+                        return Err(no_pattern_msg("no_value_pattern", node));
                     }
                     let p: IUIAutomationValuePattern = el
                         .GetCurrentPatternAs(UIA_ValuePatternId)
@@ -2108,7 +2130,7 @@ impl Engine {
                 }
                 Op::EnsureToggle => {
                     if !has("Toggle") {
-                        return Err("no_toggle_pattern".into());
+                        return Err(no_pattern_msg("no_toggle_pattern", node));
                     }
                     out.pattern = "Toggle".into();
                     let want = state.unwrap_or(true);
@@ -2138,7 +2160,7 @@ impl Engine {
                 Op::Select => self.select(el, node, item, allow_physical, h, pid, out),
                 Op::Expand | Op::Collapse => {
                     if !has("ExpandCollapse") {
-                        return Err("no_expand_pattern".into());
+                        return Err(no_pattern_msg("no_expand_pattern", node));
                     }
                     out.pattern = "ExpandCollapse".into();
                     let p: IUIAutomationExpandCollapsePattern = el
@@ -2780,5 +2802,47 @@ impl DpiGuard {
 impl Drop for DpiGuard {
     fn drop(&mut self) {
         unsafe { windows::Win32::UI::HiDpi::SetThreadDpiAwarenessContext(self.0) };
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn unknown_role_lists_the_valid_ones() {
+        assert!(role_id("Heading").is_none());
+        let m = unknown_role_msg("Heading");
+        assert!(m.starts_with("unknown role Heading"), "{m}");
+        for r in ["Button", "Edit", "ComboBox", "Hyperlink", "Text", "Document"] {
+            assert!(m.contains(r), "{r} missing in {m}");
+        }
+    }
+
+    #[test]
+    fn no_pattern_names_what_the_element_has() {
+        let mut n = NodeInfo {
+            runtime_id: String::new(),
+            automation_id: String::new(),
+            name: String::new(),
+            role: "Text".into(),
+            class_name: String::new(),
+            enabled: true,
+            offscreen: false,
+            rect: [0; 4],
+            pid: 0,
+            value: None,
+            toggle_on: None,
+            selected: None,
+            range: None,
+            expanded: None,
+            patterns: vec![],
+            parent_automation_id: None,
+        };
+        assert!(no_pattern_msg("no_invoke_pattern", &n).starts_with("no_invoke_pattern (Text has patterns: none"));
+        n.patterns = vec!["Value".into(), "Toggle".into()];
+        let m = no_pattern_msg("no_invoke_pattern", &n);
+        assert!(m.starts_with("no_invoke_pattern"), "{m}");
+        assert!(m.contains("Value, Toggle"), "{m}");
     }
 }

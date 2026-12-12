@@ -4,7 +4,7 @@
   Default -Package: newest dist\stealth-hand-*-win-x64.zip (or legacy cua-runtime-*), else the legacy flat dist\ folder.
   Checks: zip hash vs dist\SHA256SUMS, inner SHA256SUMS, --version of every exe (== version in the package name),
   daemon health via a private named pipe (cua-smoke-<pid>), bogus-request rejection, MCP protocol validation (bench\r6_smoke_mcp.py),
-  then (G7) install into a TEMP prefix with -NoClaudeCode, doctor.ps1 on it, uninstall, and verify the prefix is gone (install time reported).
+  then a real tools/call cua_skill list over stdio (apps must be non-empty), then (G7) install into a TEMP prefix with -NoClaudeCode, doctor.ps1 on it, uninstall, and verify the prefix is gone (install time reported).
   -Gates adds fmt --check, clippy -D warnings, cargo test --release --workspace (G8; slow, uses target\).
   A zip is expanded into a fresh empty temp folder and removed afterwards. Starts one hidden daemon and always shuts it down.
   Writes reports\raw\r22_smoke.json. Needs python for the MCP validation step.
@@ -70,6 +70,10 @@ try {
   }
   $sk = Join-Path $pkg 'skill\cua\SKILL.md'
   if (Test-Path $sk) { Rec 'skill_version' ((Get-Content $sk -TotalCount 5) -contains "version: $want") }
+
+  # skills must sit in skills\apps\ (1.0.0-1.0.2 shipped them flat, so cua_skill list was empty)
+  $nApps = @(Get-ChildItem (Join-Path $pkg 'skills\apps') -Filter *.json -File -ErrorAction SilentlyContinue).Count
+  Rec 'skills_apps_dir' ($nApps -ge 4) "skills\apps\*.json = $nApps"
 
   # ---- 3. daemon health on a private pipe
   $pipe = "cua-smoke-$PID"
