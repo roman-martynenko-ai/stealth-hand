@@ -40,7 +40,7 @@ if (-not (Test-Path $skillSrc)) { Fail "missing $skillSrc" }
 $appJson = @(Get-ChildItem $appsDir -Filter *.json -File -ErrorAction SilentlyContinue)
 if ($appJson.Count -eq 0) { Fail "no *.json in $appsDir" }
 foreach ($j in $appJson) { try { $null = Get-Content $j.FullName -Raw | ConvertFrom-Json } catch { Fail "invalid JSON: $($j.FullName)" } }
-$docNames = 'architecture.md', 'dependencies.md', 'RELEASE_CHECKLIST.md'
+$docNames = 'architecture.md', 'dependencies.md', 'RESULTS.md'
 foreach ($d in $docNames) { if (-not (Test-Path (Join-Path $root "docs\$d"))) { Fail "missing docs\$d" } }
 $scriptNames = 'install.ps1', 'uninstall.ps1', 'doctor.ps1', 'install_ocr.ps1'
 foreach ($s in $scriptNames) { if (-not (Test-Path (Join-Path $PSScriptRoot $s))) { Fail "missing scripts\$s" } }
