@@ -1,6 +1,6 @@
 ---
 name: cua
-version: 1.0.1
+version: 1.0.2
 description: Drive native Windows apps (and browser pages through the same runtime) with verified semantic actions. Use when asked to operate a desktop GUI application, fill forms, click buttons, read UI state, or test a Windows app.
 ---
 
@@ -10,7 +10,7 @@ Fast, verified Windows UI control. Tools: `cua_doctor`, `cua_windows`, `cua_obse
 
 ## Rules
 
-1. Never act on the user's own windows. Only processes the user allowed (`cua allow <pid>`) can be touched; a `blocked` result means ask the user, never work around it. You cannot allow processes yourself.
+1. Never act on the user's own windows. Only apps the user allowed (`cua allow --app <exe>`, remembered per program; or `cua allow <pid>` for one running process) can be touched; a `blocked` result means ask the user, never work around it. You cannot allow processes yourself.
 2. Prefer semantic actions (invoke, set_value, select, ensure_toggle) over coordinates. Use pixels only when `cua_observe` shows the target has no UIA node.
 3. Every step must carry an `expect` postcondition. Success is what the independent re-read says, not what the call returned.
 4. Status handling:

@@ -1,15 +1,15 @@
-# Stealth Hand 1.0.1
+# Stealth Hand 1.0.2
 
 Background desktop automation for Windows, exposed to Claude as an MCP server. It lets Claude operate native Windows apps (and browser pages through the same runtime) through UI Automation, and it only reports `verified_success` after reading the resulting state back from the app.
 
 Parts: `cua-daemon` (named-pipe daemon that owns the UI work), `cua-mcp` (stdio MCP server, 10 tools: `cua_windows`, `cua_observe`, `cua_view`, `cua_resolve`, `cua_run`, `cua_skill`, `cua_verify`, `cua_status`, `cua_doctor`, `cua_stop`), `cua` (owner CLI), `cua-uia-worker`.
 
-> Release 1.0.1 (results below were measured on 1.0.0; 1.0.1 has no functional changes). Every number in this README was measured; limits are listed under Known limits in RELEASE_NOTES.md.
+> Release 1.0.2 (results below were measured on 1.0.0; 1.0.1 and 1.0.2 change only packaging, installer scripts and docs). Every number in this README was measured; limits are listed under Known limits in RELEASE_NOTES.md.
 
 ## What it does and what it does not
 
 - **Background first.** Actions are delivered to the target window through UI Automation patterns and window messages, without moving the real mouse or taking the keyboard focus.
-- **Foreground only when needed, and always marked.** If an action cannot be done in the background the runtime answers `needs_foreground` instead of forcing it. Foreground delivery and physical input (real mouse/keyboard, drawing strokes) are OFF by default and only possible when *you* set `CUA_ALLOW_FOREGROUND=1` / `CUA_ALLOW_PHYSICAL=1`; every such step is reported as foreground. Some apps still steal focus on their own launch (classic Calculator/Explorer/Settings were observed doing so).
+- **Foreground only when needed, and always marked.** If an action cannot be done in the background the runtime answers `needs_foreground` instead of forcing it. The agent then re-sends that step with foreground delivery (also used for drawing strokes): this is allowed by default, every such step is reported as foreground, and *you* can turn it off with `CUA_ALLOW_FOREGROUND=0` in the daemon's environment (the step then comes back `foreground_not_allowed`). Physical input from the vision tools (real mouse/keyboard via SendInput) stays OFF unless you set `CUA_ALLOW_PHYSICAL=1`. Some apps still steal focus on their own launch (classic Calculator/Explorer/Settings were observed doing so).
 - **Honest results.** The agent cannot grant itself access: allow / revoke / shutdown are CLI-only, not MCP tools. Success is verified by state read-back; a failed verification is reported as failure.
 - **Known limits.**
   - Tested on **Windows 10 (build 19045)**. **Windows 11 is NOT tested.**
@@ -21,7 +21,7 @@ Parts: `cua-daemon` (named-pipe daemon that owns the UI work), `cua-mcp` (stdio 
 
 ## Quickstart
 
-1. Download `stealth-hand-1.0.1-win-x64.zip` and `SHA256SUMS`. Check the hash: `Get-FileHash .\stealth-hand-1.0.1-win-x64.zip -Algorithm SHA256` must equal the value in `SHA256SUMS`. Right-click the zip > Properties > Unblock (or `Unblock-File`) before extracting.
+1. Download `stealth-hand-1.0.2-win-x64.zip` and `SHA256SUMS`. Check the hash: `Get-FileHash .\stealth-hand-1.0.2-win-x64.zip -Algorithm SHA256` must equal the value in `SHA256SUMS`. Right-click the zip > Properties > Unblock (or `Unblock-File`) before extracting.
 2. Extract, open PowerShell in the extracted folder, run (no admin needed):
    ```
    powershell -ExecutionPolicy Bypass -File .\install.ps1

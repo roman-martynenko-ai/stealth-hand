@@ -27,6 +27,15 @@ $dry = [bool]$WhatIfPreference; $WhatIfPreference = $false   # we print our own 
 $sw = [Diagnostics.Stopwatch]::StartNew()
 function Act($text, [scriptblock]$do) { if ($dry) { Write-Host "[WhatIf] $text" } else { Write-Host "[do]     $text"; & $do } }
 function Slash($p) { $p.Replace([string][char]92, '/') }
+# claude CLI: take claude.exe/.cmd, never the npm claude.ps1 shim (PowerShell eats the "--" before it reaches claude).
+# Run it with EAP=Continue: in PS 5.1 a native stderr line under EAP=Stop + 2>&1 is a terminating error
+# (clean PC: "claude mcp get cua" prints "No MCP server named cua" to stderr and exits 1).
+function Find-ClaudeCli { Get-Command claude -CommandType Application -All -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in '.exe', '.cmd', '.bat' } | Select-Object -First 1 }
+function Invoke-ClaudeCli([string[]]$ArgList) {
+  $ErrorActionPreference = 'Continue'
+  $out = & $claude.Source @ArgList 2>&1 | ForEach-Object { "$_" }
+  [pscustomobject]@{ Code = $LASTEXITCODE; Text = ($out -join "`n") }
+}
 
 # ---- locate the package root (zip root: bin\cua-mcp.exe next to this script; repo: <repo>\dist\...)
 $src = $null
@@ -94,24 +103,30 @@ $snippet = @"
 }
 "@
 Act "write $Prefix\mcp-config.snippet.json" { [IO.File]::WriteAllText((Join-Path $Prefix 'mcp-config.snippet.json'), $snippet, (New-Object Text.UTF8Encoding($false))) }
+# provisional manifest: if a later step fails, the folder is still ours (re-run works without -Force, uninstall.ps1 can remove it)
+if (-not $dry -and -not $prev) {
+  ([ordered]@{ product = 'cua-runtime'; version = 'partial'; installed_at = (Get-Date).ToString('o'); prefix = $Prefix; claude_code_registered = $false; claude_mcp_name = 'cua'; claude_mcp_scope = 'user'; skill_dir = $null } | ConvertTo-Json) | Set-Content $manifestPath -Encoding ascii
+}
 
 # ---- 3. Claude Code (user scope)
 $claude = $null
-if (-not $NoClaudeCode) { $claude = Get-Command claude -ErrorAction SilentlyContinue }
+if (-not $NoClaudeCode) { $claude = Find-ClaudeCli }
 $registered = $false; $regNote = ''
 if ($NoClaudeCode) { $regNote = 'skipped (-NoClaudeCode)'; Write-Host "[claude] $regNote" }
 elseif (-not $claude) { $regNote = 'claude CLI not found - use the Claude Desktop snippet below or register later'; Write-Host "[claude] $regNote" }
 elseif ($dry) {
   Write-Host "[WhatIf] claude CLI found. Would check `claude mcp get cua`, then run: claude mcp add cua --scope user -e CUA_PIPE=cua-runtime-v2 -e CUA_SKILLS=$skillsPath -- $mcpExe"
 } else {
-  $cur = ((& $claude.Source mcp get cua 2>&1) | Out-String)
-  $exists = ($LASTEXITCODE -eq 0) -and ($cur -match 'cua')
+  $get = Invoke-ClaudeCli @('mcp', 'get', 'cua')
+  $cur = $get.Text
+  $exists = ($get.Code -eq 0) -and ($cur -match 'cua')
   if ($exists -and $cur.ToLower().Replace('\', '/').Contains($mcpExe.ToLower())) { $registered = $true; $regNote = 'already registered (points here)' }
   elseif ($exists -and -not $Force) { $regNote = "an MCP server 'cua' already exists and points elsewhere; left unchanged (re-run with -Force to replace it)" }
   else {
-    if ($exists) { & $claude.Source mcp remove cua --scope user 2>&1 | Out-Null }
-    & $claude.Source mcp add cua --scope user -e CUA_PIPE=cua-runtime-v2 -e "CUA_SKILLS=$skillsPath" -- $mcpExe 2>&1 | Out-Host
-    if ($LASTEXITCODE -ne 0) { $regNote = "claude mcp add failed (exit $LASTEXITCODE); register by hand" } else { $registered = $true; $regNote = 'registered (user scope)' }
+    if ($exists) { Invoke-ClaudeCli @('mcp', 'remove', 'cua', '--scope', 'user') | Out-Null }
+    $add = Invoke-ClaudeCli @('mcp', 'add', 'cua', '--scope', 'user', '-e', 'CUA_PIPE=cua-runtime-v2', '-e', "CUA_SKILLS=$skillsPath", '--', $mcpExe)
+    if ($add.Text) { Write-Host $add.Text }
+    if ($add.Code -ne 0) { $regNote = "claude mcp add failed (exit $($add.Code)); register by hand (see doctor.ps1)" } else { $registered = $true; $regNote = 'registered (user scope)' }
   }
   Write-Host "[claude] $regNote"
 }

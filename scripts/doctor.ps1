@@ -110,11 +110,12 @@ if (Test-Path (Join-Path $base 'skill\cua\SKILL.md')) {
 
 # ---- 8. MCP registration
 $reg = @()
-$claudeCmd = Get-Command claude -ErrorAction SilentlyContinue
+# claude.exe/.cmd, not the npm claude.ps1 shim
+$claudeCmd = Get-Command claude -CommandType Application -All -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in '.exe', '.cmd', '.bat' } | Select-Object -First 1
 $mcpPath = (Join-Path $bin 'cua-mcp.exe').Replace([string][char]92, '/').ToLower()
 if ($claudeCmd) {
   try {
-    $o = ((& $claudeCmd.Source mcp get cua 2>&1) | Out-String)
+    $o = ((& $claudeCmd.Source mcp get cua 2>&1) | ForEach-Object { "$_" }) -join "`n"
     if ($LASTEXITCODE -eq 0 -and $o.ToLower().Replace('\', '/').Contains($mcpPath)) { $reg += 'Claude Code' }
     elseif ($LASTEXITCODE -eq 0) { Row WARN 'mcp: claude code' "entry 'cua' exists but does not point to $bin" 'Re-run install.ps1 -Force to replace it.' }
   } catch { }
@@ -123,7 +124,7 @@ $desk = Join-Path $env:APPDATA 'Claude\claude_desktop_config.json'
 if ((Test-Path $desk) -and ((Get-Content $desk -Raw) -match 'cua-mcp')) { $reg += 'Claude Desktop' }
 if ($reg.Count) { Row PASS 'mcp registration' ($reg -join ' + ') }
 elseif (-not $claudeCmd) { Row WARN 'mcp registration' 'claude CLI not found and no cua-mcp entry in Claude Desktop config' "Paste $base\mcp-config.snippet.json into $desk and restart Claude Desktop." }
-else { Row WARN 'mcp registration' 'not registered in Claude Code or Claude Desktop' "Re-run install.ps1, or:  claude mcp add cua --scope user -e CUA_PIPE=cua-runtime-v2 -e CUA_SKILLS=$($base.Replace([string][char]92,'/'))/skills -- $mcpPath" }
+else { Row WARN 'mcp registration' 'not registered in Claude Code or Claude Desktop' "Re-run install.ps1, or (in PowerShell type claude.cmd, not claude: the npm claude.ps1 drops the --):  claude mcp add cua --scope user -e CUA_PIPE=cua-runtime-v2 -e CUA_SKILLS=$($base.Replace([string][char]92,'/'))/skills -- $mcpPath" }
 
 # ---- 9. foreground policy (owner switches)
 $fg = @('CUA_ALLOW_FOREGROUND', 'CUA_ALLOW_PHYSICAL') | Where-Object { [Environment]::GetEnvironmentVariable($_, 'User') -or [Environment]::GetEnvironmentVariable($_, 'Process') }

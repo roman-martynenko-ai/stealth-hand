@@ -50,10 +50,16 @@ else {
 
 # 2. Claude Code registration (only what we added)
 if ($m.claude_code_registered -and -not $NoClaudeCode) {
-  $claude = Get-Command claude -ErrorAction SilentlyContinue
+  # claude.exe/.cmd, not the npm claude.ps1 shim; EAP=Continue so a stderr line does not abort the uninstall (PS 5.1)
+  $claude = Get-Command claude -CommandType Application -All -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in '.exe', '.cmd', '.bat' } | Select-Object -First 1
   if (-not $claude) { Write-Host "[claude] CLI not found; remove the entry later with:  claude mcp remove cua --scope user" }
   elseif ($dry) { Write-Host "[WhatIf] claude mcp remove cua --scope user" }
-  else { Write-Host '[do]     claude mcp remove cua --scope user'; & $claude.Source mcp remove cua --scope user 2>&1 | Out-Host }
+  else {
+    Write-Host '[do]     claude mcp remove cua --scope user'
+    $ErrorActionPreference = 'Continue'
+    & $claude.Source mcp remove cua --scope user 2>&1 | ForEach-Object { Write-Host "$_" }
+    $ErrorActionPreference = 'Stop'
+  }
 } else { Write-Host '[claude] nothing to remove (installer did not register it, or -NoClaudeCode)' }
 
 # 3. skill copy

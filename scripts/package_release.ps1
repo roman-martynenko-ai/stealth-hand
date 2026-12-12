@@ -7,14 +7,14 @@
     <OutDir>\SHA256SUMS                            sha256sum format, covers the zip
     (inside the package) SHA256SUMS, RELEASE_NOTES.md (with results)
 
-  Usage:  powershell -ExecutionPolicy Bypass -File scripts\package_release.ps1 [-Version 1.0.1] [-OutDir dist]
+  Usage:  powershell -ExecutionPolicy Bypass -File scripts\package_release.ps1 [-Version 1.0.2] [-OutDir dist]
           -AllowVersionMismatch   package even if the exes do not report -Version (rc builds); notes say so
           -RequireResults         FAIL while the TBD-SET-D placeholder is still in README/RELEASE_NOTES (use for the final build)
   The previous behaviour of scripts\install.ps1 (build + dist\) is replaced by this script; install.ps1 is now the end-user installer.
 #>
 [CmdletBinding()]
 param(
-  [string]$Version = '1.0.1',
+  [string]$Version = '1.0.2',
   [string]$OutDir,
   [string]$ReleaseDir,
   [switch]$AllowVersionMismatch,
@@ -99,7 +99,8 @@ The binaries are NOT code-signed: Windows SmartScreen may warn. Use "Unblock" on
 ## Known limits (honest list; details in README.md)
 - Tested on Windows 10 only. Windows 11 is NOT tested.
 - Background-first: actions go through UI Automation / window messages. Where an app cannot be driven in the background the runtime
-  refuses (needs_foreground) or, only when the owner enabled it, uses the foreground and marks the step as foreground.
+  answers needs_foreground; the step can then be re-sent in the foreground (allowed by default, always marked as foreground;
+  the owner turns it off with CUA_ALLOW_FOREGROUND=0).
 - OCR needs a Windows OCR language pack for the language of the text on screen.
 - Canvas-style drawing (Paint-like strokes) is foreground-only.
 - Excel grid cells cannot be filled in the background (Excel does not store a UI Automation cell write): the runtime refuses

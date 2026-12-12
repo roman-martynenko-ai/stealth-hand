@@ -2,7 +2,7 @@
 
 Every number on this page was recomputed from the scrubbed raw files in [`results/raw/`](../results/raw/) (one JSON record per action or task), not copied from prose. Anything not measured is marked as such. The harnesses that produced the files are in [`bench/`](../bench/); see [`bench/README.md`](../bench/README.md).
 
-General caveats that apply to everything below: one Windows 11 machine, 100 % DPI, single monitor, one Chrome build; the task lists are our own; the samples are small; failures seen in earlier runs drove fixes that were then checked on later runs. "Steal" means the foreground window changed because of the run (monitored by `bench/fgguard.py`). Confidence intervals are exact Clopper-Pearson (CP95: two-sided 95 %, i.e. 2.5 % in each tail).
+General caveats that apply to everything below: one Windows 10 machine (22H2, build 19045), 100 % DPI, single monitor, one Chrome build; the task lists are our own; the samples are small; failures seen in earlier runs drove fixes that were then checked on later runs. "Steal" means the foreground window changed because of the run (monitored by `bench/fgguard.py`). Confidence intervals are exact Clopper-Pearson (CP95: two-sided 95 %, i.e. 2.5 % in each tail).
 
 ## 1. Holdouts v1-v5 (background control of real apps)
 

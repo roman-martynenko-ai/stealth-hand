@@ -1,5 +1,14 @@
 # Stealth Hand - release notes
 
+# 1.0.2 (12.12.2026)
+- install.ps1 no longer aborts on a clean PC: `claude mcp get cua` writes "No MCP server named cua" to stderr, which Windows PowerShell 5.1
+  turned into a terminating error under ErrorActionPreference=Stop. The claude CLI now runs with errors non-terminating and stderr read as text.
+- install / doctor / uninstall call claude.exe or claude.cmd, never the npm claude.ps1 shim (PowerShell dropped the `--` in
+  `claude mcp add ... -- <exe>`: "missing required argument commandOrUrl").
+- install.ps1 writes a provisional manifest right after copying, so a failed later step can be re-run without -Force or undone with uninstall.ps1.
+- Docs: foreground delivery is allowed by default and always marked (`CUA_ALLOW_FOREGROUND=0` turns it off); the results were measured on
+  Windows 10 (RESULTS.md said Windows 11); SKILL.md names `cua allow --app` like the daemon's hint. Thanks to the first outside tester.
+
 # 1.0.1 (12.12.2026)
 - Package name `stealth-hand-<version>-win-x64.zip`. No functional changes.
 - Install smoke test waits for the daemon pipe instead of a fixed sleep.

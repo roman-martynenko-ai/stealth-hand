@@ -29,8 +29,8 @@ pub struct Core<B: Backend> {
     pub cancel: Mutex<HashMap<String, Arc<AtomicBool>>>,
     pub audit: Mutex<Option<std::fs::File>>,
     pub fault_injection: bool,
-    /// Owner opt-in (env `CUA_ALLOW_FOREGROUND=1` of the daemon). Off by default: foreground delivery and
-    /// foreground-only ops (stroke) are `blocked: foreground_not_allowed` before the lease and any worker call.
+    /// On by default (owner 11.12); the owner turns it off with env `CUA_ALLOW_FOREGROUND=0` of the daemon. When off,
+    /// foreground delivery and foreground-only ops (stroke) are `blocked: foreground_not_allowed` before the lease and any worker call.
     pub allow_foreground: bool,
     /// Foreground delivery: bring the target window to the front before an acting step (None in unit tests).
     pub activate: Option<Box<dyn Fn(u64) -> bool + Send + Sync>>,
