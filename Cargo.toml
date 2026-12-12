@@ -4,7 +4,7 @@ members = ["crates/cua-vision", "crates/cua-protocol", "crates/cua-bench", "crat
 
 [workspace.package]
 edition = "2021"
-version = "1.0.0"
+version = "1.0.1"
 license = "MIT"
 publish = false
 

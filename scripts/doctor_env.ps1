@@ -1,5 +1,5 @@
 <#
- CUA Runtime doctor: real, read-only environment probes. Writes JSON to reports/raw/doctor_<ts>.json and prints a table.
+ Stealth Hand doctor: real, read-only environment probes. Writes JSON to reports/raw/doctor_<ts>.json and prints a table.
  Changes nothing on the system.
 #>
 param([string]$OutDir = (Join-Path $PSScriptRoot '..\reports\raw'))

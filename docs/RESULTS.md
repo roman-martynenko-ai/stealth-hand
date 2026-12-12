@@ -31,7 +31,7 @@ The task list is `bench/holdout/r7_tasks.json` (sha256 `914f2df7dffbd1e8fc958916
 
 | Tool | pass | CP95 | steals (tasks) | false_success | median latency of passes | refusal tasks passed |
 |---|---|---|---|---|---|---|
-| ours (CUA Runtime) | 41/41 | 0.914-1.000 | 0 | 0 | 65 ms | 7/7 |
+| ours (Stealth Hand) | 41/41 | 0.914-1.000 | 0 | 0 | 65 ms | 7/7 |
 | cua-driver 0.38 | 30/41 | 0.571-0.858 | 7 | 9 | 663 ms | 4/7 |
 | Windows-MCP 0.9.1 | 23/41 | 0.397-0.715 | 29 (in 27 tasks) | 1 | 1284 ms | 7/7 |
 | open-computer-use 1.1.1 | 17/41 | 0.263-0.579 | 11 (in 9 tasks) | 10 | 3388 ms | 5/7 |

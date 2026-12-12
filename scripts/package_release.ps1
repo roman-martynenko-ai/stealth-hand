@@ -1,20 +1,20 @@
 <#
-  CUA Runtime release packager. BUILDS NOTHING, runs no GUI.
+  Stealth Hand release packager. BUILDS NOTHING, runs no GUI.
   Takes the already-built target\release binaries + skills\apps + .claude\skills\cua + docs and produces
 
-    <OutDir>\cua-runtime-<Version>-win-x64\        staged package folder (what the zip contains)
-    <OutDir>\cua-runtime-<Version>-win-x64.zip     the release zip (entries use '/' separators)
+    <OutDir>\stealth-hand-<Version>-win-x64\        staged package folder (what the zip contains)
+    <OutDir>\stealth-hand-<Version>-win-x64.zip     the release zip (entries use '/' separators)
     <OutDir>\SHA256SUMS                            sha256sum format, covers the zip
     (inside the package) SHA256SUMS, RELEASE_NOTES.md (with results)
 
-  Usage:  powershell -ExecutionPolicy Bypass -File scripts\package_release.ps1 [-Version 1.0.0] [-OutDir dist]
+  Usage:  powershell -ExecutionPolicy Bypass -File scripts\package_release.ps1 [-Version 1.0.1] [-OutDir dist]
           -AllowVersionMismatch   package even if the exes do not report -Version (rc builds); notes say so
           -RequireResults         FAIL while the TBD-SET-D placeholder is still in README/RELEASE_NOTES (use for the final build)
   The previous behaviour of scripts\install.ps1 (build + dist\) is replaced by this script; install.ps1 is now the end-user installer.
 #>
 [CmdletBinding()]
 param(
-  [string]$Version = '1.0.0',
+  [string]$Version = '1.0.1',
   [string]$OutDir,
   [string]$ReleaseDir,
   [switch]$AllowVersionMismatch,
@@ -24,7 +24,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 if (-not $OutDir)     { $OutDir     = Join-Path $root 'dist' }
 if (-not $ReleaseDir) { $ReleaseDir = Join-Path $root 'target\release' }
-$name  = "cua-runtime-$Version-win-x64"
+$name  = "stealth-hand-$Version-win-x64"
 $stage = Join-Path $OutDir $name
 $zip   = Join-Path $OutDir "$name.zip"
 
@@ -78,7 +78,7 @@ if (Test-Path (Join-Path $root 'LICENSE')) { Copy-Item (Join-Path $root 'LICENSE
 # ---- 4. RELEASE_NOTES.md (generated; results are a placeholder until the final set-D run)
 $verLine = if ($verNotes.Count) { "`n> CANDIDATE BUILD. Version check was waived: " + ($verNotes -join '; ') + "`n" } else { '' }
 $notes = @"
-# CUA Runtime $Version - release notes
+# Stealth Hand $Version - release notes
 
 Package: $name.zip   Built: $((Get-Date).ToString('yyyy-MM-dd HH:mm'))   Platform: Windows x64
 $verLine

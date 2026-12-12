@@ -1,5 +1,5 @@
 <#
-  CUA Runtime installer. Run from the UNZIPPED release folder (or from <repo>\dist\<package>):
+  Stealth Hand installer. Run from the UNZIPPED release folder (or from <repo>\dist\<package>):
 
       powershell -ExecutionPolicy Bypass -File .\install.ps1
 

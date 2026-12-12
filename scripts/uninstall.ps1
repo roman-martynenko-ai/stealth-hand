@@ -1,5 +1,5 @@
 <#
-  CUA Runtime uninstaller: reverses exactly what install.ps1 recorded in <Prefix>\.cua-install.json.
+  Stealth Hand uninstaller: reverses exactly what install.ps1 recorded in <Prefix>\.cua-install.json.
       powershell -ExecutionPolicy Bypass -File uninstall.ps1 [-Prefix <dir>] [-WhatIf]
   - stops cua-daemon / cua-uia-worker / cua-mcp that run from <Prefix>\bin (no other process)
   - removes the Claude Code MCP entry "cua" (user scope) ONLY if the installer added it and the claude CLI exists

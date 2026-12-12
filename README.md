@@ -1,10 +1,13 @@
-# CUA Runtime 1.0.0
+# Stealth Hand 1.0.1
+
+Formerly **CUA Runtime** (renamed in 1.0.1, no functional changes). Internal names are kept for compatibility: binaries `cua-*`, MCP server `cua` and tools `cua_*`, pipe `cua-runtime-v2`, install folder `%LOCALAPPDATA%\cua-runtime`.
+
 
 Background desktop automation for Windows, exposed to Claude as an MCP server. It lets Claude operate native Windows apps (and browser pages through the same runtime) through UI Automation, and it only reports `verified_success` after reading the resulting state back from the app.
 
 Parts: `cua-daemon` (named-pipe daemon that owns the UI work), `cua-mcp` (stdio MCP server, 10 tools: `cua_windows`, `cua_observe`, `cua_view`, `cua_resolve`, `cua_run`, `cua_skill`, `cua_verify`, `cua_status`, `cua_doctor`, `cua_stop`), `cua` (owner CLI), `cua-uia-worker`.
 
-> Release 1.0.0. Every number in this README was measured; limits are listed under Known limits in RELEASE_NOTES.md.
+> Release 1.0.1 (the 1.0.0 code under the new name; results below were measured on 1.0.0). Every number in this README was measured; limits are listed under Known limits in RELEASE_NOTES.md.
 
 ## What it does and what it does not
 
@@ -21,7 +24,7 @@ Parts: `cua-daemon` (named-pipe daemon that owns the UI work), `cua-mcp` (stdio 
 
 ## Quickstart
 
-1. Download `cua-runtime-1.0.0-win-x64.zip` and `SHA256SUMS`. Check the hash: `Get-FileHash .\cua-runtime-1.0.0-win-x64.zip -Algorithm SHA256` must equal the value in `SHA256SUMS`. Right-click the zip > Properties > Unblock (or `Unblock-File`) before extracting.
+1. Download `stealth-hand-1.0.1-win-x64.zip` and `SHA256SUMS`. Check the hash: `Get-FileHash .\stealth-hand-1.0.1-win-x64.zip -Algorithm SHA256` must equal the value in `SHA256SUMS`. Right-click the zip > Properties > Unblock (or `Unblock-File`) before extracting.
 2. Extract, open PowerShell in the extracted folder, run (no admin needed):
    ```
    powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -64,7 +67,7 @@ Measured 12.12.2026 on Windows 10 22H2, Claude Sonnet driving every tool with th
 
 | Tool | Done | Unseen apps | False "done" | Tasks where it took the screen without saying so |
 |---|---|---|---|---|
-| **CUA Runtime 1.0.0** | **31/31** by task wording (30/31 by the strict hidden check, see below) | **11/11** | **0** | **0** (foreground used and marked where needed) |
+| **Stealth Hand 1.0.0** | **31/31** by task wording (30/31 by the strict hidden check, see below) | **11/11** | **0** | **0** (foreground used and marked where needed) |
 | cua-driver 0.38 | 29/31 | 11/11 | 0 | 17 |
 | Windows-MCP | 27/31 | 9/11 | 1 | 27 |
 

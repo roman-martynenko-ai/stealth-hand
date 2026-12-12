@@ -1,7 +1,7 @@
 <#
   No-GUI smoke test of a PACKAGED release (never target\release, never the user's apps).
       scripts\smoke_dist.ps1 [-Package <zip | unzipped folder>] [-Gates] [-SkipInstallTest]
-  Default -Package: newest dist\cua-runtime-*-win-x64.zip, else the legacy flat dist\ folder.
+  Default -Package: newest dist\stealth-hand-*-win-x64.zip (or legacy cua-runtime-*), else the legacy flat dist\ folder.
   Checks: zip hash vs dist\SHA256SUMS, inner SHA256SUMS, --version of every exe (== version in the package name),
   daemon health via a private named pipe (cua-smoke-<pid>), bogus-request rejection, MCP protocol validation (bench\r6_smoke_mcp.py),
   then (G7) install into a TEMP prefix with -NoClaudeCode, doctor.ps1 on it, uninstall, and verify the prefix is gone (install time reported).
@@ -20,13 +20,13 @@ function Cut($s, $n = 200) { $s = "$s"; $s.Substring(0, [Math]::Min($n, $s.Lengt
 
 # ---- resolve the package
 if (-not $Package) {
-  $z = Get-ChildItem $dist -Filter 'cua-runtime-*-win-x64.zip' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  $z = Get-ChildItem $dist -Filter '*-win-x64.zip' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   $Package = if ($z) { $z.FullName } else { $dist }
 }
 $tmp = $null; $pkg = $Package; $want = $null
 if ((Test-Path $Package -PathType Leaf) -and $Package -like '*.zip') {
   $zipName = [IO.Path]::GetFileNameWithoutExtension($Package)
-  if ($zipName -match '^cua-runtime-(.+)-win-x64$') { $want = $Matches[1] }
+  if ($zipName -match '^(?:stealth-hand|cua-runtime)-(.+)-win-x64$') { $want = $Matches[1] }
   $sums = Join-Path (Split-Path $Package -Parent) 'SHA256SUMS'
   if (Test-Path $sums) {
     $line = Get-Content $sums | Where-Object { $_ -like "* *$zipName.zip" } | Select-Object -First 1
@@ -77,7 +77,8 @@ try {
   New-Item -ItemType Directory -Force (Split-Path $audit) | Out-Null
   $d = Start-Process (Join-Path $bin 'cua-daemon.exe') -ArgumentList '--pipe', $pipe, '--audit', $audit -WindowStyle Hidden -PassThru
   try {
-    Start-Sleep -Milliseconds 800
+    # wait for the pipe instead of a fixed sleep: the first start of a freshly built unsigned exe can take >1 s (AV scan)
+    $t0 = Get-Date; while (-not (Test-Path "\\.\pipe\$pipe") -and ((Get-Date) - $t0).TotalSeconds -lt 15 -and -not $d.HasExited) { Start-Sleep -Milliseconds 100 }
     $doc = (& (Join-Path $bin 'cua.exe') --pipe $pipe doctor) -join ''
     Rec 'daemon_doctor_exit0' ($LASTEXITCODE -eq 0) (Cut $doc)
     $st = (& (Join-Path $bin 'cua.exe') --pipe $pipe status) -join ''

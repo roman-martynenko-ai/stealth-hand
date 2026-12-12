@@ -1,5 +1,5 @@
 <#
-  CUA Runtime doctor: read-only checks of an INSTALLED (or unzipped) package. Opens no windows, changes nothing.
+  Stealth Hand doctor: read-only checks of an INSTALLED (or unzipped) package. Opens no windows, changes nothing.
       powershell -ExecutionPolicy Bypass -File doctor.ps1 [-Prefix <dir>] [-Json] [-Strict]
   Each line is PASS / WARN / FAIL with a fix hint. Exit code: 0 = no FAIL, 1 = at least one FAIL
   (-Strict: 2 when there are only WARNs). The old developer-environment probe is scripts\doctor_env.ps1.
@@ -135,7 +135,7 @@ $fail = @($rows | Where-Object status -eq 'FAIL').Count; $warn = @($rows | Where
 $exit = if ($fail) { 1 } elseif ($Strict -and $warn) { 2 } else { 0 }
 if ($Json) { [ordered]@{ base = $base; pipe = $pipe; fail = $fail; warn = $warn; exit = $exit; checks = $rows } | ConvertTo-Json -Depth 4 }
 else {
-  Write-Host "CUA Runtime doctor - package: $base"
+  Write-Host "Stealth Hand doctor - package: $base"
   foreach ($r in $rows) {
     $col = switch ($r.status) { 'PASS' { 'Green' } 'WARN' { 'Yellow' } default { 'Red' } }
     Write-Host ('[{0}] {1}: {2}' -f $r.status, $r.check, $r.detail) -ForegroundColor $col

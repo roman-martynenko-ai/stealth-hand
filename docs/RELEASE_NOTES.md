@@ -1,4 +1,11 @@
-# CUA Runtime V2 - release notes: 1.0.0 (12.12.2026)
+# Stealth Hand - release notes
+
+# 1.0.1 (12.12.2026)
+- Renamed from CUA Runtime to Stealth Hand: repository, package name `stealth-hand-<version>-win-x64.zip`, docs.
+- No functional changes. Internal names are kept so existing setups keep working: binaries `cua-*`, MCP server `cua`,
+  tools `cua_*`, pipe `cua-runtime-v2`, install folder `%LOCALAPPDATA%\cua-runtime`, consent and learn data.
+
+# 1.0.0 (12.12.2026, released as CUA Runtime)
 
 ## New in 1.0.0
 - Persistent per-app consent: `cua.exe allow --app notepad.exe` / `--pick`; Explorer, terminals and UAC always denied.
