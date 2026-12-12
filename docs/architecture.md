@@ -1,4 +1,4 @@
-# Stealth Hand (formerly CUA Runtime V2) - architecture (M2 state)
+# Stealth Hand - architecture (M2 state)
 
 Status: M0 (fixtures, harness, baseline), M1 (daemon + UIA worker + executor + verifier), M2 (browser worker, WinEvent-validated
 resolve cache, full DSL, observer worker, latency/paired benches). OCR/capture and the MCP front-end are later milestones.

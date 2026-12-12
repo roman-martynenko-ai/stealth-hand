@@ -1,4 +1,4 @@
-"""M2 paired comparison: CUA Runtime vs cua-driver (CLI) on the SAME workflows (bench/baseline.py build_workflows),
+"""M2 paired comparison: Stealth Hand vs cua-driver (CLI) on the SAME workflows (bench/baseline.py build_workflows),
 same seeds, interleaved per workflow, same oracle (fixture state.json/events.jsonl).
 Usage: python bench/m2_paired.py --seeds 11,12,13 --out reports/raw/m2_paired.jsonl"""
 import argparse, json, sys, time

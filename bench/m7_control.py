@@ -1,4 +1,4 @@
-"""Control experiment: does the TARGET APP activate itself when it receives ordinary input, with no CUA runtime involved?
+"""Control experiment: does the TARGET APP activate itself when it receives ordinary input, with no Stealth Hand involved?
 Sends (a) a posted WM_LBUTTONDOWN/UP from Python, (b) UIA InvokePattern and ValuePattern from a stock .NET UIA client (PowerShell),
 to a background fixture and records EVENT_SYSTEM_FOREGROUND events, with the foreground lock off (default) and on (--lock)."""
 import argparse, ctypes, json, subprocess, sys, time

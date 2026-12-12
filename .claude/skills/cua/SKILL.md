@@ -4,7 +4,7 @@ version: 1.0.1
 description: Drive native Windows apps (and browser pages through the same runtime) with verified semantic actions. Use when asked to operate a desktop GUI application, fill forms, click buttons, read UI state, or test a Windows app.
 ---
 
-# Stealth Hand (CUA Runtime V2)
+# Stealth Hand
 
 Fast, verified Windows UI control. Tools: `cua_doctor`, `cua_windows`, `cua_observe`, `cua_resolve`, `cua_view`, `cua_run`, `cua_verify`, `cua_status`, `cua_stop`, `cua_skill`.
 

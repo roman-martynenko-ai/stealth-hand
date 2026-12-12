@@ -1,4 +1,4 @@
-//! Typed, versioned contract of the CUA runtime (spec sections 7 and 8).
+//! Typed, versioned contract of Stealth Hand (spec sections 7 and 8).
 //! Unknown JSON fields are rejected everywhere. Limits are enforced by `Program::validate`.
 
 use serde::{Deserialize, Serialize};
